@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { getAdvisoryDay } from "@/app/lib/uaSchedule";
 import { BestSelvesActivity } from "./BestSelvesActivity";
 
@@ -20,18 +20,39 @@ const LOCKERS = [
 
 const MASS_SEATING_URL =
   "https://docs.google.com/spreadsheets/d/1uvD2PyJvUQRa7BvlVCOGNvgkafJ2ffy0hg1ooslDMJs/edit?gid=0#gid=0";
+const HOMEWORK_SURVEY_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSf4MQ7qur3Yo36E2bVbP0xRy1dNIy3YcqINwDXjfN6JEaot-A/viewform";
 const SESSION_KEY = "advisory-access";
 
 export function AdvisoryContent() {
   const [passcode, setPasscode] = useState("");
   const [unlocked, setUnlocked] = useState(false);
   const [incorrect, setIncorrect] = useState(false);
+  const [surveyOpen, setSurveyOpen] = useState(false);
+  const surveyCloseRef = useRef<HTMLButtonElement>(null);
   const [day, setDay] = useState(() => getAdvisoryDay());
 
   useEffect(() => {
-    setUnlocked(sessionStorage.getItem(SESSION_KEY) === "granted");
+    const granted = sessionStorage.getItem(SESSION_KEY) === "granted";
+    setUnlocked(granted);
+    if (granted) setSurveyOpen(true);
     setDay(getAdvisoryDay());
   }, []);
+
+  useEffect(() => {
+    if (!surveyOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    surveyCloseRef.current?.focus();
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setSurveyOpen(false);
+    }
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [surveyOpen]);
 
   function unlock(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -40,6 +61,7 @@ export function AdvisoryContent() {
       sessionStorage.setItem(SESSION_KEY, "granted");
       setUnlocked(true);
       setIncorrect(false);
+      setSurveyOpen(true);
       return;
     }
 
@@ -108,6 +130,104 @@ export function AdvisoryContent() {
 
   return (
     <div className="my-6 flex flex-1 flex-col gap-5 sm:my-8">
+      {surveyOpen ? (
+        <div
+          className="fixed inset-0 z-[80] flex items-end justify-center bg-black/50 p-3 sm:items-center sm:p-6"
+          onClick={() => setSurveyOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="homework-survey-dialog-title"
+            className="ua-card ua-shadow-soft flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden !bg-white"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3 border-b border-emerald-900/10 px-5 py-4">
+              <div>
+                <p className="text-xs font-semibold tracking-[0.16em] text-emerald-800 uppercase">
+                  Advisory
+                </p>
+                <h2
+                  id="homework-survey-dialog-title"
+                  className="mt-1 font-serif text-2xl text-stone-900"
+                >
+                  Homework Check-In
+                </h2>
+              </div>
+              <button
+                ref={surveyCloseRef}
+                type="button"
+                onClick={() => setSurveyOpen(false)}
+                className="inline-flex shrink-0 items-center justify-center rounded-full bg-[var(--ua-evergreen)] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0b4a33] focus:ring-2 focus:ring-emerald-700 focus:ring-offset-2 focus:outline-none"
+              >
+                Close
+              </button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <div className="flex flex-col items-center px-5 pt-4">
+                <Image
+                  src="/media/advisory/homework-survey-qr.jpg"
+                  alt="QR code for the homework survey"
+                  width={240}
+                  height={240}
+                  className="h-48 w-48"
+                />
+                <p className="mt-2 text-center text-sm text-stone-600">
+                  Scan the code, fill out the form below, or{" "}
+                  <a
+                    href={HOMEWORK_SURVEY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[var(--ua-evergreen)] underline decoration-emerald-700/30 underline-offset-4 hover:decoration-emerald-700"
+                  >
+                    open it in a new tab
+                  </a>
+                  .
+                </p>
+              </div>
+              <iframe
+                title="Homework survey"
+                src={`${HOMEWORK_SURVEY_URL}?embedded=true`}
+                className="mt-3 h-[70vh] w-full border-0"
+              />
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      <section
+        className="ua-card ua-shadow-soft px-6 py-6 text-center sm:px-8"
+        aria-labelledby="homework-survey-heading"
+      >
+        <p className="text-xs font-semibold tracking-[0.16em] text-emerald-800 uppercase">
+          Advisory
+        </p>
+        <h2
+          id="homework-survey-heading"
+          className="mt-1 font-serif text-2xl text-stone-900 sm:text-3xl"
+        >
+          Homework Check-In
+        </h2>
+        <p className="mx-auto mt-2 max-w-md text-sm text-stone-600">
+          Scan the code with your phone, or open the survey here.
+        </p>
+        <Image
+          src="/media/advisory/homework-survey-qr.jpg"
+          alt="QR code for the homework survey"
+          width={320}
+          height={320}
+          priority
+          className="mx-auto mt-4 h-64 w-64 sm:h-72 sm:w-72"
+        />
+        <button
+          type="button"
+          onClick={() => setSurveyOpen(true)}
+          className="mt-4 inline-flex items-center justify-center rounded-full bg-[var(--ua-evergreen)] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0b4a33] focus:ring-2 focus:ring-emerald-700 focus:ring-offset-2 focus:outline-none"
+        >
+          Open survey
+        </button>
+      </section>
+
       <section
         aria-label="Notices"
         className="ua-card ua-shadow-soft divide-y divide-emerald-900/8 overflow-hidden text-sm"
