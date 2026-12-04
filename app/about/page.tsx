@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { BRETT_PORTRAIT, SITE_URL } from "@/app/lib/site";
 import { conferenceGroups } from "./conferences";
-import { FloorSwitch } from "./FloorSwitch";
 import { ProjectRail } from "./ProjectRail";
 import styles from "./portfolio.module.css";
 
@@ -398,34 +397,14 @@ export default function AboutPage() {
           ))}
         </ProjectRail>
 
-        <div className={styles.featureLayout}>
-          <article className={styles.featureStory}>
-            <p className={styles.projectContext}>Student robotics at Centner Academy</p>
-            <h3>The Anywhere Machine</h3>
-            <p>
-              The Mighty Bees earned a bid to regionals with a Makey Makey
-              floor pad that let people explore Google Maps by walking in place.
-              Brett coached the team as they built and tested it.
-            </p>
-            <a href="https://centneracademy.com/kraz/mighty-bees-innovate-with-anywhere-machine">
-              Read how the Mighty Bees built it
-            </a>
-            <details className={styles.archiveItem}>
-              <summary>Try a floor switch</summary>
-              <FloorSwitch />
-            </details>
-          </article>
-          <figure className={styles.fieldPhoto}>
-            <Image
-              src="/media/about/brett/robotics-mentoring.jpg"
-              alt="Brett Hannan speaking with students at a robotics event"
-              width={1024}
-              height={768}
-              sizes="(max-width: 42rem) 90vw, 42vw"
-            />
-            <figcaption>With students at a robotics event.</figcaption>
-          </figure>
-        </div>
+        <Image
+          className={styles.fieldPhoto}
+          src="/media/about/brett/robotics-mentoring.jpg"
+          alt="Brett Hannan speaking with students at a robotics event"
+          width={1024}
+          height={768}
+          sizes="(max-width: 42rem) 90vw, 58rem"
+        />
       </section>
 
       <section id="conferences" className={`${styles.wrap} ${styles.section}`} aria-labelledby="conference-heading">
