@@ -260,7 +260,7 @@ html {
 }
 
 /* Soft capture / print deterrents (OS screenshots cannot be fully blocked) */
-body {
+body:has(.classroom-content) {
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
@@ -274,11 +274,11 @@ textarea,
 }
 
 @media print {
-  body * {
+  body:has(.classroom-content) * {
     visibility: hidden !important;
   }
-  body::after {
-    content: "Printing is disabled for this site.";
+  body:has(.classroom-content)::after {
+    content: "Printing is disabled for classroom pages.";
     visibility: visible;
     display: block;
     padding: 2rem;

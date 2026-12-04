@@ -152,7 +152,7 @@ export function SiteHeader() {
             </div>
 
             <Link href="/about/" className={navLinkClass}>
-              Contact
+              Brett Hannan
             </Link>
           </nav>
         </div>
@@ -216,7 +216,7 @@ export function SiteHeader() {
               className={mobileLinkClass}
               onClick={() => setMobileOpen(false)}
             >
-              Contact
+              Brett Hannan
             </Link>
           </nav>
         </div>

@@ -1,14 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Source_Sans_3 } from "next/font/google";
-import { ContentGuard } from "./components/ContentGuard";
+import { ClassroomShell } from "./components/ClassroomShell";
 import { GoogleAnalyticsHead } from "./components/GoogleAnalytics";
 import {
   GoogleTagManagerBody,
   GoogleTagManagerHead,
 } from "./components/GoogleTagManager";
-import { NavQuoteStrip } from "./components/NavQuoteStrip";
-import { QuoteFooter } from "./components/QuoteFooter";
-import { SiteHeader } from "./components/SiteHeader";
 import {
   DEFAULT_OG_IMAGE,
   SITE_DESCRIPTION,
@@ -86,12 +83,7 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-screen flex-col bg-stone-50 font-sans antialiased">
         <GoogleTagManagerBody />
-        <NavQuoteStrip />
-        <SiteHeader />
-        <div className="flex-1">
-          <ContentGuard>{children}</ContentGuard>
-        </div>
-        <QuoteFooter />
+        <ClassroomShell>{children}</ClassroomShell>
       </body>
     </html>
   );

@@ -3,59 +3,100 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { PhotoCarousel } from "../components/PhotoCarousel";
-import {
-  DEFAULT_OG_IMAGE,
-  SITE_NAME,
-  SITE_URL,
-} from "@/app/lib/site";
+import { SITE_URL } from "@/app/lib/site";
+import styles from "./portfolio.module.css";
 
-const aboutTitle = "About Brett Hannan";
-const aboutDescription =
-  "Brett Hannan teaches computer science and mathematics at Ursuline Academy Dedham — AP CSP, AP CSA, Calculus Honors, AI literacy, and classroom innovation.";
+const name = "Brett Hannan";
+const role = "Educator & Software Engineer";
+const title = `${name} | ${role}`;
+const description =
+  "Explore Brett Hannan’s portfolio of AI literacy lessons, interactive math tools, robotics education, and independent web projects.";
+const profileUrl = `${SITE_URL}/about/`;
+const portrait = {
+  url: "/media/branded/brett-hannan.png",
+  width: 220,
+  height: 285,
+  alt: "Portrait of Brett Hannan",
+};
 
 export const metadata: Metadata = {
-  title: aboutTitle,
-  description: aboutDescription,
-  alternates: { canonical: "/about/" },
+  title: { absolute: title },
+  description,
+  applicationName: name,
+  publisher: name,
+  keywords: [name, "computer science education", "AI literacy", "robotics education", "software engineering"],
+  alternates: { canonical: profileUrl },
   openGraph: {
     type: "profile",
-    siteName: SITE_NAME,
-    title: `${aboutTitle} · ${SITE_NAME}`,
-    description: aboutDescription,
-    url: "/about/",
-    images: [
-      DEFAULT_OG_IMAGE,
-      {
-        url: "/media/branded/brett-hannan.png",
-        width: 220,
-        height: 285,
-        alt: "Brett Hannan",
-      },
-    ],
+    siteName: name,
+    firstName: "Brett",
+    lastName: "Hannan",
+    title,
+    description,
+    url: profileUrl,
+    images: [portrait],
   },
   twitter: {
-    card: "summary_large_image",
-    title: `${aboutTitle} · ${SITE_NAME}`,
-    description: aboutDescription,
-    images: [DEFAULT_OG_IMAGE.url],
+    card: "summary",
+    title,
+    description,
+    images: [{ url: portrait.url, alt: portrait.alt }],
   },
 };
 
-const personJsonLd = {
+const profileJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": `${SITE_URL}/about/#person`,
-  name: "Brett Hannan",
-  url: `${SITE_URL}/about/`,
-  image: `${SITE_URL}/media/branded/brett-hannan.png`,
-  jobTitle: "Computer Science and Mathematics Teacher",
-  email: "bhannan@ursulineacademy.net",
-  worksFor: {
-    "@type": "EducationalOrganization",
-    name: "Ursuline Academy",
-    url: "https://www.ursulineacademy.net/",
+  "@type": "ProfilePage",
+  "@id": `${profileUrl}#profile`,
+  url: profileUrl,
+  name: title,
+  description,
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${profileUrl}#person`,
+    name,
+    url: profileUrl,
+    image: new URL(portrait.url, SITE_URL).href,
+    jobTitle: role,
+    knowsAbout: [
+      "Computer science education",
+      "Artificial intelligence literacy",
+      "Robotics education",
+      "Software engineering",
+    ],
   },
 };
+
+const projects = [
+  {
+    category: "AI education",
+    name: "AI, the Brain, and Serviam",
+    description: "A classroom lesson I designed to help students explore how AI works and practice deciding when to use it.",
+    href: "/ursuline-ai/",
+    action: "Open the AI literacy lesson",
+  },
+  {
+    category: "Interactive math",
+    name: "Function Garden",
+    description: "An interactive I built for exploring functions. Change the input and see how the ordered pairs, domain, and range fit together.",
+    href: "/tools/function-garden/",
+    action: "Try Function Garden",
+  },
+  {
+    category: "Web development",
+    name: "New England Farm Guide",
+    description: "An independent web project that helps people discover farms in New England.",
+    href: "https://newenglandfarmguide.com",
+    action: "Visit New England Farm Guide",
+  },
+  {
+    category: "Web development",
+    name: "New England Swimming Holes",
+    description: "An independent guide for finding swimming holes around New England.",
+    href: "https://newenglandswimmingholes.com",
+    action: "Visit New England Swimming Holes",
+  },
+];
 
 const experience = [
   "Centner Academy · Miami, FL — Director of Artificial Intelligence & Innovation; Robotics Coach & Founder",
@@ -93,33 +134,12 @@ const publications: ReactNode[] = [
       href="https://doi.org/10.1109/WI-IAT.2014.180"
       target="_blank"
       rel="noopener noreferrer"
-      className="font-semibold text-[var(--ua-evergreen)] underline underline-offset-4"
+      className={styles.inlineLink}
     >
-      View IEEE publication ↗
+      View IEEE publication
     </a>
   </>,
   "Featured in Palm Beach Post, South Florida Science Center, NASA Education, and MIT Media Lab pieces on classroom innovation and robotics",
-];
-
-const summerProjects: ReactNode[] = [
-  <a
-    key="swimming"
-    href="https://newenglandswimmingholes.com"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="font-semibold text-[var(--ua-evergreen)] underline underline-offset-4"
-  >
-    New England Swimming Holes ↗
-  </a>,
-  <a
-    key="farm"
-    href="https://newenglandfarmguide.com"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="font-semibold text-[var(--ua-evergreen)] underline underline-offset-4"
-  >
-    New England Farm Guide ↗
-  </a>,
 ];
 
 const catPhotos = [
@@ -147,10 +167,6 @@ const lifePhotos = [
     alt: "Brett Hannan with friends posing playfully in front of a colorful graffiti mural",
   },
   {
-    src: "/media/about/brett/friends-hedge.jpg",
-    alt: "Brett Hannan with two friends, arms around each other, in front of a green hedge",
-  },
-  {
     src: "/media/about/brett/robotics-students.jpg",
     alt: "Brett Hannan with a student robotics team at an event",
   },
@@ -172,7 +188,7 @@ const lifePhotos = [
   },
 ] as const;
 
-function ListCard({
+function BackgroundList({
   title,
   items,
 }: {
@@ -180,16 +196,11 @@ function ListCard({
   items: readonly ReactNode[];
 }) {
   return (
-    <section className="ua-card ua-shadow-soft p-6">
-      <h2 className="font-serif text-2xl text-stone-900">{title}</h2>
-      <ul className="mt-3 space-y-2 text-sm leading-relaxed text-stone-700">
+    <section className={styles.backgroundList}>
+      <h3>{title}</h3>
+      <ul>
         {items.map((item, index) => (
-          <li key={index} className="flex gap-2">
-            <span className="text-emerald-700" aria-hidden="true">
-              •
-            </span>
-            <span>{item}</span>
-          </li>
+          <li key={index}>{item}</li>
         ))}
       </ul>
     </section>
@@ -198,79 +209,86 @@ function ListCard({
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-[linear-gradient(180deg,#f7f4ec_0%,#eef5ef_55%,#f7f4ec_100%)]">
+    <main className={styles.portfolio}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }}
       />
-      <div className="mx-auto max-w-5xl px-5 py-8 sm:px-6 sm:py-10">
-        <header className="ua-shadow-soft overflow-hidden rounded-3xl bg-[var(--ua-evergreen)] text-white">
-          <div className="relative aspect-[4/1] min-h-36">
-            <Image
-              src="/media/branded/campus-entrance.png"
-              alt=""
-              fill
-              priority
-              className="object-cover"
-            />
-          </div>
-          <div className="flex items-center gap-5 px-6 py-5 sm:px-10">
-            <Image
-              src="/media/branded/brett-hannan.png"
-              alt="Brett Hannan"
-              width={104}
-              height={104}
-              className="h-24 w-24 shrink-0 rounded-full border-4 border-white object-cover shadow-lg"
-              priority
-            />
-            <div>
-              <p className="text-xs font-semibold tracking-[0.16em] text-emerald-100 uppercase">
-                Ursuline Academy Dedham
-              </p>
-              <h1 className="mt-1 font-serif text-4xl sm:text-5xl">
-                Brett Hannan
-              </h1>
-              <p className="mt-1 text-sm text-white/85">
-                Computer Science &amp; Mathematics
-              </p>
+      <div className={styles.container}>
+        <header className={styles.hero}>
+          <div>
+            <h1>{name}</h1>
+            <p className={styles.role}>{role}</p>
+            <p className={styles.intro}>
+              I teach computer science and mathematics and build tools that
+              help students explore how things work. My work spans AI literacy,
+              robotics, interactive math, and independent web projects.
+            </p>
+            <div className={styles.actions}>
+              <a className={styles.primaryLink} href="#selected-work">
+                Explore my work
+              </a>
+              <Link className={styles.secondaryLink} href="/">
+                Visit Code with Brett
+              </Link>
             </div>
+          </div>
+          <div className={styles.portraitFrame}>
+            <Image
+              src={portrait.url}
+              alt={portrait.alt}
+              width={portrait.width}
+              height={portrait.height}
+              className={styles.portrait}
+              priority
+            />
           </div>
         </header>
 
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <ListCard title="Prior roles" items={experience} />
-          <ListCard title="Education" items={education} />
-          <ListCard
-            title="Publications, research, and media"
-            items={publications}
-          />
-          <ListCard title="Recent summer projects" items={summerProjects} />
+        <section id="selected-work" className={styles.section} aria-labelledby="work-heading">
+          <h2 id="work-heading">Selected work</h2>
+          <div className={styles.projects}>
+            {projects.map((project) => (
+              <article className={styles.project} key={project.href}>
+                <p className={styles.category}>{project.category}</p>
+                <h3>{project.name}</h3>
+                <p>{project.description}</p>
+                {project.href.startsWith("/") ? (
+                  <Link className={styles.inlineLink} href={project.href}>
+                    {project.action}
+                  </Link>
+                ) : (
+                  <a className={styles.inlineLink} href={project.href}>
+                    {project.action}
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
 
-          <ListCard title="Awards" items={awards} />
-          <ListCard title="Clubs & memberships" items={memberships} />
+        <section className={styles.section} aria-labelledby="background-heading">
+          <h2 id="background-heading">Background</h2>
+          <div className={styles.background}>
+            <BackgroundList title="Prior roles" items={experience} />
+            <BackgroundList title="Education" items={education} />
+            <BackgroundList title="Publications, research, and media" items={publications} />
+            <BackgroundList title="Awards" items={awards} />
+            <BackgroundList title="Clubs & memberships" items={memberships} />
+          </div>
+        </section>
 
-          <section
-            className="ua-card ua-shadow-soft grid gap-4 p-4 sm:p-5 md:col-span-2 md:grid-cols-2"
-            aria-label="Photo galleries"
-          >
-            <PhotoCarousel
-              photos={lifePhotos}
-              label="Photos from life and work"
-            />
+        <section className={styles.section} aria-labelledby="photos-heading">
+          <h2 id="photos-heading">Photos</h2>
+          <div className={styles.galleries}>
+            <PhotoCarousel photos={lifePhotos} label="Photos from life and work" />
             <PhotoCarousel photos={catPhotos} label="Photos of a black cat" />
-          </section>
-        </div>
+          </div>
+        </section>
 
-        <footer className="mt-8 flex items-center justify-between gap-4 border-t border-stone-300 pt-4 text-sm">
-          <Link
-            href="/"
-            className="font-semibold text-[var(--ua-evergreen)] underline decoration-emerald-700/30 underline-offset-4"
-          >
-            ← Back to classes
-          </Link>
-          <p className="text-xs text-stone-500">
-            Faith · Courage · Joy · Serviam
-          </p>
+        <footer className={styles.footer}>
+          <span>{name}</span>
+          <Link className={styles.inlineLink} href="/">Code with Brett classroom site</Link>
         </footer>
       </div>
     </main>
