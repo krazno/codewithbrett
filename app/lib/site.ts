@@ -10,3 +10,10 @@ export const DEFAULT_OG_IMAGE = {
   height: 768,
   alt: "Brett Hannan with Ursuline Academy students",
 } as const;
+
+export const BRETT_PORTRAIT = {
+  url: "/media/branded/brett-hannan-headshot.png",
+  width: 499,
+  height: 499,
+  alt: "Brett Hannan in a white collared shirt",
+} as const;

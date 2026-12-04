@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/about/`,
-      lastModified: new Date(),
+      lastModified: "2026-12-04",
       changeFrequency: "monthly",
       priority: 0.9,
     },

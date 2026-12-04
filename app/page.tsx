@@ -5,6 +5,7 @@ import { TodayDate } from "@/app/components/TodayDate";
 import { HomeCommunityGate } from "@/app/components/HomeCommunityGate";
 import { COURSES, type Course } from "@/app/lib/courses";
 import {
+  BRETT_PORTRAIT,
   DEFAULT_OG_IMAGE,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -63,7 +64,7 @@ const jsonLd = {
       "@id": `${SITE_URL}/about/#person`,
       name: "Brett Hannan",
       url: `${SITE_URL}/about/`,
-      image: `${SITE_URL}/media/branded/brett-hannan.png`,
+      image: `${SITE_URL}${BRETT_PORTRAIT.url}`,
       jobTitle: "Computer Science and Mathematics Teacher",
       email: "bhannan@ursulineacademy.net",
       worksFor: { "@id": `${SITE_URL}/#organization` },
@@ -244,8 +245,8 @@ export default function HomePage() {
             <div className="flex items-center gap-4">
               <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-[rgba(13,92,61,0.25)]">
                 <Image
-                  src="/media/branded/brett-hannan.png"
-                  alt="Brett Hannan"
+                  src={BRETT_PORTRAIT.url}
+                  alt={BRETT_PORTRAIT.alt}
                   width={96}
                   height={96}
                   className="h-full w-full object-cover"
