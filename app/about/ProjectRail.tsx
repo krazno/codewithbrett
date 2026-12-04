@@ -3,9 +3,18 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import styles from "./portfolio.module.css";
 
-export function ProjectRail({ children }: { children: ReactNode }) {
+export function ProjectRail({
+  children,
+  kind = "projects",
+}: {
+  children: ReactNode;
+  kind?: "guides" | "projects";
+}) {
+  const railId = `${kind}-rail`;
+  const item = kind === "guides" ? "guide" : "project";
   const viewport = useRef<HTMLUListElement>(null);
-  const [edges, setEdges] = useState({ previous: false, next: true });
+  const [edges, setEdges] = useState({ previous: false, next: false });
+  const scrollable = edges.previous || edges.next;
 
   useEffect(() => {
     const rail = viewport.current;
@@ -48,21 +57,33 @@ export function ProjectRail({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div>
+    <div data-rail={kind} data-scrollable={scrollable}>
       <div className={styles.railControls}>
-        <button type="button" disabled={!edges.previous} onClick={() => move(-1)} aria-label="Previous project" aria-controls="project-rail">
-          Previous
+        <button
+          type="button"
+          aria-disabled={!edges.previous}
+          onClick={() => edges.previous && move(-1)}
+          aria-label={`Previous ${item}`}
+          aria-controls={railId}
+        >
+          <span aria-hidden="true">←</span> Previous
         </button>
-        <button type="button" disabled={!edges.next} onClick={() => move(1)} aria-label="Next project" aria-controls="project-rail">
-          Next
+        <button
+          type="button"
+          aria-disabled={!edges.next}
+          onClick={() => edges.next && move(1)}
+          aria-label={`Next ${item}`}
+          aria-controls={railId}
+        >
+          Next <span aria-hidden="true">→</span>
         </button>
       </div>
       <ul
         className={styles.projectRail}
-        id="project-rail"
+        id={railId}
         ref={viewport}
-        tabIndex={0}
-        aria-label="Teaching tools and side projects"
+        tabIndex={scrollable ? 0 : undefined}
+        aria-label={kind === "guides" ? "New England guides" : "Classroom projects"}
       >
         {children}
       </ul>
