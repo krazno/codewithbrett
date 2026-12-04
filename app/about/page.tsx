@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BRETT_PORTRAIT, SITE_URL } from "@/app/lib/site";
+import { conferenceGroups } from "./conferences";
 import { FloorSwitch } from "./FloorSwitch";
 import { ProjectRail } from "./ProjectRail";
 import styles from "./portfolio.module.css";
 
 const name = "Brett Hannan";
 const fullName = "Brett Michael Hannan";
-const role = "Robotics coach and STEAM educator";
-const title = `${name} | Robotics Coach & STEAM Educator`;
+const role = "Education leader and STEAM program designer";
+const title = `${name} | STEAM Education & Innovation`;
 const description =
-  "Brett Michael Hannan is a robotics coach and STEAM educator with 15+ years in education. Explore his work in physical computing, AI literacy, and gifted education.";
+  "Brett Michael Hannan is an education leader with 15+ years of experience in computer science, robotics, makerspaces, digital fabrication, and AI literacy.";
 const profileUrl = `${SITE_URL}/about/`;
 
 export const metadata: Metadata = {
@@ -66,6 +67,8 @@ const profileJsonLd = {
       "Robotics",
       "STEAM education",
       "Physical computing",
+      "Makerspace education",
+      "Digital fabrication",
       "Computer science education",
       "Educational leadership",
       "Gifted education",
@@ -84,22 +87,22 @@ const career = [
   {
     organization: "Centner Academy",
     role: "Director of Artificial Intelligence & Innovation",
-    detail: "I led work on classroom uses of AI and coached FIRST LEGO League teams.",
+    detail: "I led classroom AI initiatives and coached robotics teams as they took their prototypes to competition.",
     link: { href: "https://centneracademy.com/robotics", label: "Centner Academy robotics program" },
   },
   {
     organization: "The Greene School",
     role: "Founding team, Chief Innovation Officer, and Assistant Head of School",
-    detail: "I helped launch the school and build its technology program. At the Florida Council of Independent Schools convention, Denise Spirou and I were listed for a session on physical computing with Scratch and virtual reality.",
+    detail: "I helped launch the school and build its technology program.",
     link: {
-      href: "https://www.fcis.org/uploaded/WORKSHOPS/2018_Convention/FCIS_Convention_Program_2018.pdf#page=13",
-      label: "Florida Council of Independent Schools program",
+      href: "https://www.thegreeneschool.com/about-us",
+      label: "The Greene School’s history",
     },
   },
   {
     organization: "The Sage School",
-    role: "STEAM program design and teaching",
-    detail: "I designed and led STEAM programs for gifted learners and taught computer science and mathematics.",
+    role: "Computer science and mathematics teacher",
+    detail: "I designed and led STEAM programs for gifted learners.",
     link: {
       href: "https://www.wordpress.sageschool.org/2014/08/28/full-steam-ahead-at-sage/",
       label: "The Sage School’s iSTEAM announcement",
@@ -112,30 +115,54 @@ const career = [
     organization: "Naval Undersea Warfare Center",
     role: "Software engineering",
   },
+  {
+    organization: "Robotics summer programs",
+    role: "Summer camp director and robotics instructor",
+    detail: "I directed a computer science robotics camp and taught summer robotics for Fall River Public Schools.",
+    link: {
+      href: "https://www.grantgroup.com/wp-content/uploads/2014/09/FallRiverEducator_Summer2013.pdf#page=9",
+      label: "Fall River’s summer robotics program",
+    },
+  },
+  {
+    organization: "Navitas at UMass Dartmouth",
+    role: "Tutor",
+    detail: "I tutored students in the university’s international pathway program.",
+    link: {
+      href: "https://www.umassd.edu/media/umassdartmouth/neche/neche-2020/UMD-NECHE-2020-Comprehensive-Self-Study_forweb.pdf#page=113",
+      label: "UMass Dartmouth’s Navitas program history",
+    },
+  },
 ];
 
 const projects = [
   {
     name: "Function Garden",
-    detail: "Change an input and watch what happens to the ordered pairs, domain, and range.",
+    detail: "Test different inputs, trace their outputs, and explore the domain and range of a function.",
     href: "/tools/function-garden/",
     action: "Try Function Garden",
   },
   {
     name: "AI, the Brain, and Serviam",
-    detail: "A lesson I use to help students understand how AI works and decide when to use it.",
+    detail: "Students explore how AI predicts text, check its claims against evidence, and decide when to use it.",
     href: "/ursuline-ai/",
     action: "Explore the AI literacy lesson",
   },
   {
+    name: "Building Beyond Bricks",
+    detail: "From a 3D CAD drawing to LEGO build instructions and a robot programmed in Scratch.",
+    href: "https://www.chiefdelphi.com/uploads/short-url/cqTeEVySrjxrGcfbmIhXXCbKvc2.pdf#page=7",
+    action: "See the fabrication and coding session",
+  },
+  {
     name: "New England Farm Guide",
-    detail: "An independent guide for finding farms across New England.",
+    detail: "Find farms to visit across New England.",
     href: "https://newenglandfarmguide.com",
     action: "Visit New England Farm Guide",
   },
   {
     name: "New England Swimming Holes",
-    detail: "An independent guide to places to swim across New England.",
+    detail: "Discover places to swim around the region.",
     href: "https://newenglandswimmingholes.com",
     action: "Visit New England Swimming Holes",
   },
@@ -158,25 +185,6 @@ const notes = [
         detail: "Curai’s patent on machine learning systems cites the iHANDs paper in its references.",
         href: "https://patents.justia.com/patent/12169767",
         action: "See the patent references",
-      },
-    ],
-  },
-  {
-    title: "Speaking & workshops",
-    records: [
-      {
-        label: "February 2027, Scheduled",
-        name: "Branching Stories on Paper",
-        detail: "A teen coding workshop on using paper stories to teach flowcharts, variables, and testing.",
-        href: "https://www.clicweb.org/wp-content/uploads/2026/11/2027-VWW-Thursday-Descriptions.pdf#page=3",
-        action: "See the workshop description",
-      },
-      {
-        label: "April 2025, FIRST Championship program",
-        name: "Building Beyond Bricks",
-        detail: "The program listed Peter Valastro and me for a session on turning 3D CAD designs into LEGO build instructions and programming the builds in Scratch.",
-        href: "https://www.chiefdelphi.com/uploads/short-url/cqTeEVySrjxrGcfbmIhXXCbKvc2.pdf#page=7",
-        action: "See the FIRST Championship schedule",
       },
     ],
   },
@@ -205,16 +213,55 @@ const notes = [
         action: "See the ambassador announcement",
       },
       {
-        label: "LEGO Education",
+        label: "2023–2025",
+        name: "Amazon Future Engineer Teacher Ambassador",
+        detail: "I joined the inaugural teacher ambassador cohort.",
+        href: "https://www.aboutamazon.com/news/community/amazon-future-engineer-program",
+        action: "Read about Amazon Future Engineer",
+      },
+      {
+        label: "2024 cohort",
         name: "LEGO Education Ambassador",
         href: "https://education.lego.com/en-us/resources/florida/",
-        action: "Read my LEGO Education classroom perspective",
+        action: "Read my comments on teaching with LEGO Education",
+      },
+      {
+        label: "2025",
+        name: "MagicSchool Ambassador",
+        detail: "I joined the program as an educator working on classroom AI.",
+        href: "https://www.magicschool.ai/",
+        action: "Visit MagicSchool",
       },
     ],
   },
   {
     title: "Press & media",
     records: [
+      {
+        label: "2014, The Sage School",
+        name: "Full STEAM Ahead at Sage",
+        href: "https://www.wordpress.sageschool.org/2014/08/28/full-steam-ahead-at-sage/",
+        action: "Read the iSTEAM launch story",
+      },
+      {
+        label: "2017, WPBF",
+        name: "New technology at The Greene School",
+        detail: "WPBF looks at how students used the Microsoft HoloLens.",
+        href: "https://www.wpbf.com/article/new-technology-at-the-greene-school/9232412",
+        action: "Watch WPBF’s school technology segment",
+      },
+      {
+        label: "2018, Palm Beach Society",
+        name: "STEM Innovation Awards",
+        href: "https://ansg.org/wp-content/uploads/2018/12/ANSG_Palm-Beach-Society_STEM_12.7.18.pdf#page=1",
+        action: "Read the original print coverage",
+      },
+      {
+        label: "2019, The Greene School",
+        name: "Computer Science Week",
+        href: "https://www.youtube.com/watch?v=koWaFha-0TI",
+        action: "Open the archived video listing",
+      },
       {
         label: "2020, WPBF",
         name: "Taking The Greene School online",
@@ -223,10 +270,40 @@ const notes = [
         action: "Watch the WPBF interview",
       },
       {
-        label: "Centner Academy",
+        label: "2022, Centner Academy",
         name: "Classroom and robotics work",
         href: "https://vimeo.com/780725666",
         action: "Watch my Centner Academy video",
+      },
+    ],
+  },
+  {
+    title: "Teaching & makerspace resources",
+    records: [
+      {
+        label: "Classroom resources",
+        name: "Tools for writing and programming",
+        href: "/resources/",
+        action: "Browse Code with Brett’s resource list",
+      },
+      {
+        label: "Calculus interactive",
+        name: "From average to instantaneous rates",
+        href: "/tools/average-to-instantaneous/",
+        action: "Try the rate-of-change activity",
+      },
+      {
+        label: "Calculus interactive",
+        name: "Exploring limits",
+        href: "/tools/exploring-limits/",
+        action: "Try the limits activity",
+      },
+      {
+        label: "Fabrication at The Greene School",
+        name: "The Greene School Fab Lab",
+        detail: "The school’s current program introduces students to tools such as laser cutters and 3D printers.",
+        href: "https://www.thegreeneschool.com/academics/innovation/ascend/fab-lab",
+        action: "Explore the school’s Fab Lab",
       },
     ],
   },
@@ -242,19 +319,20 @@ export default function AboutPage() {
       <div className={styles.scrollProgress} aria-hidden="true" />
       <div className={styles.wrap}>
         <nav className={styles.sectionNav} aria-label="Portfolio">
+          <a href="#experience">Experience</a>
           <a href="#selected-work">Work</a>
-          <a href="#experience">Career</a>
-          <a href="#recognition">Research & awards</a>
+          <a href="#conferences">Conferences</a>
+          <a href="#recognition">Research</a>
         </nav>
         <header className={styles.hero}>
           <div>
             <h1>{name}</h1>
             <p className={styles.role}>{role}</p>
             <p className={styles.intro}>
-              I’m Brett Michael Hannan. I teach computer science and calculus,
-              design STEAM programs, and have coached FIRST LEGO League teams.
-              I like projects where students can write the code, build the
-              hardware, and test the two together.
+              I’m Brett Michael Hannan. I build school programs where students
+              write software, design robots, and turn their drawings into working
+              prototypes. My work spans computer science, AI literacy, and digital
+              fabrication in classrooms and makerspaces.
             </p>
           </div>
           <div className={styles.portrait}>
@@ -271,62 +349,13 @@ export default function AboutPage() {
         </header>
       </div>
 
-      <section id="selected-work" className={`${styles.wrap} ${styles.section} ${styles.workSection}`} aria-labelledby="work-heading">
-        <h2 id="work-heading">Robotics, code & fabrication</h2>
-        <div className={styles.featureLayout}>
-          <article className={styles.featureStory}>
-            <p className={styles.projectContext}>FIRST LEGO League at Centner Academy</p>
-            <h3>The Anywhere Machine</h3>
-            <p>
-              The Mighty Bees, a team I coached, built a floor pad so people
-              could explore Google Maps by walking in place. They wired it to
-              a Makey Makey board, which turned their steps into keystrokes.
-            </p>
-            <a href="https://centneracademy.com/kraz/mighty-bees-innovate-with-anywhere-machine">
-              Read how the Mighty Bees built it
-            </a>
-            <details className={styles.archiveItem}>
-              <summary>Try a floor switch</summary>
-              <FloorSwitch />
-            </details>
-          </article>
-          <figure className={styles.fieldPhoto}>
-            <Image
-              src="/media/about/brett/robotics-mentoring.jpg"
-              alt="Brett Hannan speaking with students at a robotics event"
-              width={1024}
-              height={768}
-              sizes="(max-width: 42rem) 90vw, 42vw"
-            />
-            <figcaption>Coaching at a student robotics event.</figcaption>
-          </figure>
-        </div>
-
-        <h3 className={styles.workSubhead}>Teaching tools & side projects</h3>
-        <ProjectRail>
-          {projects.map((project) => (
-            <li key={project.href}>
-              <article className={styles.project}>
-                <h4>{project.name}</h4>
-                <p>{project.detail}</p>
-                {project.href.startsWith("/") ? (
-                  <Link href={project.href}>{project.action}</Link>
-                ) : (
-                  <a href={project.href}>{project.action}</a>
-                )}
-              </article>
-            </li>
-          ))}
-        </ProjectRail>
-      </section>
-
       <section id="experience" className={styles.experience} aria-labelledby="experience-heading">
         <div className={`${styles.wrap} ${styles.experienceLayout}`}>
           <header className={styles.experienceIntro}>
-            <h2 id="experience-heading">Career</h2>
+            <h2 id="experience-heading">Experience</h2>
             <p>
-              I’ve worked in education for more than 15 years. I spent 10 of
-              those years building programs in venture-backed startup schools.
+              I’ve spent more than 15 years in education, including a decade
+              building programs in venture-backed startup schools.
             </p>
           </header>
           <ol className={styles.timeline}>
@@ -350,6 +379,81 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section id="selected-work" className={`${styles.wrap} ${styles.section} ${styles.workSection}`} aria-labelledby="work-heading">
+        <h2 id="work-heading">Selected work</h2>
+        <h3 className={styles.workSubhead}>Classroom tools & independent projects</h3>
+        <ProjectRail>
+          {projects.map((project) => (
+            <li key={project.href}>
+              <article className={styles.project}>
+                <h4>{project.name}</h4>
+                <p>{project.detail}</p>
+                {project.href.startsWith("/") ? (
+                  <Link href={project.href}>{project.action}</Link>
+                ) : (
+                  <a href={project.href}>{project.action}</a>
+                )}
+              </article>
+            </li>
+          ))}
+        </ProjectRail>
+
+        <div className={styles.featureLayout}>
+          <article className={styles.featureStory}>
+            <p className={styles.projectContext}>Student robotics at Centner Academy</p>
+            <h3>The Anywhere Machine</h3>
+            <p>
+              The Mighty Bees earned a bid to regionals with a Makey Makey
+              floor pad that let people explore Google Maps by walking in place.
+              I coached the team as they built and tested it.
+            </p>
+            <a href="https://centneracademy.com/kraz/mighty-bees-innovate-with-anywhere-machine">
+              Read how the Mighty Bees built it
+            </a>
+            <details className={styles.archiveItem}>
+              <summary>Try a floor switch</summary>
+              <FloorSwitch />
+            </details>
+          </article>
+          <figure className={styles.fieldPhoto}>
+            <Image
+              src="/media/about/brett/robotics-mentoring.jpg"
+              alt="Brett Hannan speaking with students at a robotics event"
+              width={1024}
+              height={768}
+              sizes="(max-width: 42rem) 90vw, 42vw"
+            />
+            <figcaption>With students at a robotics event.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="conferences" className={`${styles.wrap} ${styles.section}`} aria-labelledby="conference-heading">
+        <h2 id="conference-heading">Conferences & workshops</h2>
+        <div className={styles.archive}>
+          {conferenceGroups.map(({ period, engagements }) => (
+            <details key={period} className={styles.archiveItem}>
+              <summary>{period}</summary>
+              <ol className={styles.engagements}>
+                {engagements.map((entry) => (
+                  <li key={`${entry.date}-${entry.event}-${entry.session ?? ""}`}>
+                    <p className={styles.engagementDate}>{entry.date}</p>
+                    <div>
+                      <h3>{entry.event}</h3>
+                      {entry.session && <p>{entry.session}</p>}
+                      <div className={styles.engagementSource}>
+                        <p>{entry.status}</p>
+                        {entry.source && <a href={entry.source.href}>{entry.source.label}</a>}
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          ))}
+        </div>
+      </section>
+
       <section id="recognition" className={`${styles.wrap} ${styles.section}`} aria-labelledby="recognition-heading">
         <h2 id="recognition-heading">Research & recognition</h2>
         <div className={styles.archive}>
@@ -362,7 +466,11 @@ export default function AboutPage() {
                     <p className={styles.recordLabel}>{record.label}</p>
                     <h3>{record.name}</h3>
                     {record.detail && <p>{record.detail}</p>}
-                    <a href={record.href}>{record.action}</a>
+                    {record.href.startsWith("/") ? (
+                      <Link href={record.href}>{record.action}</Link>
+                    ) : (
+                      <a href={record.href}>{record.action}</a>
+                    )}
                   </li>
                 ))}
               </ul>
