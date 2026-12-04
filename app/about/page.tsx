@@ -259,7 +259,7 @@ const notes = [
         label: "2019, The Greene School",
         name: "Computer Science Week",
         href: "https://www.youtube.com/watch?v=koWaFha-0TI",
-        action: "Open the archived video listing",
+        action: "Computer Science Week on YouTube",
       },
       {
         label: "2020, WPBF",
@@ -300,7 +300,7 @@ const notes = [
       {
         label: "Fabrication at The Greene School",
         name: "The Greene School Fab Lab",
-        detail: "The school’s current program introduces students to tools such as laser cutters and 3D printers.",
+        detail: "The school’s Fab Lab introduces students to laser cutting and 3D printing.",
         href: "https://www.thegreeneschool.com/academics/innovation/ascend/fab-lab",
         action: "Explore the school’s Fab Lab",
       },
