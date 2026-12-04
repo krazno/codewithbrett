@@ -280,7 +280,7 @@ export default function HomePage() {
                 <SoftLink href="mailto:bhannan@ursulineacademy.net">
                   Email
                 </SoftLink>
-                <SoftLink href="/about/">About me</SoftLink>
+                <SoftLink href="/about/">Brett Hannan’s portfolio</SoftLink>
                 <SoftLink href="https://calendar.app.google/Y59k115ZMYyLjcUG6">
                   Google Calendar
                 </SoftLink>
