@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { COURSES, type Course } from "@/app/lib/courses";
-import { DEFAULT_OG_IMAGE, SITE_NAME } from "@/app/lib/site";
+import { BRETT_PORTRAIT, DEFAULT_OG_IMAGE, SITE_NAME } from "@/app/lib/site";
 
 const orientationTitle = "New Student Orientation";
 const orientationDescription =
@@ -71,8 +71,8 @@ export default function OrientationPage() {
           </div>
 
           <Image
-            src="/media/branded/brett-hannan.png"
-            alt="Brett Hannan"
+            src={BRETT_PORTRAIT.url}
+            alt={BRETT_PORTRAIT.alt}
             width={180}
             height={180}
             className="mx-auto h-36 w-36 rounded-full border-4 border-white object-cover shadow-xl lg:h-28 lg:w-28"

@@ -2,29 +2,27 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { PhotoCarousel } from "../components/PhotoCarousel";
-import { SITE_URL } from "@/app/lib/site";
+import { BRETT_PORTRAIT, SITE_URL } from "@/app/lib/site";
+import { ProjectRail } from "./ProjectRail";
 import styles from "./portfolio.module.css";
 
 const name = "Brett Hannan";
-const role = "Educator & Software Engineer";
-const title = `${name} | ${role}`;
+const fullName = "Brett Michael Hannan";
+const role = "Educator & STEM Program Builder";
+const title = `${name} | Education Leader in AI & Robotics`;
 const description =
-  "Explore Brett Hannan’s portfolio of AI literacy lessons, interactive math tools, robotics education, and independent web projects.";
+  "Brett Michael Hannan is an educational leader with 15+ years of experience in school innovation, artificial intelligence, robotics, and gifted education.";
 const profileUrl = `${SITE_URL}/about/`;
-const portrait = {
-  url: "/media/branded/brett-hannan.png",
-  width: 220,
-  height: 285,
-  alt: "Portrait of Brett Hannan",
-};
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
   applicationName: name,
   publisher: name,
-  keywords: [name, "computer science education", "AI literacy", "robotics education", "software engineering"],
+  authors: [{ name: fullName, url: profileUrl }],
+  creator: fullName,
+  keywords: null,
+  robots: { index: true, follow: true },
   alternates: { canonical: profileUrl },
   openGraph: {
     type: "profile",
@@ -34,13 +32,13 @@ export const metadata: Metadata = {
     title,
     description,
     url: profileUrl,
-    images: [portrait],
+    images: [BRETT_PORTRAIT],
   },
   twitter: {
     card: "summary",
     title,
     description,
-    images: [{ url: portrait.url, alt: portrait.alt }],
+    images: [{ url: BRETT_PORTRAIT.url, alt: BRETT_PORTRAIT.alt }],
   },
 };
 
@@ -55,10 +53,19 @@ const profileJsonLd = {
     "@type": "Person",
     "@id": `${profileUrl}#person`,
     name,
+    alternateName: fullName,
+    givenName: "Brett",
+    additionalName: "Michael",
+    familyName: "Hannan",
     url: profileUrl,
-    image: new URL(portrait.url, SITE_URL).href,
+    description,
+    image: new URL(BRETT_PORTRAIT.url, SITE_URL).href,
     jobTitle: role,
+    sameAs: ["https://dblp.org/pid/156/6606.html"],
     knowsAbout: [
+      "Educational leadership",
+      "STEM program development",
+      "Gifted education",
       "Computer science education",
       "Artificial intelligence literacy",
       "Robotics education",
@@ -67,141 +74,112 @@ const profileJsonLd = {
   },
 };
 
+const career = [
+  {
+    organization: "Ursuline Academy",
+    role: "Computer science and mathematics teacher",
+    detail: "Teach AP computer science and honors calculus. Build interactive lessons for students to use in class and on their own.",
+    links: [{ href: "/", label: "Code with Brett classroom site" }],
+  },
+  {
+    organization: "Centner Academy",
+    role: "Director of Artificial Intelligence & Innovation",
+    detail: "Led school innovation work in artificial intelligence and coached robotics.",
+  },
+  {
+    organization: "The Greene School",
+    role: "Chief Innovation Officer, Assistant Head of School, and computer science teacher",
+    detail: "Developed STEM programs, presented on physical computing and virtual reality, and helped lead the transition to online learning.",
+    links: [
+      {
+        href: "https://www.fcis.org/uploaded/WORKSHOPS/2018_Convention/FCIS_Convention_Program_2018.pdf#page=13",
+        label: "Florida Council of Independent Schools session",
+      },
+      {
+        href: "https://www.wpbf.com/article/the-greene-school-goes-beyond-the-classroom-to-teaching-online/31783557",
+        label: "WPBF interview on online learning",
+      },
+    ],
+  },
+  {
+    organization: "The Sage School",
+    role: "Computer science and mathematics teacher",
+    detail: "Taught computer science and mathematics in a program designed for academically gifted learners.",
+    links: [{ href: "https://www.wordpress.sageschool.org/about-sage/fast-facts/", label: "About the gifted education program" }],
+  },
+  {
+    organization: "Royal Bank of Scotland",
+  },
+  {
+    organization: "Naval Undersea Warfare Center",
+    role: "Software engineering",
+  },
+];
+
 const projects = [
   {
     category: "AI education",
     name: "AI, the Brain, and Serviam",
-    description: "A classroom lesson I designed to help students explore how AI works and practice deciding when to use it.",
+    detail: "A classroom lesson on how AI works and how students can decide when to use it.",
     href: "/ursuline-ai/",
     action: "Open the AI literacy lesson",
   },
   {
     category: "Interactive math",
     name: "Function Garden",
-    description: "An interactive I built for exploring functions. Change the input and see how the ordered pairs, domain, and range fit together.",
+    detail: "An interactive exploration of functions. Change an input and see how ordered pairs, domain, and range fit together.",
     href: "/tools/function-garden/",
     action: "Try Function Garden",
   },
   {
-    category: "Web development",
+    category: "Independent web project",
     name: "New England Farm Guide",
-    description: "An independent web project that helps people discover farms in New England.",
+    detail: "A regional guide for finding farms in New England.",
     href: "https://newenglandfarmguide.com",
     action: "Visit New England Farm Guide",
   },
   {
-    category: "Web development",
+    category: "Independent web project",
     name: "New England Swimming Holes",
-    description: "An independent guide for finding swimming holes around New England.",
+    detail: "A guide to swimming holes around New England.",
     href: "https://newenglandswimmingholes.com",
     action: "Visit New England Swimming Holes",
   },
 ];
 
-const experience = [
-  "Centner Academy · Miami, FL — Director of Artificial Intelligence & Innovation; Robotics Coach & Founder",
-  "The Greene School · West Palm Beach, FL — Computer Science Teacher; Chief Innovation Officer & Founder",
-  "The Sage School · Foxborough, MA — Computer Science and Mathematics Teacher",
-  "Naval Undersea Warfare Center · Newport, RI — Software Engineering",
-];
-
-const education = [
-  "M.S. in Computation Sciences",
-  "B.S. in Software Engineering",
+const ambassadorPrograms = [
+  "MagicSchool AI",
+  "LEGO Education",
+  "Amazon Future Engineer",
+  "MIT Media Lab",
+  <a key="makey-makey" href="https://makeymakey.com/blogs/blog/introducing-our-fall-2018-ambassador-class">
+    Makey Makey, Fall 2018
+  </a>,
 ];
 
 const awards = [
+  <a key="stem-award" href="https://ansg.org/wp-content/uploads/2018/12/ANSG_Palm-Beach-Society_STEM_12.7.18.pdf#page=1">
+    Business Visionary STEM Innovation Award
+  </a>,
   "Governor’s Proclamation for STEAM Education",
-  "South Florida Business Visionary Award",
   "NASA Education Recognition for Maker Space Innovation",
   "Best Robotics Coach in South Florida",
 ];
 
-const memberships = [
-  "MagicSchool AI Ambassador",
-  "LEGO Education Ambassador",
-  "Amazon Future Engineer Teacher Ambassador",
-  "MIT Media Lab Ambassador",
-];
-
-const publications: ReactNode[] = [
+const research = [
+  <a key="ieee" href="https://doi.org/10.1109/WI-IAT.2014.180">
+    iHANDS: Intelligent Health Advising and Decision-Support Agent, IEEE/WI-IAT (2014)
+  </a>,
   "Applying Big Data Analytics in Bioinformatics and Medicine (2017)",
   "Focus on Healthful Fats and Diet Patterns (2017)",
-  <>
-    iHANDS: Intelligent Health Advising and Decision-Support Agent — IEEE/WI-IAT
-    Conference (2014) ·{" "}
-    <a
-      href="https://doi.org/10.1109/WI-IAT.2014.180"
-      target="_blank"
-      rel="noopener noreferrer"
-      className={styles.inlineLink}
-    >
-      View IEEE publication
-    </a>
-  </>,
-  "Featured in Palm Beach Post, South Florida Science Center, NASA Education, and MIT Media Lab pieces on classroom innovation and robotics",
 ];
 
-const catPhotos = [
-  {
-    src: "/media/about/cat/business-cat.jpg",
-    alt: "A black cat wearing a white collar and striped necktie at a desk behind a keyboard",
-  },
-  {
-    src: "/media/about/cat/yoga-mat.jpg",
-    alt: "A black cat lounging on an orange yoga mat with a waterfront view behind",
-  },
-  {
-    src: "/media/about/cat/sleeping-white-bed.jpg",
-    alt: "A black cat with white whiskers sleeping on a white quilted bedspread",
-  },
-  {
-    src: "/media/about/cat/sleeping-skyline.jpg",
-    alt: "A black cat sleeping in sunlight on a bed with a water and city skyline view",
-  },
-] as const;
-
-const lifePhotos = [
-  {
-    src: "/media/about/brett/graffiti-wall.jpg",
-    alt: "Brett Hannan with friends posing playfully in front of a colorful graffiti mural",
-  },
-  {
-    src: "/media/about/brett/robotics-students.jpg",
-    alt: "Brett Hannan with a student robotics team at an event",
-  },
-  {
-    src: "/media/about/brett/umass-graduation.jpg",
-    alt: "Brett Hannan at his University of Massachusetts Dartmouth graduation with family",
-  },
-  {
-    src: "/media/about/brett/umass-friends.jpg",
-    alt: "Brett Hannan smiling with friends indoors, wearing a UMass Dartmouth shirt",
-  },
-  {
-    src: "/media/about/brett/robotics-mentoring.jpg",
-    alt: "Brett Hannan talking with a student robotics team",
-  },
-  {
-    src: "/media/about/brett/bridge-city.jpg",
-    alt: "Brett Hannan in a blue jacket and sunglasses by a stone bridge overlooking a city",
-  },
-] as const;
-
-function BackgroundList({
-  title,
-  items,
-}: {
-  title: string;
-  items: readonly ReactNode[];
-}) {
+function BackgroundList({ title, items }: { title: string; items: readonly ReactNode[] }) {
   return (
-    <section className={styles.backgroundList}>
+    <section>
       <h3>{title}</h3>
       <ul>
-        {items.map((item, index) => (
-          <li key={index}>{item}</li>
-        ))}
+        {items.map((item, index) => <li key={index}>{item}</li>)}
       </ul>
     </section>
   );
@@ -209,88 +187,113 @@ function BackgroundList({
 
 export default function AboutPage() {
   return (
-    <main className={styles.portfolio}>
+    <main className={styles.portfolio} id="top">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }}
       />
-      <div className={styles.container}>
+      <div className={styles.scrollProgress} aria-hidden="true" />
+      <div className={styles.wrap}>
+        <nav className={styles.sectionNav} aria-label="Portfolio">
+          <a href="#experience">Experience</a>
+          <a href="#selected-work">Selected work</a>
+          <a href="#recognition">Recognition</a>
+        </nav>
         <header className={styles.hero}>
-          <div>
+          <div className={styles.heroText}>
             <h1>{name}</h1>
             <p className={styles.role}>{role}</p>
             <p className={styles.intro}>
-              I teach computer science and mathematics and build tools that
-              help students explore how things work. My work spans AI literacy,
-              robotics, interactive math, and independent web projects.
+              Brett Michael Hannan is an educator and educational leader with more
+              than 15 years of experience in school innovation, artificial
+              intelligence, robotics, and gifted education. He spent 10 years
+              building STEM programs in venture-backed startup schools.
             </p>
-            <div className={styles.actions}>
-              <a className={styles.primaryLink} href="#selected-work">
-                Explore my work
-              </a>
-              <Link className={styles.secondaryLink} href="/">
-                Visit Code with Brett
-              </Link>
-            </div>
           </div>
-          <div className={styles.portraitFrame}>
+          <figure className={styles.portrait}>
+            <div className={styles.portraitGeometry} aria-hidden="true" />
             <Image
-              src={portrait.url}
-              alt={portrait.alt}
-              width={portrait.width}
-              height={portrait.height}
-              className={styles.portrait}
+              src={BRETT_PORTRAIT.url}
+              alt={BRETT_PORTRAIT.alt}
+              width={BRETT_PORTRAIT.width}
+              height={BRETT_PORTRAIT.height}
+              sizes="(max-width: 42rem) 15rem, 25rem"
               priority
             />
-          </div>
+          </figure>
         </header>
+      </div>
 
-        <section id="selected-work" className={styles.section} aria-labelledby="work-heading">
-          <h2 id="work-heading">Selected work</h2>
-          <div className={styles.projects}>
-            {projects.map((project) => (
-              <article className={styles.project} key={project.href}>
+      <section id="experience" className={styles.experience} aria-labelledby="experience-heading">
+        <div className={`${styles.wrap} ${styles.experienceLayout}`}>
+          <div className={styles.experienceIntro}>
+            <h2 id="experience-heading">Experience</h2>
+            <figure className={styles.fieldPhoto}>
+              <Image
+                src="/media/about/brett/robotics-mentoring.jpg"
+                alt="Brett Hannan working with a student robotics team"
+                width={1024}
+                height={768}
+                sizes="(max-width: 42rem) 75vw, 24rem"
+              />
+              <figcaption>Working with a student robotics team</figcaption>
+            </figure>
+          </div>
+          <ol className={styles.timeline}>
+            {career.map((entry) => (
+              <li key={entry.organization}>
+                <h3>{entry.organization}</h3>
+                {entry.role && <p className={styles.jobTitle}>{entry.role}</p>}
+                {entry.detail && <p>{entry.detail}</p>}
+                {entry.links && (
+                  <ul className={styles.references}>
+                    {entry.links.map(({ href, label }) => (
+                      <li key={href}>
+                        {href === "/" ? <Link href={href}>{label}</Link> : <a href={href}>{label}</a>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="selected-work" className={`${styles.wrap} ${styles.section}`} aria-labelledby="work-heading">
+        <h2 id="work-heading">Selected work</h2>
+        <ProjectRail>
+          {projects.map((project) => (
+            <li key={project.href}>
+              <article className={styles.project}>
                 <p className={styles.category}>{project.category}</p>
                 <h3>{project.name}</h3>
-                <p>{project.description}</p>
+                <p>{project.detail}</p>
                 {project.href.startsWith("/") ? (
-                  <Link className={styles.inlineLink} href={project.href}>
-                    {project.action}
-                  </Link>
+                  <Link href={project.href}>{project.action}</Link>
                 ) : (
-                  <a className={styles.inlineLink} href={project.href}>
-                    {project.action}
-                  </a>
+                  <a href={project.href}>{project.action}</a>
                 )}
               </article>
-            ))}
-          </div>
-        </section>
+            </li>
+          ))}
+        </ProjectRail>
+      </section>
 
-        <section className={styles.section} aria-labelledby="background-heading">
-          <h2 id="background-heading">Background</h2>
-          <div className={styles.background}>
-            <BackgroundList title="Prior roles" items={experience} />
-            <BackgroundList title="Education" items={education} />
-            <BackgroundList title="Publications, research, and media" items={publications} />
-            <BackgroundList title="Awards" items={awards} />
-            <BackgroundList title="Clubs & memberships" items={memberships} />
-          </div>
-        </section>
+      <section id="recognition" className={`${styles.wrap} ${styles.section}`} aria-labelledby="recognition-heading">
+        <h2 id="recognition-heading">Recognition & research</h2>
+        <div className={styles.credentials}>
+          <BackgroundList title="Ambassadorships" items={ambassadorPrograms} />
+          <BackgroundList title="Awards" items={awards} />
+          <BackgroundList title="Selected publications" items={research} />
+          <BackgroundList title="Education" items={["M.S. in Computation Sciences", "B.S. in Software Engineering"]} />
+        </div>
+      </section>
 
-        <section className={styles.section} aria-labelledby="photos-heading">
-          <h2 id="photos-heading">Photos</h2>
-          <div className={styles.galleries}>
-            <PhotoCarousel photos={lifePhotos} label="Photos from life and work" />
-            <PhotoCarousel photos={catPhotos} label="Photos of a black cat" />
-          </div>
-        </section>
-
-        <footer className={styles.footer}>
-          <span>{name}</span>
-          <Link className={styles.inlineLink} href="/">Code with Brett classroom site</Link>
-        </footer>
-      </div>
+      <footer className={`${styles.wrap} ${styles.footer}`}>
+        <Link href="/">Code with Brett</Link>
+        <a href="#top">Back to top</a>
+      </footer>
     </main>
   );
 }
