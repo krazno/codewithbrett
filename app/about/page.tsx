@@ -81,19 +81,19 @@ const career = [
   {
     organization: "Ursuline Academy",
     role: "Computer science and mathematics teacher",
-    detail: "I teach AP Computer Science Principles, AP Computer Science A, and Honors Calculus.",
+    detail: "Teaches AP Computer Science Principles, AP Computer Science A, and Honors Calculus.",
     link: { href: "/", label: "Code with Brett classroom site" },
   },
   {
     organization: "Centner Academy",
     role: "Director of Artificial Intelligence & Innovation",
-    detail: "I led classroom AI initiatives and coached robotics teams as they took their prototypes to competition.",
+    detail: "Led classroom AI initiatives and coached robotics teams as they took their prototypes to competition.",
     link: { href: "https://centneracademy.com/robotics", label: "Centner Academy robotics program" },
   },
   {
     organization: "The Greene School",
     role: "Founding team, Chief Innovation Officer, and Assistant Head of School",
-    detail: "I helped launch the school and build its technology program.",
+    detail: "Helped launch the school and build its technology program.",
     link: {
       href: "https://www.thegreeneschool.com/about-us",
       label: "The Greene School’s history",
@@ -102,7 +102,7 @@ const career = [
   {
     organization: "The Sage School",
     role: "Computer science and mathematics teacher",
-    detail: "I designed and led STEAM programs for gifted learners.",
+    detail: "Designed and led STEAM programs for gifted learners.",
     link: {
       href: "https://www.wordpress.sageschool.org/2014/08/28/full-steam-ahead-at-sage/",
       label: "The Sage School’s iSTEAM announcement",
@@ -118,7 +118,7 @@ const career = [
   {
     organization: "Robotics summer programs",
     role: "Summer camp director and robotics instructor",
-    detail: "I directed a computer science robotics camp and taught summer robotics for Fall River Public Schools.",
+    detail: "Directed a computer science robotics camp and taught summer robotics for Fall River Public Schools.",
     link: {
       href: "https://www.grantgroup.com/wp-content/uploads/2014/09/FallRiverEducator_Summer2013.pdf#page=9",
       label: "Fall River’s summer robotics program",
@@ -127,7 +127,7 @@ const career = [
   {
     organization: "Navitas at UMass Dartmouth",
     role: "Tutor",
-    detail: "I tutored students in the university’s international pathway program.",
+    detail: "Tutored students in the university’s international pathway program.",
     link: {
       href: "https://www.umassd.edu/media/umassdartmouth/neche/neche-2020/UMD-NECHE-2020-Comprehensive-Self-Study_forweb.pdf#page=113",
       label: "UMass Dartmouth’s Navitas program history",
@@ -175,7 +175,7 @@ const notes = [
       {
         label: "2014, IEEE/WIC/ACM",
         name: "iHANDs: Intelligent Health Advising and Decision-Support Agent",
-        detail: "I co-authored this paper on health-information fusion and decision support with Xiaoqin Zhang and Kristen Sethares.",
+        detail: "Co-authored with Xiaoqin Zhang and Kristen Sethares, the paper examines health-information fusion and decision support.",
         href: "https://dblp.org/rec/conf/webi/HannanZS14.html",
         action: "See the publication record and DOI",
       },
@@ -194,7 +194,7 @@ const notes = [
       {
         label: "2024, FIRST LEGO League",
         name: "South Florida Coaches of the Year",
-        detail: "Peter Valastro and I shared the coaching award.",
+        detail: "Shared the coaching award with Peter Valastro.",
         href: "https://centneracademy.com/uncategorized/centner-coaches-named-best-in-south-florida",
         action: "Read Centner Academy’s announcement",
       },
@@ -208,14 +208,14 @@ const notes = [
       {
         label: "2018, Makey Makey",
         name: "Inaugural Makey Makey Ambassador cohort",
-        detail: "Makey Makey highlighted my teaching guide on how software and hardware work together.",
+        detail: "Makey Makey highlighted Brett’s teaching guide on how software and hardware work together.",
         href: "https://makeymakey.com/blogs/blog/introducing-our-fall-2018-ambassador-class",
         action: "See the ambassador announcement",
       },
       {
         label: "2023–2025",
         name: "Amazon Future Engineer Teacher Ambassador",
-        detail: "I joined the inaugural teacher ambassador cohort.",
+        detail: "Joined the inaugural teacher ambassador cohort.",
         href: "https://www.aboutamazon.com/news/community/amazon-future-engineer-program",
         action: "Read about Amazon Future Engineer",
       },
@@ -223,12 +223,12 @@ const notes = [
         label: "2024 cohort",
         name: "LEGO Education Ambassador",
         href: "https://education.lego.com/en-us/resources/florida/",
-        action: "Read my comments on teaching with LEGO Education",
+        action: "Read Brett’s comments on teaching with LEGO Education",
       },
       {
         label: "2025",
         name: "MagicSchool Ambassador",
-        detail: "I joined the program as an educator working on classroom AI.",
+        detail: "Joined the program as an educator working on classroom AI.",
         href: "https://www.magicschool.ai/",
         action: "Visit MagicSchool",
       },
@@ -265,7 +265,7 @@ const notes = [
       {
         label: "2020, WPBF",
         name: "Taking The Greene School online",
-        detail: "I spoke with WPBF about how we kept students learning when classes moved online.",
+        detail: "Brett spoke with WPBF about keeping students engaged as classes moved online.",
         href: "https://www.wpbf.com/article/the-greene-school-goes-beyond-the-classroom-to-teaching-online/31783557",
         action: "Watch the WPBF interview",
       },
@@ -273,7 +273,7 @@ const notes = [
         label: "2022, Centner Academy",
         name: "Classroom and robotics work",
         href: "https://vimeo.com/780725666",
-        action: "Watch my Centner Academy video",
+        action: "Watch Brett’s Centner Academy video",
       },
     ],
   },
@@ -329,9 +329,9 @@ export default function AboutPage() {
             <h1>{name}</h1>
             <p className={styles.role}>{role}</p>
             <p className={styles.intro}>
-              I’m Brett Michael Hannan. I build school programs where students
+              Brett Michael Hannan builds school programs where students
               write software, design robots, and turn their drawings into working
-              prototypes. My work spans computer science, AI literacy, and digital
+              prototypes. His work spans computer science, AI literacy, and digital
               fabrication in classrooms and makerspaces.
             </p>
           </div>
@@ -354,8 +354,8 @@ export default function AboutPage() {
           <header className={styles.experienceIntro}>
             <h2 id="experience-heading">Experience</h2>
             <p>
-              I’ve spent more than 15 years in education, including a decade
-              building programs in venture-backed startup schools.
+              More than 15 years in education, including a decade building
+              programs in venture-backed startup schools.
             </p>
           </header>
           <ol className={styles.timeline}>
@@ -405,7 +405,7 @@ export default function AboutPage() {
             <p>
               The Mighty Bees earned a bid to regionals with a Makey Makey
               floor pad that let people explore Google Maps by walking in place.
-              I coached the team as they built and tested it.
+              Brett coached the team as they built and tested it.
             </p>
             <a href="https://centneracademy.com/kraz/mighty-bees-innovate-with-anywhere-machine">
               Read how the Mighty Bees built it
