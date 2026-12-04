@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Source_Sans_3 } from "next/font/google";
+import localFont from "next/font/local";
 import { ClassroomShell } from "./components/ClassroomShell";
 import { GoogleAnalyticsHead } from "./components/GoogleAnalytics";
 import {
@@ -15,16 +15,20 @@ import {
 import "./globals.css";
 import "katex/dist/katex.min.css";
 
-const sans = Source_Sans_3({
-  subsets: ["latin"],
+// Bundle the fonts so static builds do not depend on Google Fonts responses.
+const sans = localFont({
+  src: "./fonts/source-sans-3-latin.woff2",
+  weight: "400 700",
   variable: "--font-sans",
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
+const serif = localFont({
+  src: "./fonts/cormorant-garamond-latin.woff2",
+  weight: "400 700",
   variable: "--font-serif",
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 export const viewport: Viewport = {
