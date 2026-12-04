@@ -7,6 +7,8 @@
   --rule: #d4d1c8;
   --dark: #242a30;
   --gold: #f1ba8a;
+  --focus: #0d5964;
+  --focus-surface: var(--paper);
 
   flex: 1;
   background: var(--paper);
@@ -22,9 +24,14 @@
   text-underline-offset: 0.24em;
 }
 
-.portfolio :is(a, button, [tabindex]):focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 5px;
+.portfolio :is(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--focus-surface);
+}
+
+.portfolio :is(.experience, .section) {
+  scroll-margin-block-start: 1.5rem;
 }
 
 .scrollProgress {
@@ -35,15 +42,27 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  column-gap: clamp(1.15rem, 4vw, 2.5rem);
-  row-gap: 0.55rem;
-  padding-block: 1.25rem;
+  gap: 0.25rem clamp(0.5rem, 2.5vw, 1.5rem);
+  padding-block: 0.5rem;
   border-bottom: 1px solid var(--rule);
   font-size: 0.95rem;
   font-weight: 600;
 }
 
-.sectionNav a:hover,
+.sectionNav a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: 0.55rem;
+  border-radius: 0.15rem;
+}
+
+.sectionNav a:is(:hover, :focus-visible) {
+  background: var(--paper-dark);
+  color: var(--accent);
+  text-decoration: underline;
+}
+
 .footer a:hover {
   text-decoration: underline;
 }
@@ -51,10 +70,9 @@
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  min-height: min(67svh, 43rem);
   align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
-  padding-block: clamp(3rem, 7vw, 6.5rem);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding-block: clamp(2.5rem, 5.5vw, 4.75rem);
 }
 
 .hero h1,
@@ -67,12 +85,12 @@
 }
 
 .hero h1 {
-  font-size: clamp(4.5rem, 9vw, 8.5rem);
+  font-size: clamp(4rem, 8vw, 7.5rem);
   overflow-wrap: break-word;
 }
 
 .role {
-  margin-block-start: 1.1rem;
+  margin-block-start: 0.85rem;
   color: var(--accent);
   font-size: clamp(1.15rem, 2.5vw, 1.5rem);
   font-weight: 600;
@@ -81,7 +99,7 @@
 
 .intro {
   max-width: 34rem;
-  margin-block-start: 1rem;
+  margin-block-start: 0.8rem;
   color: var(--muted);
   font-size: clamp(1.06rem, 2vw, 1.23rem);
   line-height: 1.58;
@@ -90,7 +108,7 @@
 .portrait {
   position: relative;
   isolation: isolate;
-  width: min(100%, 23rem);
+  width: min(100%, 21rem);
   justify-self: center;
   aspect-ratio: 1;
 }
@@ -111,6 +129,9 @@
 }
 
 .experience {
+  --focus: var(--gold);
+  --focus-surface: var(--dark);
+
   padding-block: clamp(3.4rem, 8vw, 7rem);
   background: var(--dark);
   color: var(--paper);
@@ -129,25 +150,22 @@
 }
 
 .experienceIntro {
-  position: sticky;
-  top: 3rem;
+  align-self: start;
 }
 
-.fieldPhoto {
-  max-width: 22rem;
-  margin-block-start: 2rem;
+.experienceIntro p {
+  max-width: 34ch;
+  margin-block-start: 0.9rem;
+  color: #d1d7da;
+  font-size: 1.08rem;
+  line-height: 1.55;
 }
 
-.fieldPhoto img {
-  height: auto;
-  width: 100%;
-  border-radius: 0.15rem;
-}
-
-.fieldPhoto figcaption {
-  margin-block-start: 0.55rem;
-  color: #c9d0d3;
-  font-size: 0.93rem;
+@media (min-width: 42.001rem) and (min-height: 43rem) {
+  .experienceIntro {
+    position: sticky;
+    top: 2.5rem;
+  }
 }
 
 .timeline {
@@ -233,11 +251,185 @@
 
 .section {
   padding-block: clamp(3.4rem, 7vw, 6.25rem);
-  scroll-margin-top: 1rem;
 }
 
-.section + .section {
+.workSection {
+  padding-block-start: clamp(1.45rem, 3.5vw, 3rem);
+}
+
+.workSection h2 {
+  font-size: clamp(2.6rem, 6vw, 5.1rem);
+}
+
+.featureLayout {
+  display: grid;
+  grid-template-areas: "photo story";
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  margin-block-start: clamp(1.65rem, 3.5vw, 2.8rem);
+}
+
+.fieldPhoto {
+  grid-area: photo;
+  margin: 0;
+}
+
+.fieldPhoto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.15rem;
+}
+
+.fieldPhoto figcaption {
+  margin-block-start: 0.55rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.featureStory {
+  grid-area: story;
+  padding-block-start: 1rem;
+  border-top: 1px solid var(--ink);
+}
+
+.featureStory h3,
+.workSubhead {
+  color: var(--ink);
+  font-size: clamp(1.65rem, 3.25vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.13;
+  text-wrap: balance;
+}
+
+.featureStory > p:not(.projectContext) {
+  max-width: 50ch;
+  margin-block-start: 0.7rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.featureStory a,
+.project a,
+.recordList a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.featureStory a:hover,
+.project a:hover,
+.recordList a:hover {
+  color: var(--ink);
+}
+
+.featureStory a {
+  font-weight: 600;
+}
+
+.featureStory > a {
+  display: inline-block;
+  margin-block-start: 0.8rem;
+}
+
+.featureStory details {
+  margin-block-start: 0.85rem;
   border-top: 1px solid var(--rule);
+}
+
+.featureStory summary,
+.archiveItem summary {
+  width: fit-content;
+  max-width: 100%;
+  padding-block: 0.55rem;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.featureStory summary:hover,
+.archiveItem summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+.switchDemo {
+  --focus-surface: var(--paper-dark);
+
+  margin-block-start: 0.8rem;
+  padding: clamp(0.7rem, 2vw, 1rem);
+  border: 1px solid var(--rule);
+  background: var(--paper-dark);
+  font-size: 0.9rem;
+}
+
+.switchSteps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-block-end: 0.65rem;
+}
+
+.switchSteps li {
+  min-width: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  line-height: 1.3;
+}
+
+.switchLabel,
+.switchValue {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.switchLabel {
+  color: var(--muted);
+  font-size: 0.77rem;
+  font-weight: 600;
+}
+
+.switchValue {
+  margin-block-start: 0.2rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.switchControl {
+  min-height: 2.75rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.15rem;
+  background: var(--paper);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.switchControl:hover {
+  background: #efe2da;
+}
+
+.switchStatus {
+  display: block;
+  margin-block-start: 0.5rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.switchDemo[data-closed="true"] .switchSteps li {
+  border-color: #a6b5a4;
+  background: #eef2e9;
+}
+
+.switchDemo[data-closed="true"] :is(.switchValue, .switchStatus) {
+  color: #31553e;
+}
+
+.workSubhead {
+  margin-block-start: clamp(2rem, 4vw, 3.25rem);
 }
 
 .railControls {
@@ -291,36 +483,31 @@
   border-top: 1px solid var(--ink);
 }
 
-.project h3,
-.credentials h3 {
+.project h4,
+.recordList h3 {
   color: var(--ink);
   font-weight: 600;
   letter-spacing: -0.025em;
 }
 
-.project h3 {
+.project h4 {
   font-size: clamp(1.35rem, 3vw, 1.8rem);
   line-height: 1.12;
   text-wrap: balance;
 }
 
-.category {
+.projectContext,
+.recordLabel {
   margin-block-end: 0.55rem;
   color: var(--accent);
   font-size: 0.9rem;
   font-weight: 600;
 }
 
-.project > p:not(.category) {
+.project > p {
   max-width: 28rem;
   margin-block: 0.7rem 1rem;
   color: var(--muted);
-}
-
-.project a,
-.credentials a {
-  color: var(--accent);
-  text-decoration: underline;
 }
 
 .project a {
@@ -328,32 +515,53 @@
   font-weight: 600;
 }
 
-.project a:hover,
-.credentials a:hover {
-  color: var(--ink);
+.archive {
+  margin-block-start: clamp(1.6rem, 3vw, 2.25rem);
+  border-block-end: 1px solid var(--rule);
 }
 
-.credentials {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem clamp(2rem, 8vw, 7rem);
-  margin-block-start: 2rem;
-}
-
-.credentials section {
-  padding-block-start: 0.9rem;
+.archiveItem {
   border-top: 1px solid var(--rule);
 }
 
-.credentials h3 {
+.archiveItem summary {
   font-size: 1.35rem;
+  padding-block: 0.8rem;
 }
 
-.credentials ul {
+.recordList {
   display: grid;
-  gap: 0.4rem;
-  margin-block-start: 0.55rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem clamp(1.5rem, 5vw, 4rem);
+  padding-block: 0.25rem 1.35rem;
+}
+
+.recordList li {
+  max-width: 35rem;
+}
+
+.recordList h3 {
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  line-height: 1.2;
+}
+
+.recordLabel {
+  margin-block-end: 0.25rem;
+}
+
+.recordList :is(p, a):not(.recordLabel) {
+  margin-block-start: 0.4rem;
+  line-height: 1.5;
+}
+
+.recordList p:not(.recordLabel) {
   color: var(--muted);
+}
+
+.recordList a {
+  display: inline-block;
+  font-size: 0.94rem;
+  font-weight: 600;
 }
 
 .footer {
@@ -368,39 +576,73 @@
 }
 
 @media (max-width: 42rem) {
+  .sectionNav {
+    justify-content: flex-start;
+  }
+
   .hero,
   .experienceLayout,
-  .credentials {
+  .featureLayout,
+  .recordList {
     grid-template-columns: 1fr;
   }
 
+  .featureLayout {
+    grid-template-areas: "story" "photo";
+  }
+
   .hero h1 {
-    font-size: clamp(3.7rem, 14vw, 5.75rem);
+    font-size: clamp(3.2rem, 12.5vw, 5.75rem);
   }
 
   .hero {
-    min-height: auto;
-    gap: 2rem;
+    gap: 1.4rem;
+    padding-block: 2.2rem 2.8rem;
   }
 
   .portrait {
-    width: min(75%, 15rem);
+    width: min(62%, 13.5rem);
     justify-self: end;
     margin-inline-end: 0.45rem;
   }
 
-  .experienceIntro {
-    position: static;
+  .workSubhead {
+    margin-block-end: 0.95rem;
   }
 
-  .fieldPhoto {
-    width: min(85%, 20rem);
-    margin-block-start: 1.25rem;
+  .railControls {
+    display: none;
   }
 
   .projectRail {
-    grid-auto-columns: 86%;
-    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    gap: 0.65rem;
+    overflow: visible;
+    padding: 0;
+    scroll-snap-type: none;
+  }
+
+  .project {
+    min-height: auto;
+    padding: 1.1rem 0 0.85rem;
+  }
+}
+
+@media (max-width: 26rem) {
+  .switchSteps {
+    grid-template-columns: 1fr;
+  }
+
+  .switchSteps li {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+
+  .switchValue {
+    margin-block-start: 0;
   }
 }
 
@@ -419,15 +661,10 @@
       display: block;
       height: 2px;
       background: var(--accent);
+      pointer-events: none;
       transform-origin: left;
       animation: reading-progress linear both;
       animation-timeline: scroll(root block);
-    }
-
-    .portraitGeometry {
-      animation: portrait-drift linear both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 100%;
     }
 
     .timeline::after {
@@ -442,11 +679,6 @@
 @keyframes reading-progress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
-}
-
-@keyframes portrait-drift {
-  from { transform: translateY(0); }
-  to { transform: translateY(2.25rem); }
 }
 
 @keyframes timeline-progress {

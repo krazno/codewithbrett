@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { BRETT_PORTRAIT, SITE_URL } from "@/app/lib/site";
+import { FloorSwitch } from "./FloorSwitch";
 import { ProjectRail } from "./ProjectRail";
 import styles from "./portfolio.module.css";
 
 const name = "Brett Hannan";
 const fullName = "Brett Michael Hannan";
-const role = "Educator & STEM Program Builder";
-const title = `${name} | Education Leader in AI & Robotics`;
+const role = "Robotics coach and STEAM educator";
+const title = `${name} | Robotics Coach & STEAM Educator`;
 const description =
-  "Brett Michael Hannan is an educational leader with 15+ years of experience in school innovation, artificial intelligence, robotics, and gifted education.";
+  "Brett Michael Hannan is a robotics coach and STEAM educator with 15+ years in education. Explore his work in physical computing, AI literacy, and gifted education.";
 const profileUrl = `${SITE_URL}/about/`;
 
 export const metadata: Metadata = {
@@ -63,13 +63,13 @@ const profileJsonLd = {
     jobTitle: role,
     sameAs: ["https://dblp.org/pid/156/6606.html"],
     knowsAbout: [
-      "Educational leadership",
-      "STEM program development",
-      "Gifted education",
+      "Robotics",
+      "STEAM education",
+      "Physical computing",
       "Computer science education",
-      "Artificial intelligence literacy",
-      "Robotics education",
-      "Software engineering",
+      "Educational leadership",
+      "Gifted education",
+      "AI literacy",
     ],
   },
 };
@@ -78,34 +78,32 @@ const career = [
   {
     organization: "Ursuline Academy",
     role: "Computer science and mathematics teacher",
-    detail: "Teach AP computer science and honors calculus. Build interactive lessons for students to use in class and on their own.",
-    links: [{ href: "/", label: "Code with Brett classroom site" }],
+    detail: "I teach AP Computer Science Principles, AP Computer Science A, and Honors Calculus.",
+    link: { href: "/", label: "Code with Brett classroom site" },
   },
   {
     organization: "Centner Academy",
     role: "Director of Artificial Intelligence & Innovation",
-    detail: "Led school innovation work in artificial intelligence and coached robotics.",
+    detail: "I led work on classroom uses of AI and coached FIRST LEGO League teams.",
+    link: { href: "https://centneracademy.com/robotics", label: "Centner Academy robotics program" },
   },
   {
     organization: "The Greene School",
-    role: "Chief Innovation Officer, Assistant Head of School, and computer science teacher",
-    detail: "Developed STEM programs, presented on physical computing and virtual reality, and helped lead the transition to online learning.",
-    links: [
-      {
-        href: "https://www.fcis.org/uploaded/WORKSHOPS/2018_Convention/FCIS_Convention_Program_2018.pdf#page=13",
-        label: "Florida Council of Independent Schools session",
-      },
-      {
-        href: "https://www.wpbf.com/article/the-greene-school-goes-beyond-the-classroom-to-teaching-online/31783557",
-        label: "WPBF interview on online learning",
-      },
-    ],
+    role: "Founding team, Chief Innovation Officer, and Assistant Head of School",
+    detail: "I helped launch the school and build its technology program. At the Florida Council of Independent Schools convention, Denise Spirou and I were listed for a session on physical computing with Scratch and virtual reality.",
+    link: {
+      href: "https://www.fcis.org/uploaded/WORKSHOPS/2018_Convention/FCIS_Convention_Program_2018.pdf#page=13",
+      label: "Florida Council of Independent Schools program",
+    },
   },
   {
     organization: "The Sage School",
-    role: "Computer science and mathematics teacher",
-    detail: "Taught computer science and mathematics in a program designed for academically gifted learners.",
-    links: [{ href: "https://www.wordpress.sageschool.org/about-sage/fast-facts/", label: "About the gifted education program" }],
+    role: "STEAM program design and teaching",
+    detail: "I designed and led STEAM programs for gifted learners and taught computer science and mathematics.",
+    link: {
+      href: "https://www.wordpress.sageschool.org/2014/08/28/full-steam-ahead-at-sage/",
+      label: "The Sage School’s iSTEAM announcement",
+    },
   },
   {
     organization: "Royal Bank of Scotland",
@@ -118,72 +116,121 @@ const career = [
 
 const projects = [
   {
-    category: "AI education",
-    name: "AI, the Brain, and Serviam",
-    detail: "A classroom lesson on how AI works and how students can decide when to use it.",
-    href: "/ursuline-ai/",
-    action: "Open the AI literacy lesson",
-  },
-  {
-    category: "Interactive math",
     name: "Function Garden",
-    detail: "An interactive exploration of functions. Change an input and see how ordered pairs, domain, and range fit together.",
+    detail: "Change an input and watch what happens to the ordered pairs, domain, and range.",
     href: "/tools/function-garden/",
     action: "Try Function Garden",
   },
   {
-    category: "Independent web project",
+    name: "AI, the Brain, and Serviam",
+    detail: "A lesson I use to help students understand how AI works and decide when to use it.",
+    href: "/ursuline-ai/",
+    action: "Explore the AI literacy lesson",
+  },
+  {
     name: "New England Farm Guide",
-    detail: "A regional guide for finding farms in New England.",
+    detail: "An independent guide for finding farms across New England.",
     href: "https://newenglandfarmguide.com",
     action: "Visit New England Farm Guide",
   },
   {
-    category: "Independent web project",
     name: "New England Swimming Holes",
-    detail: "A guide to swimming holes around New England.",
+    detail: "An independent guide to places to swim across New England.",
     href: "https://newenglandswimmingholes.com",
     action: "Visit New England Swimming Holes",
   },
 ];
 
-const ambassadorPrograms = [
-  "MagicSchool AI",
-  "LEGO Education",
-  "Amazon Future Engineer",
-  "MIT Media Lab",
-  <a key="makey-makey" href="https://makeymakey.com/blogs/blog/introducing-our-fall-2018-ambassador-class">
-    Makey Makey, Fall 2018
-  </a>,
+const notes = [
+  {
+    title: "Research & publications",
+    records: [
+      {
+        label: "2014, IEEE/WIC/ACM",
+        name: "iHANDs: Intelligent Health Advising and Decision-Support Agent",
+        detail: "I co-authored this paper on health-information fusion and decision support with Xiaoqin Zhang and Kristen Sethares.",
+        href: "https://dblp.org/rec/conf/webi/HannanZS14.html",
+        action: "See the publication record and DOI",
+      },
+      {
+        label: "2024, Research citation",
+        name: "U.S. Patent 12,169,767",
+        detail: "Curai’s patent on machine learning systems cites the iHANDs paper in its references.",
+        href: "https://patents.justia.com/patent/12169767",
+        action: "See the patent references",
+      },
+    ],
+  },
+  {
+    title: "Speaking & workshops",
+    records: [
+      {
+        label: "February 2027, Scheduled",
+        name: "Branching Stories on Paper",
+        detail: "A teen coding workshop on using paper stories to teach flowcharts, variables, and testing.",
+        href: "https://www.clicweb.org/wp-content/uploads/2026/11/2027-VWW-Thursday-Descriptions.pdf#page=3",
+        action: "See the workshop description",
+      },
+      {
+        label: "April 2025, FIRST Championship program",
+        name: "Building Beyond Bricks",
+        detail: "The program listed Peter Valastro and me for a session on turning 3D CAD designs into LEGO build instructions and programming the builds in Scratch.",
+        href: "https://www.chiefdelphi.com/uploads/short-url/cqTeEVySrjxrGcfbmIhXXCbKvc2.pdf#page=7",
+        action: "See the FIRST Championship schedule",
+      },
+    ],
+  },
+  {
+    title: "Awards & ambassadorships",
+    records: [
+      {
+        label: "2024, FIRST LEGO League",
+        name: "South Florida Coaches of the Year",
+        detail: "Peter Valastro and I shared the coaching award.",
+        href: "https://centneracademy.com/uncategorized/centner-coaches-named-best-in-south-florida",
+        action: "Read Centner Academy’s announcement",
+      },
+      {
+        label: "2018, South Florida Science Center and Aquarium",
+        name: "Business Visionary Award",
+        detail: "Part of the center’s STEM Innovation Awards.",
+        href: "https://aroundwellington.com/science-center-presents-the-stem-innovation-awards/",
+        action: "Read the STEM Innovation Awards coverage",
+      },
+      {
+        label: "2018, Makey Makey",
+        name: "Inaugural Makey Makey Ambassador cohort",
+        detail: "Makey Makey highlighted my teaching guide on how software and hardware work together.",
+        href: "https://makeymakey.com/blogs/blog/introducing-our-fall-2018-ambassador-class",
+        action: "See the ambassador announcement",
+      },
+      {
+        label: "LEGO Education",
+        name: "LEGO Education Ambassador",
+        href: "https://education.lego.com/en-us/resources/florida/",
+        action: "Read my LEGO Education classroom perspective",
+      },
+    ],
+  },
+  {
+    title: "Press & media",
+    records: [
+      {
+        label: "2020, WPBF",
+        name: "Taking The Greene School online",
+        detail: "I spoke with WPBF about how we kept students learning when classes moved online.",
+        href: "https://www.wpbf.com/article/the-greene-school-goes-beyond-the-classroom-to-teaching-online/31783557",
+        action: "Watch the WPBF interview",
+      },
+      {
+        label: "Centner Academy",
+        name: "Classroom and robotics work",
+        href: "https://vimeo.com/780725666",
+        action: "Watch my Centner Academy video",
+      },
+    ],
+  },
 ];
-
-const awards = [
-  <a key="stem-award" href="https://ansg.org/wp-content/uploads/2018/12/ANSG_Palm-Beach-Society_STEM_12.7.18.pdf#page=1">
-    Business Visionary STEM Innovation Award
-  </a>,
-  "Governor’s Proclamation for STEAM Education",
-  "NASA Education Recognition for Maker Space Innovation",
-  "Best Robotics Coach in South Florida",
-];
-
-const research = [
-  <a key="ieee" href="https://doi.org/10.1109/WI-IAT.2014.180">
-    iHANDS: Intelligent Health Advising and Decision-Support Agent, IEEE/WI-IAT (2014)
-  </a>,
-  "Applying Big Data Analytics in Bioinformatics and Medicine (2017)",
-  "Focus on Healthful Fats and Diet Patterns (2017)",
-];
-
-function BackgroundList({ title, items }: { title: string; items: readonly ReactNode[] }) {
-  return (
-    <section>
-      <h3>{title}</h3>
-      <ul>
-        {items.map((item, index) => <li key={index}>{item}</li>)}
-      </ul>
-    </section>
-  );
-}
 
 export default function AboutPage() {
   return (
@@ -195,79 +242,72 @@ export default function AboutPage() {
       <div className={styles.scrollProgress} aria-hidden="true" />
       <div className={styles.wrap}>
         <nav className={styles.sectionNav} aria-label="Portfolio">
-          <a href="#experience">Experience</a>
-          <a href="#selected-work">Selected work</a>
-          <a href="#recognition">Recognition</a>
+          <a href="#selected-work">Work</a>
+          <a href="#experience">Career</a>
+          <a href="#recognition">Research & awards</a>
         </nav>
         <header className={styles.hero}>
-          <div className={styles.heroText}>
+          <div>
             <h1>{name}</h1>
             <p className={styles.role}>{role}</p>
             <p className={styles.intro}>
-              Brett Michael Hannan is an educator and educational leader with more
-              than 15 years of experience in school innovation, artificial
-              intelligence, robotics, and gifted education. He spent 10 years
-              building STEM programs in venture-backed startup schools.
+              I’m Brett Michael Hannan. I teach computer science and calculus,
+              design STEAM programs, and have coached FIRST LEGO League teams.
+              I like projects where students can write the code, build the
+              hardware, and test the two together.
             </p>
           </div>
-          <figure className={styles.portrait}>
+          <div className={styles.portrait}>
             <div className={styles.portraitGeometry} aria-hidden="true" />
             <Image
               src={BRETT_PORTRAIT.url}
               alt={BRETT_PORTRAIT.alt}
               width={BRETT_PORTRAIT.width}
               height={BRETT_PORTRAIT.height}
-              sizes="(max-width: 42rem) 15rem, 25rem"
+              sizes="(max-width: 42rem) 13rem, 21rem"
               priority
             />
-          </figure>
+          </div>
         </header>
       </div>
 
-      <section id="experience" className={styles.experience} aria-labelledby="experience-heading">
-        <div className={`${styles.wrap} ${styles.experienceLayout}`}>
-          <div className={styles.experienceIntro}>
-            <h2 id="experience-heading">Experience</h2>
-            <figure className={styles.fieldPhoto}>
-              <Image
-                src="/media/about/brett/robotics-mentoring.jpg"
-                alt="Brett Hannan working with a student robotics team"
-                width={1024}
-                height={768}
-                sizes="(max-width: 42rem) 75vw, 24rem"
-              />
-              <figcaption>Working with a student robotics team</figcaption>
-            </figure>
-          </div>
-          <ol className={styles.timeline}>
-            {career.map((entry) => (
-              <li key={entry.organization}>
-                <h3>{entry.organization}</h3>
-                {entry.role && <p className={styles.jobTitle}>{entry.role}</p>}
-                {entry.detail && <p>{entry.detail}</p>}
-                {entry.links && (
-                  <ul className={styles.references}>
-                    {entry.links.map(({ href, label }) => (
-                      <li key={href}>
-                        {href === "/" ? <Link href={href}>{label}</Link> : <a href={href}>{label}</a>}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ol>
+      <section id="selected-work" className={`${styles.wrap} ${styles.section} ${styles.workSection}`} aria-labelledby="work-heading">
+        <h2 id="work-heading">Robotics, code & fabrication</h2>
+        <div className={styles.featureLayout}>
+          <article className={styles.featureStory}>
+            <p className={styles.projectContext}>FIRST LEGO League at Centner Academy</p>
+            <h3>The Anywhere Machine</h3>
+            <p>
+              The Mighty Bees, a team I coached, built a floor pad so people
+              could explore Google Maps by walking in place. They wired it to
+              a Makey Makey board, which turned their steps into keystrokes.
+            </p>
+            <a href="https://centneracademy.com/kraz/mighty-bees-innovate-with-anywhere-machine">
+              Read how the Mighty Bees built it
+            </a>
+            <details className={styles.archiveItem}>
+              <summary>Try a floor switch</summary>
+              <FloorSwitch />
+            </details>
+          </article>
+          <figure className={styles.fieldPhoto}>
+            <Image
+              src="/media/about/brett/robotics-mentoring.jpg"
+              alt="Brett Hannan speaking with students at a robotics event"
+              width={1024}
+              height={768}
+              sizes="(max-width: 42rem) 90vw, 42vw"
+            />
+            <figcaption>Coaching at a student robotics event.</figcaption>
+          </figure>
         </div>
-      </section>
 
-      <section id="selected-work" className={`${styles.wrap} ${styles.section}`} aria-labelledby="work-heading">
-        <h2 id="work-heading">Selected work</h2>
+        <h3 className={styles.workSubhead}>Teaching tools & side projects</h3>
         <ProjectRail>
           {projects.map((project) => (
             <li key={project.href}>
               <article className={styles.project}>
-                <p className={styles.category}>{project.category}</p>
-                <h3>{project.name}</h3>
+                <h4>{project.name}</h4>
                 <p>{project.detail}</p>
                 {project.href.startsWith("/") ? (
                   <Link href={project.href}>{project.action}</Link>
@@ -280,13 +320,54 @@ export default function AboutPage() {
         </ProjectRail>
       </section>
 
+      <section id="experience" className={styles.experience} aria-labelledby="experience-heading">
+        <div className={`${styles.wrap} ${styles.experienceLayout}`}>
+          <header className={styles.experienceIntro}>
+            <h2 id="experience-heading">Career</h2>
+            <p>
+              I’ve worked in education for more than 15 years. I spent 10 of
+              those years building programs in venture-backed startup schools.
+            </p>
+          </header>
+          <ol className={styles.timeline}>
+            {career.map((entry) => (
+              <li key={entry.organization}>
+                <h3>{entry.organization}</h3>
+                {entry.role && <p className={styles.jobTitle}>{entry.role}</p>}
+                {entry.detail && <p>{entry.detail}</p>}
+                {entry.link && (
+                  <p className={styles.references}>
+                    {entry.link.href === "/" ? (
+                      <Link href={entry.link.href}>{entry.link.label}</Link>
+                    ) : (
+                      <a href={entry.link.href}>{entry.link.label}</a>
+                    )}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       <section id="recognition" className={`${styles.wrap} ${styles.section}`} aria-labelledby="recognition-heading">
-        <h2 id="recognition-heading">Recognition & research</h2>
-        <div className={styles.credentials}>
-          <BackgroundList title="Ambassadorships" items={ambassadorPrograms} />
-          <BackgroundList title="Awards" items={awards} />
-          <BackgroundList title="Selected publications" items={research} />
-          <BackgroundList title="Education" items={["M.S. in Computation Sciences", "B.S. in Software Engineering"]} />
+        <h2 id="recognition-heading">Research & recognition</h2>
+        <div className={styles.archive}>
+          {notes.map((group) => (
+            <details key={group.title} className={styles.archiveItem}>
+              <summary>{group.title}</summary>
+              <ul className={styles.recordList}>
+                {group.records.map((record) => (
+                  <li key={record.href}>
+                    <p className={styles.recordLabel}>{record.label}</p>
+                    <h3>{record.name}</h3>
+                    {record.detail && <p>{record.detail}</p>}
+                    <a href={record.href}>{record.action}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
         </div>
       </section>
 

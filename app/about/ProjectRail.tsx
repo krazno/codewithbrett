@@ -50,10 +50,10 @@ export function ProjectRail({ children }: { children: ReactNode }) {
   return (
     <div>
       <div className={styles.railControls}>
-        <button type="button" disabled={!edges.previous} onClick={() => move(-1)} aria-controls="project-rail">
+        <button type="button" disabled={!edges.previous} onClick={() => move(-1)} aria-label="Previous project" aria-controls="project-rail">
           Previous
         </button>
-        <button type="button" disabled={!edges.next} onClick={() => move(1)} aria-controls="project-rail">
+        <button type="button" disabled={!edges.next} onClick={() => move(1)} aria-label="Next project" aria-controls="project-rail">
           Next
         </button>
       </div>
@@ -62,7 +62,7 @@ export function ProjectRail({ children }: { children: ReactNode }) {
         id="project-rail"
         ref={viewport}
         tabIndex={0}
-        aria-label="Selected projects"
+        aria-label="Teaching tools and side projects"
       >
         {children}
       </ul>
