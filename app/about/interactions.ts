@@ -9,7 +9,6 @@ export function enhancePortfolio(root: HTMLElement) {
   const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s);
   const all = <T extends HTMLElement>(s: string) =>
     Array.from(root.querySelectorAll<T>(s));
-  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const input = $<HTMLInputElement>("[data-search]");
   const archive = $<HTMLElement>("#archive");
   const rows = all<HTMLElement>("[data-index-row]");
@@ -292,29 +291,9 @@ export function enhancePortfolio(root: HTMLElement) {
     steps.forEach((step) => observer.observe(step));
     observers.push(observer);
   }
-  const cover = $<HTMLElement>(".cover");
-  let frame = 0;
-  function paint() {
-    if (!cover) return;
-    const rect = cover.getBoundingClientRect();
-    const offset =
-      motion.matches || matchMedia("(max-width:760px)").matches
-        ? 0
-        : Math.max(0, Math.min(12, -rect.top * 0.06));
-    cover.style.setProperty("--drift", offset.toFixed(1) + "px");
-    frame = 0;
-  }
-  const request = () => {
-    if (!frame) frame = requestAnimationFrame(paint);
-  };
-  window.addEventListener("scroll", request, { signal, passive: true });
-  window.addEventListener("resize", request, { signal, passive: true });
-  motion.addEventListener("change", request, options);
-  request();
   return () => {
     abort.abort();
     observers.forEach((observer) => observer.disconnect());
-    cancelAnimationFrame(frame);
     if (dialog?.open) dialog.close();
     delete root.dataset.enhanced;
   };

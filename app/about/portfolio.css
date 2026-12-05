@@ -247,114 +247,30 @@
   padding-inline: 0;
 }
 .bhv2 .portrait-art {
-  isolation: isolate;
-  position: relative;
-  height: 100%;
-  min-height: 420px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: min(100%, 26rem);
+  justify-self: center;
+  align-self: center;
+}
+.bhv2 .portrait-window {
+  display: block;
+  aspect-ratio: 1;
   overflow: hidden;
-}
-.bhv2 .portrait-field {
-  position: absolute;
-  inset: 7% 0 9%;
-  background: #2d3539;
-  z-index: -1;
-  overflow: hidden;
-  transform: translateY(calc(var(--drift, 0px) * -0.25));
-}
-.bhv2 .portrait-field:before {
-  position: absolute;
-  content: "";
-  width: 85%;
-  height: 95%;
-  right: -7%;
-  bottom: -6%;
-  transform: skewX(-17deg) translateY(var(--drift, 0px));
-  background: var(--orange);
-}
-.bhv2 .portrait-field:after {
-  position: absolute;
-  content: "";
-  height: 100%;
-  width: 9px;
-  right: 16%;
-  top: 0;
-  background: #12161924;
-  transform: skew(-17deg);
+  border-block-end: 3px solid var(--orange);
+  background: #e5e7eb;
 }
 .bhv2 .cover-portrait {
-  position: absolute;
-  z-index: 1;
-  max-width: unset;
-  width: min(120%, 575px);
-  height: auto;
-  bottom: 11%;
-  left: 50%;
-  transform: translate(-49%, calc(var(--drift, 0px) * 0.46));
-  filter: grayscale(1) contrast(1.1);
-  clip-path: polygon(
-    17% 74%,
-    23% 71%,
-    33% 68%,
-    36.5% 64.2%,
-    38% 61.5%,
-    37% 59%,
-    36% 56%,
-    35% 52.3%,
-    34.6% 44%,
-    33.5% 38%,
-    33.3% 32%,
-    34% 25%,
-    36% 20%,
-    39% 16.3%,
-    43% 13.4%,
-    47% 12.2%,
-    49% 12%,
-    52% 12.8%,
-    55% 13.2%,
-    60% 15.8%,
-    63.7% 19.4%,
-    66% 23.8%,
-    68% 27%,
-    68.4% 31%,
-    68% 37%,
-    69.5% 37.6%,
-    70.8% 41%,
-    71% 44.3%,
-    70.1% 48%,
-    68.5% 50.6%,
-    66.3% 51.5%,
-    65% 58%,
-    64.7% 61%,
-    67% 62.5%,
-    69% 67%,
-    73% 69.8%,
-    79% 72.2%,
-    82% 74.5%,
-    78% 79.4%,
-    72% 84%,
-    65.4% 87.3%,
-    58% 89.3%,
-    50% 90%,
-    42% 89.3%,
-    34% 86.8%,
-    28% 83.8%,
-    23% 80%
-  );
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .bhv2 .portrait-bottom {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 5%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
-  color: #f8efdf;
   gap: 8px;
+  margin-block-start: 9px;
+  color: #f8efdf;
+  font-size: 12px;
 }
 .bhv2 .portrait-bottom a {
   font-weight: 700;
@@ -967,7 +883,8 @@
   }
   .bhv2 .cover-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+    column-gap: clamp(8px, 2.5vw, 16px);
     align-items: stretch;
     min-height: 0;
     padding: 28px 0 30px;
@@ -986,22 +903,11 @@
     align-self: center;
     position: relative;
     z-index: 1;
-    font-size: clamp(61px, 15vw, 104px);
+    font-size: clamp(48px, 15.65vw, 104px);
     margin: 5px 0 14px;
   }
   .bhv2 .portrait-art {
     grid-area: 2/2;
-    min-height: 0;
-    height: 100%;
-    align-self: stretch;
-    overflow: hidden;
-  }
-  .bhv2 .portrait-field {
-    inset: 0;
-  }
-  .bhv2 .cover-portrait {
-    width: 139%;
-    bottom: -9%;
   }
   .bhv2 .portrait-bottom {
     display: none;
@@ -1127,20 +1033,6 @@
     display: block;
   }
 }
-.bhv2 .portrait-window {
-  position: absolute;
-  inset: 7% 0 9%;
-  overflow: hidden;
-  isolation: isolate;
-}
-.bhv2 .portrait-window .portrait-field {
-  inset: 0;
-}
-.bhv2 .portrait-window .cover-portrait {
-  width: min(143%, 760px);
-  bottom: 0;
-  transform: translate(-49%, calc(22% + var(--drift, 0px) * 0.46));
-}
 .bhv2 .arrow-ne,
 .bhv2 .arrow-se {
   position: relative;
@@ -1177,27 +1069,6 @@
 }
 .bhv2 .arrow-se {
   transform: rotate(90deg);
-}
-@media (max-width: 680px) {
-  .bhv2 .portrait-window {
-    inset: 0;
-  }
-  .bhv2 .portrait-window .cover-portrait {
-    width: 115%;
-    bottom: 0;
-    transform: translate(-49%, 18%);
-  }
-}
-
-.bhv2 .custom-portrait .cover-portrait {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 32%;
-  clip-path: none;
-  filter: none;
-  transform: none;
 }
 .bhv2 .talk-image {
   aspect-ratio: 2.1;
@@ -1412,11 +1283,6 @@
     transition: none !important;
     scroll-behavior: auto !important;
   }
-  .bhv2 .portrait-field,
-  .bhv2 .portrait-field:before,
-  .bhv2 .cover-portrait {
-    --drift: 0px !important;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(.bhv2) {
@@ -1445,8 +1311,4 @@
   font-size: 13px;
   color: var(--quiet);
   margin: 2px 0 5px;
-}
-.bhv2 .portrait-art:focus-within {
-  outline: 3px solid #0086ae;
-  outline-offset: -3px;
 }
