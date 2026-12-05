@@ -9,6 +9,7 @@ import {
 } from "../lib/brett-portfolio/catalog";
 import imageSlots from "../lib/brett-portfolio/slots.json";
 import settings from "../lib/brett-portfolio/settings.json";
+import ContactPhotos from "./ContactPhotos";
 
 const navigation = [
   ["Experience", "#experience"],
@@ -23,6 +24,9 @@ const nav = () =>
       {label}
     </a>
   ));
+function archiveCategoryLabel(category: string) {
+  return category === "Schools" ? "Schools and Industries" : category;
+}
 function Links({ record }: { record: PortfolioRecord }) {
   return (
     <div className="source-links">
@@ -285,7 +289,7 @@ function Archive() {
                 data-filter={c}
                 aria-pressed={c === "All"}
               >
-                {c}
+                {archiveCategoryLabel(c)}
               </button>
             ))}
           </div>
@@ -306,7 +310,7 @@ function Archive() {
               id={"archive-" + c.toLowerCase().replace(/[^a-z]+/g, "-")}
             >
               <summary>
-                <span>{c}</span>
+                <span>{archiveCategoryLabel(c)}</span>
                 <span className="total">{group.length}</span>
               </summary>
               <ul className="records">
@@ -392,6 +396,7 @@ function Viewer() {
 export default function Portfolio() {
   const hero = mediaById.portrait;
   const roles = ["Software engineer.", "Educator.", "School leader."];
+  const graduateDegree = requireRecord("education-ms");
 
   const talks = ["clic", "educon", "site-transfer"].map(requireRecord);
   return (
@@ -518,9 +523,7 @@ export default function Portfolio() {
                   <p className="talk-date">{r.date}</p>
                   <h3>{r.title}</h3>
                   <p>{r.context}</p>
-                  <p className="meta">
-                    {r.status} · {r.location}
-                  </p>
+                  {r.location ? <p className="meta">{r.location}</p> : null}
                   <Links record={r} />
                 </article>
               ))}
@@ -546,12 +549,11 @@ export default function Portfolio() {
             <div className="credential">
               <p className="eyeline">University of Massachusetts Dartmouth</p>
               <p>
-                <strong>B.S. in Computer Science</strong> · Software Engineering
-                concentration · Cum laude, 2011
+                <strong>{graduateDegree.title}</strong> · {graduateDegree.date}
               </p>
               <p>
-                My graduate research examined how software can support decisions
-                when the available information is incomplete.
+                <strong>B.S. in Computer Science</strong> · Software Engineering
+                concentration · Cum laude, 2011
               </p>
               <RecordImages record={requireRecord("education")} />
             </div>
@@ -559,16 +561,17 @@ export default function Portfolio() {
               <article className="paper">
                 <p className="eyeline">IEEE/WIC/ACM · 2014</p>
                 <h3>
-                  How can software help people make sense of health information?
+                  AI decision support when the evidence is incomplete
                 </h3>
                 <p>
-                  I was first author on a paper with Xiaoqin Zhang and Kristen
-                  Sethares at UMass Dartmouth. We published{" "}
+                  At UMass Dartmouth, I was first author on{" "}
                   <cite>
                     iHANDs: Intelligent Health Advising and Decision-Support
                     Agent
                   </cite>{" "}
-                  in the conference proceedings.
+                  with Xiaoqin Zhang and Kristen Sethares. Our prototype used
+                  electronic health record context to guide its search, then
+                  combined evidence from the web and a medical knowledge base.
                 </p>
                 <Links record={requireRecord("ihands")} />
               </article>
@@ -737,6 +740,7 @@ export default function Portfolio() {
               </a>
             </div>
           </div>
+          <ContactPhotos />
         </section>
       </main>
       <footer className="footer">
