@@ -6,7 +6,6 @@ import {
   BRETT_FULL_NAME,
   BRETT_PROFILE_UPDATED,
   BRETT_TEACHING_ROLE,
-  SITE_DESCRIPTION,
   SITE_URL,
 } from "@/app/lib/site";
 import Enhancements from "./Enhancements";
@@ -16,8 +15,11 @@ import "./portfolio.css";
 const canonical = `${SITE_URL}/about/`;
 const publicName = "Brett Hannan";
 const personId = `${canonical}#person`;
-const title = `${BRETT_FULL_NAME} | Software Engineer & Educator`;
-const description = SITE_DESCRIPTION;
+const title = `${publicName} | Software Engineer, Educator & School Leader`;
+const description =
+  "Explore Brett Hannan's school leadership, software engineering, AI research, conference speaking, honors, and independently developed websites.";
+const biography =
+  "Brett Hannan is a software engineer, educator, and school leader whose work spans enterprise software, applied AI research, founding-school leadership, and national conference presentations.";
 const socialCard = {
   url: new URL("/media/brett-portfolio/social-card-atlantic.jpg", SITE_URL).href,
   width: 1200,
@@ -55,7 +57,7 @@ export const metadata: Metadata = {
 };
 
 const paper = requireRecord("ihands");
-const faculty = requireRecord("ursuline");
+const facultyProfileUrl = requireRecord("ursuline").links[0].url;
 const publicationUrl = "https://doi.org/10.1109/WI-IAT.2014.180";
 const profile = {
   "@context": "https://schema.org",
@@ -75,7 +77,7 @@ const profile = {
     additionalName: "Michael",
     familyName: "Hannan",
     url: canonical,
-    description,
+    description: biography,
     image: new URL(mediaById.portrait.file, SITE_URL).href,
     jobTitle: BRETT_TEACHING_ROLE,
     worksFor: {
@@ -96,9 +98,21 @@ const profile = {
       url: "https://www.umassd.edu/",
     },
     sameAs: [
-      faculty.links[0].url,
+      facultyProfileUrl,
       settings.contact,
       "https://dblp.org/pid/156/6606.html",
+    ],
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "Speaking and collaboration",
+        url: `${canonical}#contact`,
+      },
+      {
+        "@type": "ContactPoint",
+        contactType: "Ursuline Academy school inquiries",
+        url: facultyProfileUrl,
+      },
     ],
     memberOf: {
       "@type": "ProgramMembership",
@@ -112,6 +126,7 @@ const profile = {
     knowsAbout: [
       ...Object.values(BRETT_COURSE_NAMES),
       "Software engineering",
+      "Applied AI research",
       "STEAM education",
       "Educational leadership",
       "Computer science education",

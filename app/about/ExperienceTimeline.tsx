@@ -16,23 +16,22 @@ import {
 import type { PortfolioRecord } from "../lib/brett-portfolio/catalog";
 import "./experience-timeline.css";
 
-const careerOrder: [string, LucideIcon][] = [
-  ["ap-reader", ClipboardCheck],
-  ["research", BrainCircuit],
-  ["lab", CodeXml],
-  ["navitas", BookOpen],
-  ["hsrc", Route],
-  ["fallriver", Bot],
-  ["camp", Cog],
-  ["rbs", ChartNoAxesColumnIncreasing],
-  ["nuwc", ShipWheel],
-  ["admissions", MapPin],
-];
+const roleIcons: Record<string, LucideIcon> = {
+  "ap-reader": ClipboardCheck,
+  research: BrainCircuit,
+  lab: CodeXml,
+  navitas: BookOpen,
+  hsrc: Route,
+  fallriver: Bot,
+  camp: Cog,
+  rbs: ChartNoAxesColumnIncreasing,
+  nuwc: ShipWheel,
+  admissions: MapPin,
+};
 
-const roleDetails = new Map(
-  careerOrder.map(([id, Icon], position) => [id, { Icon, position }]),
-);
-const otherRole = { Icon: BriefcaseBusiness, position: careerOrder.length };
+function lastYear(record: PortfolioRecord) {
+  return Number(record.date.match(/\b\d{4}\b/g)?.at(-1) ?? 0);
+}
 
 export default function ExperienceTimeline({
   records,
@@ -43,15 +42,14 @@ export default function ExperienceTimeline({
   renderPhoto?: (record: PortfolioRecord) => ReactNode;
   renderSupportingContent?: (record: PortfolioRecord) => ReactNode;
 }) {
-  const timeline = records
-    .map((record) => ({ record, ...(roleDetails.get(record.id) ?? otherRole) }))
-    .sort((left, right) => left.position - right.position);
+  const timeline = [...records].sort((left, right) => lastYear(right) - lastYear(left));
 
   return (
     <details className="extras experience-disclosure">
       <summary>More professional experience</summary>
       <ol className="experience-timeline" role="list">
-        {timeline.map(({ record, Icon }) => {
+        {timeline.map((record) => {
+          const Icon = roleIcons[record.id] ?? BriefcaseBusiness;
           const metadata = [record.date, record.location].filter(Boolean).join(" · ");
           return (
             <li key={record.id}>

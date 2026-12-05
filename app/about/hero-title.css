@@ -1,0 +1,58 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  .bhv2 .hero-title {
+    --hero-drop-step: 73ms;
+    --hero-drop-duration: 330ms;
+  }
+
+  .bhv2 .hero-title :is(.hero-title-letter, .hero-title-period) {
+    position: relative;
+  }
+
+  .bhv2 .hero-title-letter {
+    animation: bh-hero-letter-drop var(--hero-drop-duration) cubic-bezier(0.22, 0.72, 0.31, 1) both;
+    animation-delay: calc(var(--hero-letter-index) * var(--hero-drop-step));
+  }
+
+  .bhv2 .hero-title-period {
+    animation: bh-hero-period-drop 435ms ease-out both;
+    animation-delay: calc(var(--hero-letter-index) * var(--hero-drop-step) + var(--hero-drop-duration) + 12ms);
+  }
+}
+
+@keyframes bh-hero-letter-drop {
+  from {
+    inset-block-start: -0.28em;
+    opacity: 0;
+  }
+
+  to {
+    inset-block-start: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes bh-hero-period-drop {
+  0% {
+    inset-block-start: -0.46em;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.42, 0, 0.84, 0.62);
+  }
+
+  54% {
+    inset-block-start: 0;
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+
+  74% {
+    inset-block-start: -0.12em;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+
+  91%,
+  100% {
+    inset-block-start: 0;
+    opacity: 1;
+  }
+}

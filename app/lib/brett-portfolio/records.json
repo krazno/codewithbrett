@@ -56,9 +56,9 @@
     "category": "Schools",
     "title": "Ursuline Academy",
     "context": "Computer science and mathematics teacher",
-    "description": "At Ursuline Academy in Dedham, Massachusetts, I teach AP Computer Science Principles, AP Computer Science A, and Advanced Calculus Honors.",
+    "description": "My courses include AP Computer Science Principles, AP Computer Science A, and Advanced Calculus Honors.",
     "date": "",
-    "location": "Dedham, Massachusetts",
+    "location": "",
     "status": "",
     "art": "UA",
     "assetSlot": "08",
@@ -92,7 +92,7 @@
     "category": "Schools",
     "title": "Centner Academy",
     "context": "Middle and high school principal, academic dean, and AI educator",
-    "description": "I served as middle and high school principal and academic dean at Centner Academy, an independent Miami school focused on entrepreneurship and hands-on learning. I directed AI and innovation, taught physics, and co-coached FIRST LEGO League with Peter Valastro.",
+    "description": "As middle and high school principal and academic dean, I led academic programs with an entrepreneurial focus. I directed AI and innovation, taught physics, and co-coached FIRST LEGO League with Peter Valastro.",
     "date": "",
     "location": "Miami, Florida",
     "status": "",
@@ -114,7 +114,7 @@
     "category": "Schools",
     "title": "The Greene School",
     "context": "Founding team member, Director of Technology, and school leader",
-    "description": "As a founding team member at The Greene School, I built learning spaces, hired teachers, and developed the school’s innovation, computer science, and robotics programs. I also served as Chief Innovation Officer and Assistant Head of School. In 2018, I received the Business Visionary Award from the South Florida Science Center and Aquarium for our early-childhood STEM programming.",
+    "description": "I joined the founding team as Director of Technology and built learning spaces, hired teachers, and developed the school’s innovation, computer science, and robotics programs. I also served as Chief Innovation Officer and Assistant Head of School. In 2018, I received the Business Visionary Award from the South Florida Science Center and Aquarium for our early-childhood STEM programming.",
     "date": "",
     "location": "West Palm Beach, Florida",
     "status": "",
@@ -144,7 +144,7 @@
     "category": "Schools",
     "title": "The Sage School",
     "context": "Director of Technology and K–8 Computer Science",
-    "description": "At The Sage School, I developed K–8 computer science curriculum for academically gifted learners and helped put the school’s iSTEAM approach into practice. I built a computational science lab and makerspace, managed campus technology for a community of more than 300, and received a proclamation from the Massachusetts governor.",
+    "description": "I developed K–8 computer science curriculum for academically gifted learners and helped put the school’s iSTEAM approach into practice. I built a computational science lab and makerspace, managed campus technology for a community of more than 300, and received a proclamation from the Massachusetts governor.",
     "date": "",
     "location": "Foxborough, Massachusetts",
     "status": "",
@@ -363,7 +363,11 @@
       },
       {
         "url": "https://dblp.org/rec/conf/webi/HannanZS14.html",
-        "label": "Read the publication record"
+        "label": "View the DBLP publication record"
+      },
+      {
+        "url": "https://openalex.org/works/W1966430651",
+        "label": "View the OpenAlex publication record"
       },
       {
         "url": "https://doi.org/10.1109/WI-IAT.2014.180",

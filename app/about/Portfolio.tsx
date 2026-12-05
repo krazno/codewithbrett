@@ -1,18 +1,23 @@
 import {
-  categories,
   inCategory,
   mediaById,
-  records,
   requireRecord,
   type PortfolioRecord,
   type PortfolioMedia,
 } from "../lib/brett-portfolio/catalog";
 import imageSlots from "../lib/brett-portfolio/slots.json";
 import settings from "../lib/brett-portfolio/settings.json";
-import { BRETT_COURSE_LIST } from "../lib/site";
+import Archive from "./Archive";
 import ContactPhotos from "./ContactPhotos";
 import ExperienceTimeline from "./ExperienceTimeline";
-import FeatureCard from "./FeatureCard";
+import HeroTitle from "./HeroTitle";
+import {
+  EducationFoundation,
+  HonorsChapter,
+  ResearchChapter,
+} from "./PortfolioCredentials";
+import SpeakingSection from "./SpeakingSection";
+import contactPhotos from "./contact-photos.json";
 
 const navigation = [
   ["Experience", "#experience"],
@@ -27,9 +32,6 @@ const nav = () =>
       {label}
     </a>
   ));
-function archiveCategoryLabel(category: string) {
-  return category === "Schools" ? "Schools and Industries" : category;
-}
 function Links({ record }: { record: PortfolioRecord }) {
   if (!record.links.length) return null;
   return (
@@ -52,16 +54,18 @@ function Picture({
   asset,
   eager = false,
   decorative = false,
+  sizes = "(max-width: 680px) 93vw, 52vw",
 }: {
   asset: PortfolioMedia;
   eager?: boolean;
   decorative?: boolean;
+  sizes?: string;
 }) {
   return (
     <img
       src={asset.file}
       srcSet={renditionSet(asset)}
-      sizes="(max-width: 680px) 93vw, 52vw"
+      sizes={sizes}
       alt={decorative ? "" : asset.alt}
       width={asset.width}
       height={asset.height}
@@ -76,11 +80,13 @@ function Media({
   slot,
   kind = "",
   eager = false,
+  sizes,
 }: {
   id: string;
   slot: string;
   kind?: string;
   eager?: boolean;
+  sizes?: string;
 }) {
   const asset = mediaById[id];
   if (!asset) return null;
@@ -95,7 +101,7 @@ function Media({
       data-source={asset.source}
       aria-label={"Enlarge image: " + asset.alt}
     >
-      <Picture asset={asset} eager={eager} />
+      <Picture asset={asset} eager={eager} sizes={sizes} />
       <span className="expand-mark" aria-hidden="true">
         +
       </span>
@@ -118,19 +124,6 @@ function RecordImages({ record }: { record: PortfolioRecord }) {
     </div>
   );
 }
-function Art({ r, label = r.art }: { r: PortfolioRecord; label?: string }) {
-  return (
-    <div
-      className={
-        "record-art art-" + r.category.toLowerCase().replace(/[^a-z]+/g, "-")
-      }
-      data-asset-slot={r.assetSlot}
-      aria-hidden="true"
-    >
-      <span>{label}</span>
-    </div>
-  );
-}
 function SchoolTitleArt({
   record,
   mobile = false,
@@ -141,10 +134,11 @@ function SchoolTitleArt({
   const asset = mediaById[record.media];
   return (
     <div
+      aria-hidden={mobile || undefined}
       className={`school-title-art school-${record.id}${asset ? " school-has-photo" : ""}${mobile ? " school-title-mobile" : ""}`}
     >
       {asset ? <Picture asset={asset} decorative /> : null}
-      {mobile ? null : <span>{record.location}</span>}
+      {!mobile && record.location ? <span>{record.location}</span> : null}
       <strong>{record.title}</strong>
     </div>
   );
@@ -171,10 +165,8 @@ function SchoolStory() {
           Schools &amp; engineering<span className="period">.</span>
         </h2>
         <p className="career-intro">
-          Before leading school programs, I built software for financial
-          reporting, national defense, and university operations. Four schools
-          gave me the chance to put that experience to work as a teacher and
-          school leader.
+          Four school roles span advanced coursework, school leadership,
+          and building learning spaces and programs from the ground up.
         </p>
         {imageSlots["02"].current && mediaById[imageSlots["02"].current] ? (
           <div className="about-photo">
@@ -210,9 +202,7 @@ function SchoolStory() {
                 >
                   <SchoolTitleArt record={r} mobile />
                   <p className="eyeline career-school-name">{r.title}</p>
-                  <p className="career-meta">
-                    {[r.date, r.location].filter(Boolean).join(" · ")}
-                  </p>
+                  {r.location ? <p className="career-meta">{r.location}</p> : null}
                   <h3>{step.title}</h3>
                   <p className="role">{r.context}</p>
                   <p>{r.description}</p>
@@ -223,6 +213,7 @@ function SchoolStory() {
             })}
           </div>
         </div>
+        <EducationFoundation />
         <ExperienceTimeline
           records={inCategory("Schools").filter(
             (r) => !steps.some((s) => s.id === r.id),
@@ -243,107 +234,89 @@ function SchoolStory() {
     </section>
   );
 }
-function Archive() {
+const pressFeatures = [
+  {
+    id: "interview",
+    outlet: "WPBF 25",
+    type: "Interview",
+    linkLabel: "Read the WPBF interview",
+  },
+  {
+    id: "business",
+    outlet: "Palm Beach Society",
+    type: "Award coverage",
+    linkLabel: "Read the award coverage",
+  },
+  {
+    id: "laser-slides",
+    outlet: "Prezi",
+    type: "Presentation",
+    linkLabel: "Open the laser cutting slides",
+  },
+] as const;
+
+function PressSection() {
+  const release = requireRecord("press-hour-2016");
+  const sculley = contactPhotos[0];
   return (
-    <section
-      id="archive"
-      className="archive chapter"
-      aria-labelledby="archive-title"
-    >
+    <section className="media chapter" id="media" aria-labelledby="media-title">
       <div className="inner">
         <header className="chapter-head">
-          <div>
-            <p className="eyeline">Roles, publications, and appearances</p>
-            <h2 id="archive-title">
-              The archive<span className="period">.</span>
-            </h2>
-          </div>
-        </header>
-        <div className="index-tools">
-          <label htmlFor="bh-search">Search the archive</label>
-          <div className="searchline">
-            <input
-              type="search"
-              id="bh-search"
-              placeholder="Try robotics, SITE, or Makey Makey"
-              data-search=""
-            />
-            <button type="button" data-reset="" hidden>
-              Clear filters
-            </button>
-          </div>
-          <div
-            className="filters"
-            role="group"
-            aria-label="Filter records by category"
+          <h2 id="media-title">
+            Press &amp; media<span className="period">.</span>
+          </h2>
+          <a
+            className="plain-link"
+            href="#archive-media"
+            data-category-jump="Media"
           >
-            {["All", ...categories].map((c) => (
-              <button
-                key={c}
-                type="button"
-                data-filter={c}
-                aria-pressed={c === "All"}
-              >
-                {archiveCategoryLabel(c)}
-              </button>
-            ))}
+            Browse media records <i className="arrow-se" aria-hidden="true" />
+          </a>
+        </header>
+        <article className="press-lead" data-asset-slot={release.assetSlot}>
+          <figure>
+            <img
+              src={sculley.file}
+              srcSet={sculley.renditions
+                .map(({ file, width }) => `${file} ${width}w`)
+                .join(", ")}
+              sizes="(max-width: 680px) 90vw, 38vw"
+              alt=""
+              width={sculley.width}
+              height={sculley.height}
+              loading="lazy"
+              decoding="async"
+              style={{ objectPosition: sculley.position }}
+            />
+            <figcaption>{sculley.alt} Photo courtesy of Brett Hannan.</figcaption>
+          </figure>
+          <div className="press-lead-copy">
+            <p className="eyeline">PRWeb · December 2016</p>
+            <h3>{release.title}</h3>
+            <p className="press-description">{release.description}</p>
+            <Links record={release} />
           </div>
-          <p className="count" data-count="" aria-live="polite">
-            {records.length} records
-          </p>
+        </article>
+        <div className="press-grid">
+          {pressFeatures.map(({ id, outlet, type, linkLabel }) => {
+            const record = requireRecord(id);
+            return (
+              <article
+                key={id}
+                className="press-feature"
+                data-asset-slot={record.assetSlot}
+              >
+                <p className="eyeline">{type}</p>
+                <p className="press-outlet">{outlet}</p>
+                <h3>{record.title}</h3>
+                <p className="press-description">{record.description}</p>
+                <a className="plain-link" href={record.links[0].url}>
+                  {linkLabel} <i className="arrow-ne" aria-hidden="true" />
+                </a>
+              </article>
+            );
+          })}
         </div>
-        <p data-empty="" hidden>
-          No records match. Try a different word or clear the filters.
-        </p>
-        {categories.map((c) => {
-          const group = inCategory(c);
-          return (
-            <details
-              key={c}
-              data-group=""
-              className="archive-group"
-              id={"archive-" + c.toLowerCase().replace(/[^a-z]+/g, "-")}
-            >
-              <summary>
-                <span>{archiveCategoryLabel(c)}</span>
-                <span className="total">{group.length}</span>
-              </summary>
-              <ul className="records">
-                {group.map((r) => (
-                  <li
-                    data-category={c}
-                    data-index-row=""
-                    key={r.id}
-                    id={"record-" + r.id}
-                    data-asset-slot={r.assetSlot}
-                  >
-                    <div className="index-art">
-                      {r.media && mediaById[r.media] ? (
-                        <Media id={r.media} slot={r.assetSlot} />
-                      ) : (
-                        <Art r={r} />
-                      )}
-                    </div>
-                    <div>
-                      <p className="record-meta">
-                        {[r.date, r.context, r.location]
-                          .filter(Boolean)
-                          .join(" · ")}
-                      </p>
-                      <h3>{r.title}</h3>
-                      {r.status ? (
-                        <p className="record-status">{r.status}</p>
-                      ) : null}
-                      {r.description ? <p>{r.description}</p> : null}
-                      <Links record={r} />
-                      <RecordImages record={r} />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          );
-        })}
       </div>
     </section>
   );
@@ -391,9 +364,6 @@ function Viewer() {
 export default function Portfolio() {
   const hero = mediaById.portrait;
   const roles = ["Software engineer.", "Educator.", "School leader."];
-  const degrees = inCategory("Education");
-
-  const talks = ["clic", "educon", "site-transfer"].map(requireRecord);
   return (
     <div className="bhv2" id="top" lang="en-US">
       <a className="skip" href="#main-content">
@@ -416,28 +386,21 @@ export default function Portfolio() {
         <section className="cover" aria-labelledby="cover-title">
           <div className="inner cover-layout">
             <div className="cover-type">
-              <h1 id="cover-title">
-                <span>Brett</span>{" "}
-                <span>
-                  Hannan
-                  <span className="period" aria-hidden="true">
-                    .
-                  </span>
-                </span>
-              </h1>
+              <HeroTitle />
               <p className="roles">{roles.join(" ")}</p>
               <p className="lede">
-                I teach {BRETT_COURSE_LIST} at Ursuline Academy. I bring a
-                software engineering background and more than 15 years in
-                education to school leadership.
+                From enterprise software and applied AI research to
+                founding-school leadership and national conference
+                presentations, I build the systems, programs and learning
+                experiences that connect technology with education.
               </p>
               <div className="hero-actions">
                 <a className="solid" href="#experience">
-                  Explore schools &amp; engineering{" "}
+                  Explore experience{" "}
                   <span aria-hidden="true">↓</span>
                 </a>
                 <a className="ghost" href="#conferences">
-                  View speaking engagements{" "}
+                  Speaking &amp; research{" "}
                   <i className="arrow-se" aria-hidden="true" />
                 </a>
               </div>
@@ -469,107 +432,9 @@ export default function Portfolio() {
           </div>
         </section>
         <SchoolStory />
-        <section
-          className="talks chapter"
-          id="conferences"
-          aria-labelledby="speaking-title"
-        >
-          <div className="inner">
-            <header className="chapter-head">
-              <div>
-                <p className="eyeline">Upcoming conferences &amp; workshops</p>
-                <h2 id="speaking-title">
-                  Speaking<span className="period">.</span>
-                </h2>
-              </div>
-              <a
-                className="plain-link"
-                href="#archive-speaking"
-                data-category-jump="Speaking"
-              >
-                Browse speaking records{" "}
-                <i className="arrow-se" aria-hidden="true" />
-              </a>
-            </header>
-            <div className="feature-card-grid">
-              {talks.map((r) => (
-                <FeatureCard record={r} key={r.id}>
-                  <p className="feature-card-label">{r.date}</p>
-                  <h3>{r.title}</h3>
-                  <p>{r.context}</p>
-                  {r.location ? <p>{r.location}</p> : null}
-                  <Links record={r} />
-                </FeatureCard>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section
-          className="evidence chapter"
-          id="recognition"
-          aria-labelledby="research-title"
-        >
-          <div className="inner">
-            <header className="chapter-head">
-              <div>
-                <p className="eyeline">
-                  Education, scholarship, and recognition
-                </p>
-                <h2 id="research-title">
-                  Research &amp; honors<span className="period">.</span>
-                </h2>
-              </div>
-            </header>
-            <div className="credential">
-              {degrees.map((degree) => (
-                <div key={degree.id}>
-                  <h3>{degree.title}</h3>
-                  <p className="career-meta">
-                    {degree.context} · {degree.date}
-                  </p>
-                  <p>{degree.description}</p>
-                  <RecordImages record={degree} />
-                </div>
-              ))}
-            </div>
-            <div className="research-layout">
-              <article className="paper">
-                <p className="eyeline">IEEE/WIC/ACM · 2014</p>
-                <h3>
-                  AI decision support when the evidence is incomplete
-                </h3>
-                <p>
-                  At UMass Dartmouth, I was first author on{" "}
-                  <cite>
-                    iHANDs: Intelligent Health Advising and Decision-Support
-                    Agent
-                  </cite>{" "}
-                  with Xiaoqin Zhang and Kristen Sethares. Our prototype used
-                  electronic health record context to guide its search, then
-                  combined evidence from the web and a medical knowledge base.
-                </p>
-                <Links record={requireRecord("ihands")} />
-              </article>
-              <div className="honors">
-                {inCategory("Honors").map((r) => (
-                  <div key={r.id} data-asset-slot={r.assetSlot}>
-                    <span>{r.date}</span>
-                    <p>
-                      {r.links[0] ? (
-                        <a href={r.links[0].url}>{r.title}</a>
-                      ) : (
-                        r.title
-                      )}
-                      {r.id === "first-award" ? (
-                        <small>Shared the 2024 award with Peter Valastro</small>
-                      ) : null}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+        <SpeakingSection renderLinks={(record) => <Links record={record} />} />
+        <ResearchChapter />
+        <HonorsChapter />
         <section
           className="sites chapter"
           id="guides"
@@ -598,19 +463,11 @@ export default function Portfolio() {
                       <span>
                         {new URL(r.links[0].url).hostname.replace(/^www\./, "")}
                       </span>
-                      {id === "farm-guide" ? (
-                        <a
-                          className="map-credit"
-                          href="https://www.openstreetmap.org/copyright"
-                        >
-                          © OpenStreetMap
-                        </a>
-                      ) : null}
                     </div>
                     {r.media ? (
                       <Media id={r.media} slot={r.assetSlot} />
                     ) : (
-                      <Art r={r} label={r.title} />
+                      <p className="guide-title-fallback">{r.title}</p>
                     )}
                     <h3>{r.title}</h3>
                     <p>{r.description}</p>
@@ -621,59 +478,8 @@ export default function Portfolio() {
             </div>
           </div>
         </section>
-        <section
-          className="media chapter"
-          id="media"
-          aria-labelledby="media-title"
-        >
-          <div className="inner">
-            <header className="chapter-head">
-              <div>
-                <p className="eyeline">
-                  Professional coverage and presentations
-                </p>
-                <h2 id="media-title">
-                  Press &amp; media<span className="period">.</span>
-                </h2>
-              </div>
-              <a
-                className="plain-link"
-                href="#archive-media"
-                data-category-jump="Media"
-              >
-                Browse media records{" "}
-                <i className="arrow-se" aria-hidden="true" />
-              </a>
-            </header>
-            <div className="feature-card-grid">
-              {["interview", "business", "laser-slides"].map((id) => {
-                const r = requireRecord(id);
-                return (
-                  <FeatureCard record={r} key={id}>
-                    <p className="feature-card-label">
-                      {id === "business"
-                        ? "Award coverage"
-                        : id === "interview"
-                          ? "WPBF interview"
-                          : "Professional presentation"}
-                    </p>
-                    <h3>{r.title}</h3>
-                    <p>{r.description}</p>
-                    {id === "business" ? (
-                      <a className="plain-link" href={r.links[0].url}>
-                        Read the award coverage{" "}
-                        <i className="arrow-ne" aria-hidden="true" />
-                      </a>
-                    ) : (
-                      <Links record={r} />
-                    )}
-                  </FeatureCard>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-        <Archive />
+        <PressSection />
+        <Archive Media={Media} Links={Links} RecordImages={RecordImages} />
         <section
           className="contact"
           id="contact"
@@ -694,13 +500,19 @@ export default function Portfolio() {
               </p>
               <div className="contact-actions">
                 <a className="solid" href={`mailto:${settings.email}`}>
-                  Send me an email
+                  Email about speaking or collaboration
                 </a>
                 <a className="plain-link" href={settings.contact}>
                   Connect on LinkedIn{" "}
                   <i className="arrow-ne" aria-hidden="true" />
                 </a>
               </div>
+              <p className="school-contact">
+                For school-related questions, use my{" "}
+                <a href={requireRecord("ursuline").links[0].url}>
+                  Ursuline Academy faculty profile
+                </a>.
+              </p>
             </div>
           </div>
           <ContactPhotos />

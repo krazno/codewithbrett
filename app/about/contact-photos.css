@@ -31,7 +31,7 @@
 .bhv2 .contact-photo-backdrop img {
   position: absolute;
   inset: 0 0 0 auto;
-  width: 76%;
+  width: min(49%, 650px);
   height: 100%;
   object-fit: cover;
   mask-image: linear-gradient(90deg, transparent, #000 26%);
@@ -39,10 +39,7 @@
   transition: opacity 680ms ease;
 }
 
-.bhv2 .contact-photo-backdrop img[data-compact="true"] {
-  width: min(49%, 650px);
-}
-
+.bhv2 .contact-photo-backdrop img:first-child,
 .bhv2 .contact-photo-backdrop img[data-active="true"] {
   opacity: 1;
 }
@@ -60,8 +57,7 @@
 }
 
 @media (max-width: 680px) {
-  .bhv2 .contact-photo-backdrop img,
-  .bhv2 .contact-photo-backdrop img[data-compact="true"] {
+  .bhv2 .contact-photo-backdrop img {
     width: 100%;
     mask-image: none;
   }
