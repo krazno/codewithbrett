@@ -14,6 +14,23 @@ function ReferenceLink({ link }: { link: PortfolioLink }) {
   );
 }
 
+function SourceDisclosure({ links }: { links: readonly PortfolioLink[] }) {
+  if (!links.length) return null;
+
+  return (
+    <details className="credential-sources">
+      <summary>Sources</summary>
+      <ul>
+        {links.map((link) => (
+          <li key={link.url}>
+            <ReferenceLink link={link} />
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 export function EducationFoundation() {
   const masters = requireRecord("education-ms");
   const bachelors = requireRecord("education");
@@ -81,6 +98,15 @@ export function EducationFoundation() {
 
 export function ResearchChapter() {
   const paper = requireRecord("ihands");
+  const paperLink = paper.links.find(({ url }) =>
+    url.startsWith("https://doi.org/"),
+  );
+  const publicationLink = paper.links.find(({ url }) =>
+    url.startsWith("https://openalex.org/"),
+  );
+  const paperSources = paper.links.filter(
+    (link) => link !== paperLink && link !== publicationLink,
+  );
   const patent = requireRecord("curai-patent");
   const presentations = ["academic-event-7", "academic-event-6"].map(
     requireRecord,
@@ -94,33 +120,49 @@ export function ResearchChapter() {
     >
       <div className="inner">
         <header className="chapter-head">
-          <h2 id="research-title">
-            Research<span className="period">.</span>
-          </h2>
+          <div>
+            <h2 id="research-title">
+              Research<span className="chapter-period" aria-hidden="true" />
+            </h2>
+            <p className="research-intro">
+              From intelligent decision systems to recognized STEM leadership.
+            </p>
+          </div>
         </header>
         <div className="publication-layout">
           <article
             className="featured-publication"
             aria-labelledby="ihands-title"
           >
-            <p className="eyeline">
-              {paper.context} · {paper.date}
+            <p className="eyeline">IEEE/WIC/ACM · {paper.date}</p>
+            <h3>Building AI that reasons with incomplete evidence</h3>
+            <p className="publication-title" id="ihands-title">
+              <cite>{paper.title}</cite>
             </p>
-            <h3 id="ihands-title">{paper.title}</h3>
             <p className="publication-authors">
               <strong>Brett Hannan</strong>, Xiaoqin Zhang, and Kristen Sethares
             </p>
             <p className="publication-abstract">
-              I was first author on this paper. Our prototype used context from
-              electronic health records to guide its search, then combined
-              evidence from the web and a medical knowledge base to support
-              decisions under uncertainty.
+              As first author, I helped build an advising agent that uses
+              electronic health record context to search and combine evidence
+              from the web and a medical knowledge base.
             </p>
-            <div className="credential-references">
-              {paper.links.map((link) => (
-                <ReferenceLink key={link.url} link={link} />
-              ))}
+            <div className="credential-references publication-actions">
+              {paperLink ? (
+                <ReferenceLink
+                  link={{ ...paperLink, label: "Read the iHANDs paper" }}
+                />
+              ) : null}
+              {publicationLink ? (
+                <ReferenceLink
+                  link={{
+                    ...publicationLink,
+                    label: "View the publication record",
+                  }}
+                />
+              ) : null}
             </div>
+            <SourceDisclosure links={paperSources} />
           </article>
           <div className="publication-notes">
             <article
@@ -130,10 +172,13 @@ export function ResearchChapter() {
               <p className="eyeline">Research citation</p>
               <h3 id="patent-citation-title">{patent.context}</h3>
               <p>
-                Curai’s 2024 patent, <cite>Ensemble machine learning systems and methods</cite>,
-                lists the iHANDs paper in its references.
+                Curai’s {patent.date} patent,{" "}
+                <cite>Ensemble machine learning systems and methods</cite>,
+                cites the iHANDs paper.
               </p>
-              <ReferenceLink link={patent.links[0]} />
+              <ReferenceLink
+                link={{ ...patent.links[0], label: "Read the patent references" }}
+              />
             </article>
             <section
               className="research-presentations"
@@ -159,7 +204,16 @@ export function ResearchChapter() {
 }
 
 export function HonorsChapter() {
-  const awards = ["first-award", "business"].map(requireRecord);
+  const awards = [
+    {
+      record: requireRecord("business"),
+      note: "The South Florida Science Center and Aquarium honored my work on The Greene School’s early-childhood STEM programming.",
+    },
+    {
+      record: requireRecord("first-award"),
+      note: "I shared the 2024 coaching award with Peter Valastro.",
+    },
+  ];
   const ambassadors = ["makey", "amazon", "lego", "magicschool"].map(
     requireRecord,
   );
@@ -173,16 +227,17 @@ export function HonorsChapter() {
       <div className="inner">
         <header className="chapter-head">
           <h2 id="honors-title">
-            Honors<span className="period">.</span>
+            Honors<span className="chapter-period" aria-hidden="true" />
           </h2>
         </header>
         <div className="recognition-grid">
-          {awards.map((award) => (
-            <article key={award.id} data-asset-slot={award.assetSlot}>
-              <p className="eyeline">{award.date}</p>
-              <h3>{award.title}</h3>
-              <p>{award.description}</p>
-              <ReferenceLink link={award.links[0]} />
+          {awards.map(({ record, note }) => (
+            <article key={record.id} data-asset-slot={record.assetSlot}>
+              <p className="eyeline">{record.date}</p>
+              <h3>{record.title}</h3>
+              <p>{note}</p>
+              <ReferenceLink link={record.links[0]} />
+              <SourceDisclosure links={record.links.slice(1)} />
             </article>
           ))}
         </div>

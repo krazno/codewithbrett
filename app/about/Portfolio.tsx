@@ -7,6 +7,7 @@ import {
 } from "../lib/brett-portfolio/catalog";
 import imageSlots from "../lib/brett-portfolio/slots.json";
 import settings from "../lib/brett-portfolio/settings.json";
+import { BRETT_COURSE_LIST } from "../lib/site";
 import Archive from "./Archive";
 import ContactPhotos from "./ContactPhotos";
 import ExperienceTimeline from "./ExperienceTimeline";
@@ -32,16 +33,38 @@ const nav = () =>
       {label}
     </a>
   ));
-function Links({ record }: { record: PortfolioRecord }) {
+function Links({
+  record,
+  primary,
+}: {
+  record: PortfolioRecord;
+  primary?: { index?: number; label?: string };
+}) {
   if (!record.links.length) return null;
+  const sourceLink = ({ url, label }: PortfolioRecord["links"][number]) => (
+    <a key={url} href={url}>
+      {label}
+      <i className="arrow-ne" aria-hidden="true" />
+    </a>
+  );
+  if (primary) {
+    const mainLink = record.links[primary.index ?? 0] ?? record.links[0];
+    const otherLinks = record.links.filter((link) => link !== mainLink);
+    return (
+      <div className="source-links source-links-priority">
+        {sourceLink({ ...mainLink, label: primary.label ?? mainLink.label })}
+        {otherLinks.length ? (
+          <details className="secondary-sources">
+            <summary>Sources</summary>
+            <div className="source-links">{otherLinks.map(sourceLink)}</div>
+          </details>
+        ) : null}
+      </div>
+    );
+  }
   return (
     <div className="source-links">
-      {record.links.map((l) => (
-        <a key={l.url} href={l.url}>
-          {l.label}
-          <i className="arrow-ne" aria-hidden="true" />
-        </a>
-      ))}
+      {record.links.map(sourceLink)}
     </div>
   );
 }
@@ -81,12 +104,14 @@ function Media({
   kind = "",
   eager = false,
   sizes,
+  enlargeLabel,
 }: {
   id: string;
   slot: string;
   kind?: string;
   eager?: boolean;
   sizes?: string;
+  enlargeLabel?: string;
 }) {
   const asset = mediaById[id];
   if (!asset) return null;
@@ -99,7 +124,7 @@ function Media({
       data-caption={asset.caption}
       data-credit={asset.credit}
       data-source={asset.source}
-      aria-label={"Enlarge image: " + asset.alt}
+      aria-label={enlargeLabel ?? "Enlarge image: " + asset.alt}
     >
       <Picture asset={asset} eager={eager} sizes={sizes} />
       <span className="expand-mark" aria-hidden="true">
@@ -147,36 +172,27 @@ function SchoolStory() {
   const steps = [
     {
       id: "ursuline",
-      title: "Teaching students to think in systems",
-      specialties: "AP Computer Science · Honors Calculus · Computational Thinking",
-      detail: [
-        "My classes connect advanced mathematics with the logic and precision of software engineering. I teach students to reason computationally and tackle problems without obvious answers.",
-      ],
+      title: "Where code meets calculus",
+      description: `I teach ${BRETT_COURSE_LIST}, connecting mathematical reasoning with how students design and test software.`,
+      action: "View my Ursuline faculty profile",
     },
     {
       id: "centner",
-      title: "Leading an entrepreneurial school",
-      specialties: "Executive School Leadership · AI Strategy · Competitive Robotics",
-      detail: [
-        "I taught physics and co-coached FIRST LEGO League with Peter Valastro, putting engineering design, computational thinking, and robotics into practice.",
-      ],
+      title: "Leading a school and advancing AI",
+      description: "I led academic operations, directed the school’s work on AI and emerging technologies, and taught physics. I co-coached FIRST LEGO League with Peter Valastro.",
+      action: "Explore Centner’s robotics program",
     },
     {
       id: "greene",
-      title: "Building a school from the ground up",
-      specialties: "Founding Leadership · Institutional Strategy · Technology & Innovation",
-      detail: [
-        "As Chief Innovation Officer and Assistant Head of School, I helped shape academic strategy and developed programs that connected technology with classroom learning.",
-        "In 2018, I received the Business Visionary Award from the South Florida Science Center and Aquarium for our early-childhood STEM programming.",
-      ],
+      title: "Building a school from day one",
+      description: "I helped launch the school, built its technology infrastructure and learning spaces, hired teachers, and developed computer science and robotics programs. I also helped shape academic strategy.",
+      action: "Read the school’s founding story",
     },
     {
       id: "sage",
-      title: "Building a STEAM program for gifted learners",
-      specialties: "Curriculum Design · Makerspace Development · K–8 Technology Leadership",
-      detail: [
-        "Through the school’s iSTEAM initiative, I connected computer science, engineering, and hands-on fabrication so students could design and build with the tools they were learning.",
-      ],
+      title: "Building a lab and makerspace for gifted learners",
+      description: "I developed a K–8 computer science curriculum for gifted learners, built a computational science lab and makerspace, and led technology operations for a school community of more than 300. Through iSTEAM, I taught students to design and build with programming and fabrication.",
+      action: "Explore the iSTEAM initiative",
     },
   ];
   return (
@@ -188,15 +204,14 @@ function SchoolStory() {
       <div className="inner">
         <p className="eyeline">Experience</p>
         <h2 id="school-title">
-          Schools &amp; engineering<span className="period">.</span>
+          Schools &amp; engineering<span className="chapter-period" aria-hidden="true" />
         </h2>
         <div className="story-intro">
           <p className="career-intro">
-            Before leading schools, I engineered software for financial
-            institutions, naval operations, and universities. I brought that
-            experience into education, helping launch a school, lead academic
-            teams, and build programs in computer science, AI, robotics, and
-            advanced mathematics.
+            I started in software, building a reporting application for
+            hundreds of bank employees, a naval training simulation, and tools
+            for university operations. Those projects shaped how I design
+            programs and lead teams in schools.
           </p>
           <p className="career-thesis">
             I didn’t leave engineering behind. I brought it into education.
@@ -237,14 +252,17 @@ function SchoolStory() {
                   <SchoolTitleArt record={r} mobile />
                   <p className="eyeline career-school-name">{r.title}</p>
                   {r.location ? <p className="career-meta">{r.location}</p> : null}
-                  <p className="eyeline career-specialties">{step.specialties}</p>
                   <h3>{step.title}</h3>
                   <p className="role">{r.context}</p>
                   <div className="career-copy">
-                    <p>{r.description}</p>
-                    {step.detail.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                    <p>{step.description}</p>
+                    {r.id === "greene" ? (
+                      <p className="career-recognition">
+                        <a href="#record-business">Business Visionary Award</a> · 2018
+                      </p>
+                    ) : null}
                   </div>
-                  <Links record={r} />
+                  <Links record={r} primary={{ label: step.action }} />
                   <RecordImages record={r} />
                 </article>
               );
@@ -276,20 +294,17 @@ const pressFeatures = [
   {
     id: "interview",
     outlet: "WPBF 25",
-    type: "Interview",
     linkLabel: "Read the WPBF interview",
   },
   {
     id: "business",
     outlet: "Palm Beach Society",
-    type: "Award coverage",
     linkLabel: "Read the award coverage",
   },
   {
     id: "laser-slides",
     outlet: "Prezi",
-    type: "Presentation",
-    linkLabel: "Open the laser cutting slides",
+    linkLabel: "View the laser-cutting presentation",
   },
 ] as const;
 
@@ -301,14 +316,14 @@ function PressSection() {
       <div className="inner">
         <header className="chapter-head">
           <h2 id="media-title">
-            Press &amp; media<span className="period">.</span>
+            Press &amp; media<span className="chapter-period" aria-hidden="true" />
           </h2>
           <a
             className="plain-link"
             href="#archive-media"
             data-category-jump="Media"
           >
-            Browse media records <i className="arrow-se" aria-hidden="true" />
+            Explore all press &amp; media <i className="arrow-se" aria-hidden="true" />
           </a>
         </header>
         <article className="press-lead" data-asset-slot={release.assetSlot}>
@@ -329,14 +344,17 @@ function PressSection() {
             <figcaption>{sculley.alt} Photo courtesy of Brett Hannan.</figcaption>
           </figure>
           <div className="press-lead-copy">
-            <p className="eyeline">PRWeb · December 2016</p>
             <h3>{release.title}</h3>
+            <p className="press-meta">
+              <strong>PRWeb</strong>
+              <span>December 2016</span>
+            </p>
             <p className="press-description">{release.description}</p>
             <Links record={release} />
           </div>
         </article>
         <div className="press-grid">
-          {pressFeatures.map(({ id, outlet, type, linkLabel }) => {
+          {pressFeatures.map(({ id, outlet, linkLabel }) => {
             const record = requireRecord(id);
             return (
               <article
@@ -344,10 +362,16 @@ function PressSection() {
                 className="press-feature"
                 data-asset-slot={record.assetSlot}
               >
-                <p className="eyeline">{type}</p>
-                <p className="press-outlet">{outlet}</p>
                 <h3>{record.title}</h3>
-                <p className="press-description">{record.description}</p>
+                <p className="press-meta">
+                  <strong>{outlet}</strong>
+                  <span>{record.date}</span>
+                </p>
+                <p className="press-description">
+                  {id === "business"
+                    ? "Palm Beach Society covered the 2018 STEM Innovation Awards ceremony."
+                    : record.description}
+                </p>
                 <a className="plain-link" href={record.links[0].url}>
                   {linkLabel} <i className="arrow-ne" aria-hidden="true" />
                 </a>
@@ -401,7 +425,6 @@ function Viewer() {
 }
 export default function Portfolio() {
   const hero = mediaById.portrait;
-  const roles = ["Software engineer.", "Educator.", "School leader."];
   return (
     <div className="bhv2" id="top" lang="en-US">
       <a className="skip" href="#main-content">
@@ -425,12 +448,11 @@ export default function Portfolio() {
           <div className="inner cover-layout">
             <div className="cover-type">
               <HeroTitle />
-              <p className="roles">{roles.join(" ")}</p>
+              <p className="roles">Software engineer. School leader. Educator.</p>
               <p className="lede">
-                From enterprise software and applied AI research to
-                founding-school leadership and national conference
-                presentations, I build the systems, programs and learning
-                experiences that connect technology with education.
+                I’ve built enterprise software, helped launch a school, and led
+                academic teams. My work spans AI research, computer science
+                education, and robotics.
               </p>
               <div className="hero-actions">
                 <a className="solid" href="#experience">
@@ -438,7 +460,7 @@ export default function Portfolio() {
                   <span aria-hidden="true">↓</span>
                 </a>
                 <a className="ghost" href="#conferences">
-                  Speaking &amp; research{" "}
+                  Explore speaking{" "}
                   <i className="arrow-se" aria-hidden="true" />
                 </a>
               </div>
@@ -461,7 +483,7 @@ export default function Portfolio() {
                   sizes="(max-width: 680px) 40vw, (max-width: 1050px) 43vw, 416px"
                   width={hero.width}
                   height={hero.height}
-                  alt={hero.alt}
+                  alt="Portrait of Brett Hannan"
                   style={{ objectPosition: hero.position }}
                   fetchPriority="high"
                 />
@@ -483,11 +505,11 @@ export default function Portfolio() {
               <div>
                 <p className="eyeline">Independent software</p>
                 <h2 id="guides-title">
-                  New England field guides<span className="period">.</span>
+                  New England field guides<span className="chapter-period" aria-hidden="true" />
                 </h2>
                 <p className="guide-intro">
-                  I built these free public guides to connect people with local
-                  farms and places to swim across New England.
+                  I build public tools for finding local farms and places to
+                  swim across New England.
                 </p>
               </div>
             </header>
@@ -503,13 +525,22 @@ export default function Portfolio() {
                       </span>
                     </div>
                     {r.media ? (
-                      <Media id={r.media} slot={r.assetSlot} />
+                      <Media
+                        id={r.media}
+                        slot={r.assetSlot}
+                        enlargeLabel={`Enlarge ${r.title} screenshot`}
+                      />
                     ) : (
                       <p className="guide-title-fallback">{r.title}</p>
                     )}
                     <h3>{r.title}</h3>
                     <p>{r.description}</p>
-                    <Links record={r} />
+                    <Links
+                      record={r}
+                      primary={id === "farm-guide"
+                        ? { index: 1 }
+                        : { label: "Explore swimming locations" }}
+                    />
                   </article>
                 );
               })}
@@ -527,18 +558,18 @@ export default function Portfolio() {
             <div>
               <p className="eyeline">Speaking &amp; collaboration</p>
               <h2 id="contact-title">
-                Get in touch<span className="period">.</span>
+                Let’s build what comes next<span className="chapter-period" aria-hidden="true" />
               </h2>
             </div>
             <div>
               <p>
-                Planning a faculty workshop, a student program, or a conference?
-                Tell me who it’s for and what you want people to leave able to
-                do.
+                Planning a conference session, faculty workshop, or school
+                program? Tell me who it’s for and what you’d like participants
+                to take away.
               </p>
               <div className="contact-actions">
                 <a className="solid" href={`mailto:${settings.email}`}>
-                  Email about speaking or collaboration
+                  Email me about speaking
                 </a>
                 <a className="plain-link" href={settings.contact}>
                   Connect on LinkedIn{" "}

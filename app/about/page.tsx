@@ -18,16 +18,17 @@ import "./cinematic-schools.css";
 const canonical = `${SITE_URL}/about/`;
 const publicName = "Brett Hannan";
 const personId = `${canonical}#person`;
-const title = `${publicName} | Software Engineer, Educator & School Leader`;
+const title = `${publicName} | Software Engineer, School Leader & Speaker`;
+const socialTitle = `${publicName} | Engineering, Education & Leadership`;
 const description =
-  "Explore Brett Hannan's school leadership, software engineering, AI research, conference speaking, honors, and independently developed websites.";
+  "Explore Brett Hannan's work in software engineering, school leadership, AI research, robotics, conference speaking, and New England field guides.";
 const biography =
-  "Brett Hannan is a software engineer, educator, and school leader whose work spans enterprise software, applied AI research, founding-school leadership, and national conference presentations.";
+  "Brett Hannan is a software engineer, school leader, and educator. He built enterprise software, helped launch a school, and led academic teams. His work spans AI research, computer science education, robotics, and conference speaking.";
 const socialCard = {
   url: new URL("/media/brett-portfolio/social-card-atlantic.jpg", SITE_URL).href,
   width: 1200,
   height: 630,
-  alt: "Brett Hannan, software engineer, educator and school leader",
+  alt: "Brett Hannan, software engineer, school leader, and speaker",
 };
 
 export const metadata: Metadata = {
@@ -47,13 +48,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: publicName,
     url: canonical,
-    title,
+    title: socialTitle,
     description,
     images: [socialCard],
   },
   twitter: {
     card: "summary_large_image",
-    title,
+    title: socialTitle,
     description,
     images: [socialCard],
   },

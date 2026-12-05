@@ -46,7 +46,7 @@ export default function ExperienceTimeline({
 
   return (
     <details className="extras experience-disclosure">
-      <summary>More professional experience</summary>
+      <summary>Engineering, academic, and professional roles</summary>
       <ol className="experience-timeline" role="list">
         {timeline.map((record) => {
           const Icon = roleIcons[record.id] ?? BriefcaseBusiness;
@@ -64,7 +64,9 @@ export default function ExperienceTimeline({
                   </div>
                   {metadata ? <p className="experience-entry-meta">{metadata}</p> : null}
                 </header>
-                <p className="experience-entry-description">{record.description}</p>
+                {record.description ? (
+                  <p className="experience-entry-description">{record.description}</p>
+                ) : null}
                 {renderPhoto?.(record)}
                 {renderSupportingContent?.(record)}
               </article>
