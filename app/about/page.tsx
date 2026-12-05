@@ -11,6 +11,9 @@ import {
 import Enhancements from "./Enhancements";
 import Portfolio from "./Portfolio";
 import "./portfolio.css";
+import "./cinematic-media.css";
+import "./cinematic-reveals.css";
+import "./cinematic-schools.css";
 
 const canonical = `${SITE_URL}/about/`;
 const publicName = "Brett Hannan";

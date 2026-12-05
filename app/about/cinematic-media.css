@@ -1,0 +1,42 @@
+.bhv2 .sites {
+  position: relative;
+  isolation: isolate;
+}
+
+.bhv2 .sites::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-radial-gradient(
+    ellipse at 85% 23%,
+    transparent 0 17px,
+    rgb(65 99 113 / 0.15) 18px 19px,
+    transparent 20px 28px
+  );
+  mask-image: radial-gradient(ellipse at 83% 23%, #000 2%, transparent 49%);
+  content: "";
+  pointer-events: none;
+}
+
+@media screen and (min-width: 761px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .bhv2 dialog[data-viewer] {
+    perspective: 1000px;
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: entry 10% exit 90%) {
+    .bhv2 .reviewed-guides .zoom-link {
+      view-timeline-name: --guide-frame;
+    }
+
+    .bhv2 .reviewed-guides .zoom-link img {
+      animation: bh-guide-depth linear both;
+      animation-timeline: --guide-frame;
+      animation-range: entry 10% exit 90%;
+    }
+  }
+
+  @keyframes bh-guide-depth {
+    from { transform: translate3d(0, -4.5%, 0) scale(0.905); }
+    to { transform: translate3d(0, 4.5%, 0) scale(0.905); }
+  }
+}

@@ -1,7 +1,19 @@
 @media screen and (prefers-reduced-motion: no-preference) {
+  .bhv2 .cover {
+    --hero-entry-depth: -210px;
+    --hero-entry-tilt: 6deg;
+    --hero-entry-lift: 14px;
+    --hero-entry-blur: 5px;
+    --hero-support-lift: 12px;
+    --hero-exit-lift: -26px;
+    --hero-exit-scale: 0.055;
+  }
+
   .bhv2 .hero-title {
     --hero-drop-step: 73ms;
     --hero-drop-duration: 330ms;
+    transform-origin: left center;
+    animation: bh-hero-depth-arrive 980ms cubic-bezier(0.22, 0.72, 0.31, 1) backwards;
   }
 
   .bhv2 .hero-title :is(.hero-title-letter, .hero-title-period) {
@@ -16,6 +28,104 @@
   .bhv2 .hero-title-period {
     animation: bh-hero-period-drop 435ms ease-out both;
     animation-delay: calc(var(--hero-letter-index) * var(--hero-drop-step) + var(--hero-drop-duration) + 12ms);
+  }
+
+  .bhv2 .cover .roles,
+  .bhv2 .cover .lede,
+  .bhv2 .cover .hero-actions > a {
+    animation: bh-hero-support-arrive 370ms cubic-bezier(0.22, 0.72, 0.31, 1) backwards;
+  }
+
+  .bhv2 .cover .roles {
+    animation-delay: 800ms;
+  }
+
+  .bhv2 .cover .lede {
+    animation-delay: 885ms;
+  }
+
+  .bhv2 .cover .hero-actions > a {
+    animation-delay: 970ms;
+  }
+
+  .bhv2 .cover .hero-actions > a:nth-child(2) {
+    animation-delay: 1030ms;
+  }
+
+  .bhv2 .cover .hero-actions > a:focus {
+    animation: none;
+  }
+
+  .bhv2 .cover[data-cinematic-hero] :is(.hero-title, .roles, .lede, .hero-actions) {
+    transform-origin: left center;
+    translate: 0 calc(var(--hero-exit-progress, 0) * var(--hero-exit-lift));
+    scale: calc(1 - var(--hero-exit-progress, 0) * var(--hero-exit-scale));
+  }
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  .bhv2 .cover {
+    --hero-entry-depth: 0px;
+    --hero-entry-tilt: 0deg;
+    --hero-entry-lift: 8px;
+    --hero-entry-blur: 2px;
+    --hero-support-lift: 8px;
+    --hero-exit-lift: -8px;
+    --hero-exit-scale: 0.02;
+  }
+}
+
+@media screen and (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .bhv2 .cover[data-cinematic-hero] > .cover-layout {
+    z-index: 1;
+  }
+
+  .bhv2 .cover[data-cinematic-hero]::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0 auto auto 0;
+    width: clamp(340px, 48vw, 690px);
+    aspect-ratio: 1;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle, #ff805225 0%, #a6c5ec19 32%, transparent 70%);
+    transform: translate3d(var(--hero-light-x, 0px), var(--hero-light-y, 0px), 0) translate(-50%, -50%);
+    transition: opacity 250ms ease-out, transform 170ms ease-out;
+  }
+
+  .bhv2 .cover[data-hero-light]::before {
+    opacity: 1;
+  }
+}
+
+@keyframes bh-hero-depth-arrive {
+  from {
+    transform: perspective(1050px)
+      translate3d(0, var(--hero-entry-lift), var(--hero-entry-depth))
+      rotateX(var(--hero-entry-tilt));
+    filter: blur(var(--hero-entry-blur));
+  }
+
+  68% {
+    filter: blur(0);
+  }
+
+  to {
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes bh-hero-support-arrive {
+  from {
+    transform: translateY(var(--hero-support-lift));
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
   }
 }
 

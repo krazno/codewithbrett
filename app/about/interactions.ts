@@ -4,7 +4,6 @@ export function enhancePortfolio(root: HTMLElement) {
   root.dataset.enhanced = "true";
   const abort = new AbortController(),
     signal = abort.signal;
-  const observers: IntersectionObserver[] = [];
   const options = { signal };
   const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s);
   const all = <T extends HTMLElement>(s: string) =>
@@ -240,6 +239,9 @@ export function enhancePortfolio(root: HTMLElement) {
           setImage(trigger);
           dialog.showModal();
           root.classList.add("viewer-open");
+          dialog.dispatchEvent(
+            new CustomEvent("portfolio:viewer-open", { detail: { opener: trigger } }),
+          );
         },
         options,
       ),
@@ -292,32 +294,6 @@ export function enhancePortfolio(root: HTMLElement) {
       options,
     );
   }
-  const steps = all<HTMLElement>("[data-step]");
-  const scenes = all<HTMLElement>("[data-scene]");
-  if ("IntersectionObserver" in window && steps.length) {
-    const visibleSteps = new Set<Element>();
-    const stepsFromBottom = [...steps].reverse();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const { target, isIntersecting } of entries) {
-          if (isIntersecting) visibleSteps.add(target);
-          else visibleSteps.delete(target);
-        }
-        const current = stepsFromBottom.find((step) => visibleSteps.has(step));
-        if (!current) return;
-        scenes.forEach(
-          (scene) =>
-            (scene.dataset.active = String(
-              scene.dataset.scene === current.dataset.step,
-            )),
-        );
-      },
-      { rootMargin: "-15% 0px -48% 0px", threshold: 0 },
-    );
-    steps.forEach((step) => observer.observe(step));
-    observers.push(observer);
-  }
-
   const cover = $<HTMLElement>(".cover");
   const portrait = $<HTMLElement>(".portrait-art");
   const roles = $<HTMLElement>(".cover .roles");
@@ -360,26 +336,8 @@ export function enhancePortfolio(root: HTMLElement) {
     queuePortrait();
   }
 
-  if (motion.matches && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(({ target, isIntersecting }) => {
-          if (!isIntersecting) return;
-          target.classList.add("scroll-entered");
-          observer.unobserve(target);
-        });
-      },
-      { rootMargin: "0px 0px 24px 0px" },
-    );
-    all(".chapter-head, #school-title, #contact-title").forEach((heading) =>
-      observer.observe(heading),
-    );
-    observers.push(observer);
-  }
-
   return () => {
     abort.abort();
-    observers.forEach((observer) => observer.disconnect());
     cancelAnimationFrame(portraitFrame);
     portrait?.style.removeProperty("--portrait-progress");
     portrait?.style.removeProperty("--portrait-drop");
