@@ -299,6 +299,7 @@ export function enhancePortfolio(root: HTMLElement) {
   const roles = $<HTMLElement>(".cover .roles");
   const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
   let portraitFrame = 0;
+  let renderedProgress = -1;
   if (cover && portrait && roles) {
     const updatePortrait = () => {
       portraitFrame = 0;
@@ -310,6 +311,8 @@ export function enhancePortfolio(root: HTMLElement) {
         Math.min(mobile ? 160 : 300, cover.clientHeight * 0.62),
       );
       const progress = Math.max(0, Math.min(window.scrollY / range, 1));
+      if (progress === renderedProgress) return;
+
       const lowerEdge = (mobile ? roles : cover).getBoundingClientRect();
       const boundary = mobile ? lowerEdge.top : lowerEdge.bottom;
       const clearance = Math.max(
@@ -319,6 +322,7 @@ export function enhancePortfolio(root: HTMLElement) {
       const travel = Math.min(mobile ? 17 : 78, clearance);
       portrait.style.setProperty("--portrait-progress", String(progress));
       portrait.style.setProperty("--portrait-drop", `${progress * travel}px`);
+      renderedProgress = progress;
     };
 
     function queuePortrait() {
@@ -327,12 +331,17 @@ export function enhancePortfolio(root: HTMLElement) {
       }
     }
 
+    const refreshPortrait = () => {
+      renderedProgress = -1;
+      queuePortrait();
+    };
+
     window.addEventListener("scroll", queuePortrait, {
       ...options,
       passive: true,
     });
-    window.addEventListener("resize", queuePortrait, options);
-    motion.addEventListener("change", queuePortrait, options);
+    window.addEventListener("resize", refreshPortrait, options);
+    motion.addEventListener("change", refreshPortrait, options);
     queuePortrait();
   }
 
