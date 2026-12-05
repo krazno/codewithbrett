@@ -7,6 +7,7 @@ import {
   type Category,
   type PortfolioRecord,
 } from "../lib/brett-portfolio/catalog";
+import { BRETT_COURSE_LIST } from "../lib/site";
 import {
   archiveIcons,
   PortfolioIcon,
@@ -15,6 +16,10 @@ import {
 import "./archive.css";
 
 type RecordComponent = ComponentType<{ record: PortfolioRecord }>;
+type RecordLinksComponent = ComponentType<{
+  record: PortfolioRecord;
+  primary?: { index?: number; label?: string };
+}>;
 
 const featuredRecords = new Set([
   "ursuline",
@@ -25,6 +30,8 @@ const featuredRecords = new Set([
   "first-award",
   "business",
 ]);
+
+const genericContexts = new Set(["Engagements", "Grants", "Recognition"]);
 
 const recordIcons: Partial<Record<string, PortfolioIconName>> = {
   ursuline: "school",
@@ -58,7 +65,7 @@ const months = [
 ];
 
 function categoryLabel(category: Category) {
-  return category === "Schools" ? "Experience" : category;
+  return category === "Schools" ? "Schools & engineering" : category;
 }
 
 function categoryId(category: Category) {
@@ -101,6 +108,7 @@ function searchText(record: PortfolioRecord) {
     record.date,
     record.location,
     record.status,
+    record.id === "ursuline" ? BRETT_COURSE_LIST : "",
     ...record.links.map((link) => link.label),
   ].filter(Boolean).join(" ");
 }
@@ -118,30 +126,47 @@ export default function Archive({
   RecordImages,
 }: {
   Media: ComponentType<{ id: string; slot: string; sizes?: string }>;
-  Links: RecordComponent;
+  Links: RecordLinksComponent;
   RecordImages: RecordComponent;
 }) {
   const now = new Date();
   const today = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+  const groups = categories.map((category) => ({
+    category,
+    id: categoryId(category),
+    label: categoryLabel(category),
+    items: orderedRecords(category, today),
+  }));
 
   return (
     <section id="archive" className="archive chapter portfolio-archive" aria-labelledby="archive-title">
       <div className="inner">
-        <header className="chapter-head">
+        <header className="chapter-head archive-heading">
+          <p className="eyeline">Complete professional record</p>
           <h2 id="archive-title" tabIndex={-1}>
-            The archive<span className="period">.</span>
+            The archive
           </h2>
+          <p className="archive-intro">
+            Explore roles, speaking engagements, research, honors, press,
+            independent websites, degrees, grants, and professional learning.
+          </p>
         </header>
         <div className="archive-layout">
           <nav className="archive-index" aria-label="Archive categories">
             <a href="#archive" data-filter="All" aria-current="true">
               <PortfolioIcon name="archive" size={18} />
-              All records
+              <span>All</span>
+              <span className="archive-index-count" aria-hidden="true">
+                {records.length}
+              </span>
             </a>
-            {categories.map((category) => (
-              <a href={"#" + categoryId(category)} data-filter={category} key={category}>
+            {groups.map(({ category, id, label, items }) => (
+              <a href={"#" + id} data-filter={category} key={category}>
                 <PortfolioIcon name={archiveIcons[category]} size={18} />
-                {categoryLabel(category)}
+                <span>{label}</span>
+                <span className="archive-index-count" aria-hidden="true">
+                  {items.length}
+                </span>
               </a>
             ))}
           </nav>
@@ -154,7 +179,7 @@ export default function Archive({
                   <input
                     type="search"
                     id="bh-search"
-                    placeholder="Try “robotics” or “Makey Makey”"
+                    placeholder="Search by topic, organization, or year"
                     data-search=""
                   />
                 </div>
@@ -163,81 +188,75 @@ export default function Archive({
                   Clear filters
                 </button>
               </div>
-              <p className="archive-count" data-count="" role="status">{records.length} records</p>
+              <p className="archive-count" data-count="" role="status">
+                {records.length} records
+              </p>
             </div>
             <p className="archive-empty" data-empty="" hidden>
-              No records match. Try a different word or clear the filters.
+              No matching records. Try a different term or clear your filters.
             </p>
-            {categories.map((category) => {
-              const group = orderedRecords(category, today);
-              return (
-                <details
-                  key={category}
-                  data-group=""
-                  className="archive-group"
-                  id={categoryId(category)}
-                >
-                  <summary>
-                    <h3>
-                      <span>{categoryLabel(category)}</span>
-                      <span className="total" data-total="">{group.length}</span>
-                      <PortfolioIcon name="chevron-down" size={18} className="archive-disclosure-icon" />
-                    </h3>
-                  </summary>
-                  <ul className="records" role="list">
-                    {group.map((record) => {
-                      const hasImage = Boolean(mediaById[record.media]);
-                      const emphasis = featuredRecords.has(record.id)
-                        ? "featured"
-                        : category === "Learning & service" ? "historical" : "standard";
-                      const description = recordDescription(record);
-                      const context = [record.context, record.location]
-                        .filter((value) => value && !(emphasis === "historical" && value === "Engagements"))
-                        .join(" · ");
-                      const id = "record-" + record.id;
+            {groups.map(({ category, id, label, items }) => (
+              <details key={category} data-group="" className="archive-group" id={id}>
+                <summary>
+                  <h3>
+                    <span>{label}</span>
+                    <span className="total" data-total="">{items.length}</span>
+                    <PortfolioIcon name="chevron-down" size={18} className="archive-disclosure-icon" />
+                  </h3>
+                </summary>
+                <ul className="records" role="list">
+                  {items.map((record) => {
+                    const hasImage = Boolean(mediaById[record.media]);
+                    const emphasis = featuredRecords.has(record.id)
+                      ? "featured"
+                      : category === "Learning & service" ? "historical" : "standard";
+                    const description = recordDescription(record);
+                    const context = [record.context, record.location]
+                      .filter((value) => value && !genericContexts.has(value))
+                      .join(" · ");
+                    const id = "record-" + record.id;
 
-                      return (
-                        <li
-                          className="archive-record"
-                          data-emphasis={emphasis}
-                          data-category={category}
-                          data-index-row=""
-                          data-search-text={searchText(record)}
-                          id={id}
-                          key={record.id}
-                          data-asset-slot={record.assetSlot}
-                        >
-                          {hasImage || emphasis !== "historical" ? (
-                            <div className="archive-thumbnail">
-                              {hasImage ? (
-                                <Media
-                                  id={record.media}
-                                  slot={record.assetSlot}
-                                  sizes={emphasis === "featured" ? "(max-width: 680px) 64px, 110px" : "72px"}
-                                />
-                              ) : (
-                                <PortfolioIcon name={recordIcons[record.id] ?? archiveIcons[category]} size={21} />
-                              )}
-                            </div>
-                          ) : null}
-                          <div className="archive-record-content">
-                            <div className="archive-record-heading">
-                              <h4><a href={"#" + id}>{record.title}</a></h4>
-                              {record.date ? <p className="archive-date">{record.date}</p> : null}
-                            </div>
-                            {context ? <p className="archive-context">{context}</p> : null}
-                            {record.status ? <p className="record-status">{record.status}</p> : null}
-                            {description ? <p className="archive-description">{description}</p> : null}
-                            <Links record={record} />
-                            <RecordImages record={record} />
+                    return (
+                      <li
+                        className="archive-record"
+                        data-emphasis={emphasis}
+                        data-category={category}
+                        data-index-row=""
+                        data-search-text={searchText(record)}
+                        id={id}
+                        key={record.id}
+                        data-asset-slot={record.assetSlot}
+                      >
+                        {hasImage || emphasis !== "historical" ? (
+                          <div className="archive-thumbnail">
+                            {hasImage ? (
+                              <Media
+                                id={record.media}
+                                slot={record.assetSlot}
+                                sizes={emphasis === "featured" ? "(max-width: 760px) 64px, 110px" : "72px"}
+                              />
+                            ) : (
+                              <PortfolioIcon name={recordIcons[record.id] ?? archiveIcons[category]} size={21} />
+                            )}
                           </div>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </details>
-              );
-            })}
+                        ) : null}
+                        <div className="archive-record-content">
+                          <div className="archive-record-heading">
+                            <h4><a href={"#" + id}>{record.title}</a></h4>
+                            {record.date ? <p className="archive-date">{record.date}</p> : null}
+                          </div>
+                          {context ? <p className="archive-context">{context}</p> : null}
+                          {record.status ? <p className="record-status">{record.status}</p> : null}
+                          {description ? <p className="archive-description">{description}</p> : null}
+                          <Links record={record} primary={{}} />
+                          <RecordImages record={record} />
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </details>
+            ))}
           </div>
         </div>
       </div>

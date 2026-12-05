@@ -196,16 +196,20 @@
 .bhv2 h1 > span {
   display: block;
 }
-.bhv2 .period {
+.bhv2 .period,
+.bhv2 .chapter-period {
   color: var(--orange);
+}
+.bhv2 .chapter-period::before {
+  content: ".";
 }
 .bhv2 .roles {
   font-weight: 700;
-  font-size: clamp(17px, 1.6vw, 24px);
+  font-size: clamp(18px, 1.75vw, 26px);
   letter-spacing: -0.035em;
 }
 .bhv2 .lede {
-  font-size: clamp(16px, 1.25vw, 19px);
+  font-size: clamp(17px, 1.4vw, 20px);
   color: var(--on-ink-muted);
   max-width: 50ch;
   line-height: 1.48;
@@ -361,6 +365,21 @@
   gap: 3px 12px;
   margin-top: 5px;
 }
+.bhv2 .source-links-priority {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+.bhv2 .secondary-sources > summary {
+  padding-block: 4px;
+  min-height: 34px;
+  font-size: 14px;
+}
+.bhv2 .secondary-sources > .source-links {
+  display: grid;
+  gap: 0;
+  margin-block-start: 0;
+}
 .bhv2 .story {
   background: var(--wash);
   border-block: 1px solid var(--line);
@@ -417,22 +436,24 @@
   border-top: 1px solid #aab6bd;
 }
 .bhv2 .career h3 {
-  font-size: clamp(28px, 3.4vw, 49px);
-  margin: 7px 0 13px;
+  font-size: clamp(28px, 3.2vw, 47px);
+  margin: 8px 0 12px;
 }
 .bhv2 .career .role {
-  font-size: 15px;
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.35;
   color: var(--ink);
   font-weight: 700;
   margin: 0 0 10px;
 }
-.bhv2 .career-specialties {
-  margin-block-start: 12px;
-  color: var(--quiet);
-}
 .bhv2 .career-copy {
-  display: grid;
-  gap: 10px;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.55;
+}
+.bhv2 .career-recognition {
+  margin-block-start: 10px;
+  color: var(--quiet);
+  font-size: 14px;
 }
 .bhv2 summary {
   padding: 11px 0;
@@ -451,6 +472,9 @@
 .bhv2 .sites {
   background: var(--wash);
   border-block: 1px solid var(--line);
+}
+.bhv2 .sites > .inner {
+  max-width: 1350px;
 }
 .bhv2 .sitegrid .zoom-link {
   aspect-ratio: 16 / 9;
@@ -523,13 +547,18 @@
   border: 1px solid var(--edge);
   background: linear-gradient(154deg, #ffffff0e, #ffffff02 70%);
 }
-.bhv2 .press-outlet {
-  margin-block: 10px 14px;
+.bhv2 .press-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 10px;
+  margin-block: 0 10px;
   color: var(--on-ink-muted);
-  font-family: var(--display);
-  font-size: clamp(29px, 3vw, 45px);
-  line-height: 1;
-  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.bhv2 .press-meta strong {
+  color: var(--paper);
 }
 .bhv2 .press-feature h3 {
   font-size: clamp(20px, 2.1vw, 30px);
@@ -539,10 +568,11 @@
   color: var(--on-ink-muted);
 }
 .bhv2 .press-feature .press-description {
-  font-size: 15px;
+  font-size: 16px;
   margin-block-end: 13px;
 }
 .bhv2 .press-feature .plain-link {
+  font-size: 15px;
   margin-block-start: auto;
 }
 .bhv2 .archive {
@@ -613,6 +643,10 @@
   align-items: center;
   gap: 10px 20px;
   margin-top: 19px;
+}
+.bhv2 .contact-actions .solid {
+  min-height: 48px;
+  font-size: 15px;
 }
 .bhv2 .school-contact {
   margin-block-start: 16px;
@@ -708,7 +742,7 @@
     font-size: clamp(90px, 11vw, 115px);
   }
   .bhv2 .cover .lede {
-    font-size: 16px;
+    font-size: 17px;
   }
   .bhv2 .sitegrid {
     gap: 16px;

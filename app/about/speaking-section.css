@@ -1,3 +1,14 @@
+.bhv2 .speaking-intro {
+  max-width: 61ch;
+  margin-block-start: 15px;
+  color: var(--on-ink-muted);
+  font-size: clamp(16px, 1.45vw, 20px);
+}
+
+.bhv2 .speaking-section .chapter-head > .plain-link {
+  flex-shrink: 0;
+}
+
 .bhv2 .speaking-features {
   display: grid;
   grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
@@ -33,10 +44,7 @@
   color: var(--ink);
 }
 
-.bhv2 .speaking-feature header {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px 12px;
+.bhv2 .speaking-feature-organization {
   color: #ffc4af;
   font-size: 12px;
   font-weight: 700;
@@ -44,7 +52,7 @@
   text-transform: uppercase;
 }
 
-.bhv2 .speaking-feature:first-child header {
+.bhv2 .speaking-feature:first-child .speaking-feature-organization {
   color: var(--rust);
 }
 
@@ -62,8 +70,27 @@
   font-size: clamp(45px, 5.4vw, 78px);
 }
 
-.bhv2 .speaking-feature > p {
+.bhv2 .speaking-feature-summary {
   max-width: 52ch;
+}
+
+.bhv2 .speaking-feature-schedule {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  margin-block-start: 4px;
+  padding-block-start: 9px;
+  border-block-start: 1px solid var(--edge);
+}
+
+.bhv2 .speaking-feature:first-child .speaking-feature-schedule {
+  border-color: var(--line);
+}
+
+.bhv2 .speaking-feature-date {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .bhv2 .speaking-location {
@@ -111,7 +138,7 @@
 
 .bhv2 .speaking-calendar-entry {
   display: grid;
-  grid-template-columns: minmax(102px, 0.28fr) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(110px, 0.28fr) minmax(0, 1fr) minmax(122px, 0.34fr);
   gap: 6px clamp(13px, 2vw, 26px);
   padding-block: 12px;
 }
@@ -123,6 +150,7 @@
 .bhv2 .speaking-calendar-date {
   font-size: 14px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .bhv2 .speaking-calendar-session h5 {
@@ -137,8 +165,13 @@
   font-size: 14px;
 }
 
+.bhv2 .speaking-calendar-organization {
+  font-weight: 700;
+}
+
 .bhv2 .speaking-calendar-entry > .source-links {
   align-self: start;
+  justify-content: flex-end;
   margin-block-start: -5px;
 }
 
@@ -146,6 +179,13 @@
   .bhv2 .speaking-month {
     grid-template-columns: minmax(0, 1fr);
     gap: 3px;
+  }
+}
+
+@media (max-width: 900px) {
+  .bhv2 .speaking-section .chapter-head {
+    align-items: start;
+    flex-direction: column;
   }
 }
 
@@ -163,6 +203,7 @@
   }
 
   .bhv2 .speaking-calendar-entry > .source-links {
+    justify-content: start;
     margin-block-start: 0;
   }
 }
