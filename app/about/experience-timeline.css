@@ -94,7 +94,7 @@
   font-size: 15px;
 }
 
-.bhv2 .experience-entry > .zoom-link {
+.bhv2 .experience-entry > .media-frame {
   max-width: 36rem;
   aspect-ratio: 16 / 9;
   margin-block: 12px;

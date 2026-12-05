@@ -6,24 +6,30 @@ import {
 } from "../lib/brett-portfolio/catalog";
 import "./portfolio-credentials.css";
 
-function ReferenceLink({ link }: { link: PortfolioLink }) {
+function ReferenceLink({ link, target }: { link: PortfolioLink; target: string }) {
   return (
-    <a className="credential-reference" href={link.url}>
+    <a className="credential-reference" href={link.url} data-portfolio-target={target}>
       {link.label} <ArrowUpRight size={15} aria-hidden="true" />
     </a>
   );
 }
 
-function SourceDisclosure({ links }: { links: readonly PortfolioLink[] }) {
+function SourceDisclosure({
+  links,
+  target,
+}: {
+  links: readonly PortfolioLink[];
+  target: string;
+}) {
   if (!links.length) return null;
 
   return (
     <details className="credential-sources">
-      <summary>Sources</summary>
+      <summary data-portfolio-target={`${target}-sources`}>Sources</summary>
       <ul>
-        {links.map((link) => (
+        {links.map((link, index) => (
           <li key={link.url}>
-            <ReferenceLink link={link} />
+            <ReferenceLink link={link} target={`${target}-reference-${index + 1}`} />
           </li>
         ))}
       </ul>
@@ -85,7 +91,9 @@ export function EducationFoundation() {
           />
           <figcaption>
             {campus.source ? (
-              <a href={campus.source}>{campus.credit}</a>
+              <a href={campus.source} data-portfolio-target="umass-campus-credit">
+                {campus.credit}
+              </a>
             ) : (
               campus.credit
             )}
@@ -151,6 +159,7 @@ export function ResearchChapter() {
               {paperLink ? (
                 <ReferenceLink
                   link={{ ...paperLink, label: "Read the iHANDs paper" }}
+                  target="ihands-paper"
                 />
               ) : null}
               {publicationLink ? (
@@ -159,10 +168,11 @@ export function ResearchChapter() {
                     ...publicationLink,
                     label: "View the publication record",
                   }}
+                  target="ihands-publication-record"
                 />
               ) : null}
             </div>
-            <SourceDisclosure links={paperSources} />
+            <SourceDisclosure links={paperSources} target="ihands" />
           </article>
           <div className="publication-notes">
             <article
@@ -178,6 +188,7 @@ export function ResearchChapter() {
               </p>
               <ReferenceLink
                 link={{ ...patent.links[0], label: "Read the patent references" }}
+                target="curai-patent-references"
               />
             </article>
             <section
@@ -194,7 +205,10 @@ export function ResearchChapter() {
                   </li>
                 ))}
               </ul>
-              <ReferenceLink link={presentations[0].links[0]} />
+              <ReferenceLink
+                link={presentations[0].links[0]}
+                target="research-presentations-source"
+              />
             </section>
           </div>
         </div>
@@ -236,8 +250,8 @@ export function HonorsChapter() {
               <p className="eyeline">{record.date}</p>
               <h3>{record.title}</h3>
               <p>{note}</p>
-              <ReferenceLink link={record.links[0]} />
-              <SourceDisclosure links={record.links.slice(1)} />
+              <ReferenceLink link={record.links[0]} target={`${record.id}-source-1`} />
+              <SourceDisclosure links={record.links.slice(1)} target={record.id} />
             </article>
           ))}
         </div>
@@ -249,6 +263,7 @@ export function HonorsChapter() {
                 <span>{record.date}</span>
                 <ReferenceLink
                   link={{ url: record.links[0].url, label: record.title }}
+                  target={`${record.id}-source-1`}
                 />
               </li>
             ))}

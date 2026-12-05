@@ -178,122 +178,6 @@ export function enhancePortfolio(root: HTMLElement) {
     },
     options,
   );
-  const dialog = $<HTMLDialogElement>("dialog[data-viewer]");
-  let opener: HTMLElement | null = null;
-  const triggers = all<HTMLAnchorElement>("[data-open-media]");
-  const images = Array.from(
-    new Map(triggers.map((trigger) => [trigger.href, trigger])).values(),
-  );
-  const previousImage = dialog?.querySelector<HTMLButtonElement>("[data-back]");
-  const nextImage = dialog?.querySelector<HTMLButtonElement>("[data-forward]");
-  let selected = -1;
-  const dialogImage = dialog?.querySelector<HTMLImageElement>(
-    "[data-viewer-image]",
-  );
-  const dialogCaption = dialog?.querySelector<HTMLElement>(
-    "[data-viewer-caption]",
-  );
-  const dialogCredit = dialog?.querySelector<HTMLElement>(
-    "[data-viewer-credit]",
-  );
-  const dialogSrc = dialog?.querySelector<HTMLAnchorElement>(
-    "[data-viewer-source]",
-  );
-  const setImage = (trigger: HTMLAnchorElement) => {
-    const image = trigger.querySelector("img");
-    if (!image || !dialogImage || !dialogCaption || !dialogCredit || !dialogSrc)
-      return;
-    selected = images.findIndex((item) => item.href === trigger.href);
-    previousImage?.setAttribute("aria-disabled", String(selected <= 0));
-    nextImage?.setAttribute(
-      "aria-disabled",
-      String(selected >= images.length - 1),
-    );
-    dialogImage.src = trigger.href;
-    dialogImage.alt = image.alt;
-    dialogCaption.textContent = trigger.dataset.caption || image.alt;
-    dialogCredit.textContent = trigger.dataset.credit || "";
-    if (trigger.dataset.source) {
-      dialogSrc.href = trigger.dataset.source;
-      dialogSrc.hidden = false;
-    } else {
-      dialogSrc.removeAttribute("href");
-      dialogSrc.hidden = true;
-    }
-    dialog?.classList.remove("magnified");
-    const zoom = dialog?.querySelector("button[data-magnify]");
-    zoom?.setAttribute("aria-pressed", "false");
-  };
-  if (dialog && typeof dialog.showModal === "function") {
-    triggers.forEach((trigger) =>
-      trigger.addEventListener(
-        "click",
-        (event) => {
-          if (
-            event instanceof MouseEvent &&
-            (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
-          )
-            return;
-          event.preventDefault();
-          opener = trigger;
-          setImage(trigger);
-          dialog.showModal();
-          root.classList.add("viewer-open");
-          dialog.dispatchEvent(
-            new CustomEvent("portfolio:viewer-open", { detail: { opener: trigger } }),
-          );
-        },
-        options,
-      ),
-    );
-    dialog
-      .querySelector("[data-close]")
-      ?.addEventListener("click", () => dialog.close(), options);
-    dialog.addEventListener(
-      "close",
-      () => {
-        root.classList.remove("viewer-open");
-        opener?.focus({ preventScroll: true });
-      },
-      options,
-    );
-    dialog.addEventListener(
-      "click",
-      (event) => {
-        if (event.target === dialog) dialog.close();
-      },
-      options,
-    );
-    const stepImage = (delta: number) => {
-      const target = images[selected + delta];
-      if (target) setImage(target);
-    };
-    previousImage?.addEventListener("click", () => stepImage(-1), options);
-    nextImage?.addEventListener("click", () => stepImage(1), options);
-    dialog.addEventListener(
-      "keydown",
-      (event) => {
-        if (dialog.classList.contains("magnified")) return;
-        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-          event.preventDefault();
-          stepImage(event.key === "ArrowLeft" ? -1 : 1);
-        }
-      },
-      options,
-    );
-    const zoom = dialog.querySelector<HTMLButtonElement>("[data-magnify]");
-    zoom?.addEventListener(
-      "click",
-      () => {
-        dialog.classList.toggle("magnified");
-        zoom.setAttribute(
-          "aria-pressed",
-          String(dialog.classList.contains("magnified")),
-        );
-      },
-      options,
-    );
-  }
   const cover = $<HTMLElement>(".cover");
   const portrait = $<HTMLElement>(".portrait-art");
   const roles = $<HTMLElement>(".cover .roles");
@@ -350,7 +234,6 @@ export function enhancePortfolio(root: HTMLElement) {
     cancelAnimationFrame(portraitFrame);
     portrait?.style.removeProperty("--portrait-progress");
     portrait?.style.removeProperty("--portrait-drop");
-    if (dialog?.open) dialog.close();
     delete root.dataset.enhanced;
   };
 }
