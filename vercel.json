@@ -5,13 +5,6 @@
   "trailingSlash": true,
   "headers": [
     {
-      "source": "/api/portfolio/:path*",
-      "headers": [
-        { "key": "Content-Type", "value": "application/json; charset=utf-8" },
-        { "key": "X-Robots-Tag", "value": "noindex" }
-      ]
-    },
-    {
       "source": "/portfolio.json",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },
@@ -71,6 +64,8 @@
     }
   ],
   "redirects": [
+    { "source": "/api/portfolio", "destination": "/portfolio.json", "permanent": true },
+    { "source": "/api/portfolio/", "destination": "/portfolio.json", "permanent": true },
     { "source": "/ursuline", "destination": "/ursuline-ai/", "permanent": true },
     { "source": "/ursuline/", "destination": "/ursuline-ai/", "permanent": true },
     { "source": "/ursuline-ai", "destination": "/ursuline-ai/", "permanent": true },
