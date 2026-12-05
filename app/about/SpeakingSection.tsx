@@ -91,7 +91,7 @@ export default function SpeakingSection({
           <div>
             <p className="eyeline">Conferences &amp; workshops</p>
             <h2 id="speaking-title">
-              Speaking &amp; conferences<span className="period" aria-hidden="true">.</span>
+              Speaking &amp; conferences<span className="chapter-period" aria-hidden="true" />
             </h2>
             <p className="speaking-intro">
               I lead conference sessions and workshops on how students learn to
