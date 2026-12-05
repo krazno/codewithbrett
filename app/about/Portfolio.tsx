@@ -437,12 +437,7 @@ export default function Portfolio() {
                 </a>
               </div>
             </div>
-            <div
-              className={
-                "portrait-art" +
-                (hero.file.endsWith("/portrait.webp") ? "" : " custom-portrait")
-              }
-            >
+            <div className="portrait-art">
               <a
                 className="portrait-window"
                 href={hero.file}
@@ -453,15 +448,15 @@ export default function Portfolio() {
                 data-source={hero.source}
                 aria-label="Enlarge Brett Hannan’s portrait"
               >
-                <div className="portrait-field" aria-hidden="true" />
                 <img
                   className="cover-portrait"
                   src={hero.file}
                   srcSet={renditionSet(hero)}
-                  sizes="(max-width: 680px) 40vw, 47vw"
+                  sizes="(max-width: 680px) 40vw, (max-width: 1050px) 43vw, 416px"
                   width={hero.width}
                   height={hero.height}
                   alt={hero.alt}
+                  style={{ objectPosition: hero.position }}
                   fetchPriority="high"
                 />
               </a>

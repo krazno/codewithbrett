@@ -1,14 +1,32 @@
 [
   {
     "id": "portrait",
-    "file": "/media/portfolio-v2/portrait.webp",
-    "width": 499,
-    "height": 499,
-    "alt": "Brett Hannan in a white collared shirt.",
-    "source": "https://www.codewithbrett.com/about/",
-    "credit": "Brett Hannan portfolio",
+    "file": "/media/portfolio-v2/portrait-595c26d32d4dcabc.webp",
+    "width": 1280,
+    "height": 1600,
+    "alt": "Brett Hannan in a white collared shirt",
     "caption": "Brett Michael Hannan",
-    "position": "50% 50%"
+    "credit": "Courtesy of Brett Hannan",
+    "source": "",
+    "position": "50% 0%",
+    "license": "",
+    "ownerOriginal": true,
+    "people": "brett",
+    "permission": true,
+    "renditions": [
+      {
+        "width": 480,
+        "file": "/media/portfolio-v2/portrait-595c26d32d4dcabc-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "/media/portfolio-v2/portrait-595c26d32d4dcabc-800.webp"
+      },
+      {
+        "width": 1280,
+        "file": "/media/portfolio-v2/portrait-595c26d32d4dcabc.webp"
+      }
+    ]
   },
   {
     "id": "laserDeck",
