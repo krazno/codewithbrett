@@ -216,15 +216,6 @@ function SchoolStory() {
                   <h3>{step.title}</h3>
                   <p className="role">{r.context}</p>
                   <p>{r.description}</p>
-                  {r.id === "ursuline" ? (
-                    <p>
-                      I’m also an approved{" "}
-                      <a className="plain-link" href="#record-ap-reader">
-                        College Board AP Reader
-                      </a>{" "}
-                      for AP Computer Science Principles.
-                    </p>
-                  ) : null}
                   <Links record={r} />
                   <RecordImages record={r} />
                 </article>
@@ -400,7 +391,7 @@ function Viewer() {
 export default function Portfolio() {
   const hero = mediaById.portrait;
   const roles = ["Software engineer.", "Educator.", "School leader."];
-  const graduateDegree = requireRecord("education-ms");
+  const degrees = inCategory("Education");
 
   const talks = ["clic", "educon", "site-transfer"].map(requireRecord);
   return (
@@ -530,15 +521,16 @@ export default function Portfolio() {
               </div>
             </header>
             <div className="credential">
-              <p className="eyeline">University of Massachusetts Dartmouth</p>
-              <p>
-                <strong>{graduateDegree.title}</strong> · {graduateDegree.date}
-              </p>
-              <p>
-                <strong>B.S. in Computer Science</strong> · Software Engineering
-                concentration · Cum laude, 2011
-              </p>
-              <RecordImages record={requireRecord("education")} />
+              {degrees.map((degree) => (
+                <div key={degree.id}>
+                  <h3>{degree.title}</h3>
+                  <p className="career-meta">
+                    {degree.context} · {degree.date}
+                  </p>
+                  <p>{degree.description}</p>
+                  <RecordImages record={degree} />
+                </div>
+              ))}
             </div>
             <div className="research-layout">
               <article className="paper">
@@ -559,33 +551,21 @@ export default function Portfolio() {
                 <Links record={requireRecord("ihands")} />
               </article>
               <div className="honors">
-                {[
-                  "first-award",
-                  "business",
-                  "makey",
-                  "amazon",
-                  "lego",
-                  "magicschool",
-                ].map((id) => {
-                  const r = requireRecord(id);
-                  return (
-                    <div key={id} data-asset-slot={r.assetSlot}>
-                      <span>{r.date}</span>
-                      <p>
-                        {r.links[0] ? (
-                          <a href={r.links[0].url}>{r.title}</a>
-                        ) : (
-                          r.title
-                        )}
-                        {id === "first-award" ? (
-                          <small>
-                            Shared the 2024 award with Peter Valastro
-                          </small>
-                        ) : null}
-                      </p>
-                    </div>
-                  );
-                })}
+                {inCategory("Honors").map((r) => (
+                  <div key={r.id} data-asset-slot={r.assetSlot}>
+                    <span>{r.date}</span>
+                    <p>
+                      {r.links[0] ? (
+                        <a href={r.links[0].url}>{r.title}</a>
+                      ) : (
+                        r.title
+                      )}
+                      {r.id === "first-award" ? (
+                        <small>Shared the 2024 award with Peter Valastro</small>
+                      ) : null}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -618,6 +598,14 @@ export default function Portfolio() {
                       <span>
                         {new URL(r.links[0].url).hostname.replace(/^www\./, "")}
                       </span>
+                      {id === "farm-guide" ? (
+                        <a
+                          className="map-credit"
+                          href="https://www.openstreetmap.org/copyright"
+                        >
+                          © OpenStreetMap
+                        </a>
+                      ) : null}
                     </div>
                     {r.media ? (
                       <Media id={r.media} slot={r.assetSlot} />
@@ -631,12 +619,6 @@ export default function Portfolio() {
                 );
               })}
             </div>
-            <p className="map-attribution">
-              Map data ©{" "}
-              <a href="https://www.openstreetmap.org/copyright">
-                OpenStreetMap contributors
-              </a>
-            </p>
           </div>
         </section>
         <section

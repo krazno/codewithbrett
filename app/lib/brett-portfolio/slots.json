@@ -345,7 +345,7 @@
     "targets": [
       "education"
     ],
-    "current": "",
+    "current": "slot-13a",
     "kind": "primary",
     "group": "13",
     "recordId": "education"
@@ -395,7 +395,7 @@
     "targets": [
       "education-ms"
     ],
-    "current": "",
+    "current": "slot-13a",
     "kind": "primary",
     "group": "13",
     "recordId": "education-ms"
