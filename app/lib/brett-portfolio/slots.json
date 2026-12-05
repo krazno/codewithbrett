@@ -98,7 +98,7 @@
     "targets": [
       "farm-guide"
     ],
-    "current": "farmScreen",
+    "current": "slot-06",
     "kind": "primary",
     "group": "06",
     "recordId": "farm-guide",
@@ -112,7 +112,7 @@
     "targets": [
       "farm-guide"
     ],
-    "current": "farmScreen",
+    "current": "slot-06",
     "kind": "alias",
     "group": "06",
     "aliasTo": "06"
@@ -122,7 +122,7 @@
     "targets": [
       "farm-guide"
     ],
-    "current": "farm",
+    "current": "",
     "kind": "detail",
     "group": "06",
     "recordId": "farm-guide"
@@ -132,7 +132,7 @@
     "targets": [
       "swim-guide"
     ],
-    "current": "",
+    "current": "slot-07",
     "kind": "primary",
     "group": "07",
     "recordId": "swim-guide",
@@ -146,7 +146,7 @@
     "targets": [
       "swim-guide"
     ],
-    "current": "",
+    "current": "slot-07",
     "kind": "alias",
     "group": "07",
     "aliasTo": "07"
@@ -156,7 +156,7 @@
     "targets": [
       "swim-guide"
     ],
-    "current": "swimming",
+    "current": "",
     "kind": "detail",
     "group": "07",
     "recordId": "swim-guide"

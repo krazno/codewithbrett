@@ -11,39 +11,6 @@
     "position": "50% 50%"
   },
   {
-    "id": "farm",
-    "file": "/media/portfolio-v2/farm.webp",
-    "width": 960,
-    "height": 686,
-    "alt": "Dairy cows graze in a Vermont pasture with autumn foliage in the distance.",
-    "source": "https://commons.wikimedia.org/wiki/File:NRCSVT84001_-_Vermont_(6683)(NRCS_Photo_Gallery).jpg",
-    "credit": "Tim McCabe, USDA Natural Resources Conservation Service (public domain).",
-    "caption": "Dairy pasture in central Vermont",
-    "position": "50% 50%"
-  },
-  {
-    "id": "swimming",
-    "file": "/media/portfolio-v2/swimming.webp",
-    "width": 1200,
-    "height": 903,
-    "alt": "The Swift River cascades over granite at Lower Falls in New Hampshire.",
-    "source": "https://commons.wikimedia.org/wiki/File:Kancamagus_Lower_Falls_1_(6236694469).jpg",
-    "credit": "Lower Falls, Tony Hisgett, CC BY 2.0. Cropped for display.",
-    "caption": "Kancamagus Lower Falls 1",
-    "position": "50% 50%"
-  },
-  {
-    "id": "farmScreen",
-    "file": "/media/portfolio-v2/farmScreen.webp",
-    "width": 1200,
-    "height": 844,
-    "alt": "The winter Farm Guide homepage with its search and farm map destinations.",
-    "source": "https://www.newenglandfarmguide.com/",
-    "credit": "New England Farm Guide",
-    "caption": "New England Farm Guide",
-    "position": "50% 50%"
-  },
-  {
     "id": "laserDeck",
     "file": "/media/portfolio-v2/laserDeck.webp",
     "width": 704,
@@ -53,5 +20,71 @@
     "credit": "Brett Hannan, via Prezi",
     "caption": "The Greene School laser cutter deck",
     "position": "50% 50%"
+  },
+  {
+    "id": "slot-06",
+    "file": "/media/portfolio-v2/slot-06-5fdd00b67847bb9c.webp",
+    "width": 1600,
+    "height": 866,
+    "alt": "New England Farm Guide map with locations across six states, filters for crops and farm activities, and a farm results list.",
+    "caption": "New England Farm Guide map",
+    "credit": "New England Farm Guide. Map data © OpenStreetMap contributors.",
+    "source": "https://www.newenglandfarmguide.com/map",
+    "position": "50% 50%",
+    "license": "",
+    "ownerOriginal": false,
+    "people": "none",
+    "permission": true,
+    "renditions": [
+      {
+        "width": 480,
+        "file": "/media/portfolio-v2/slot-06-5fdd00b67847bb9c-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "/media/portfolio-v2/slot-06-5fdd00b67847bb9c-800.webp"
+      },
+      {
+        "width": 1280,
+        "file": "/media/portfolio-v2/slot-06-5fdd00b67847bb9c-1280.webp"
+      },
+      {
+        "width": 1600,
+        "file": "/media/portfolio-v2/slot-06-5fdd00b67847bb9c.webp"
+      }
+    ]
+  },
+  {
+    "id": "slot-07",
+    "file": "/media/portfolio-v2/slot-07-065a9b9f391838bf.webp",
+    "width": 1600,
+    "height": 866,
+    "alt": "New England Swimming Holes map with swimming locations across six states, filters for water and access, and a results list.",
+    "caption": "New England Swimming Holes map",
+    "credit": "New England Swimming Holes. Map data © OpenStreetMap contributors.",
+    "source": "https://www.newenglandswimmingholes.com/map",
+    "position": "50% 50%",
+    "license": "",
+    "ownerOriginal": false,
+    "people": "none",
+    "permission": true,
+    "renditions": [
+      {
+        "width": 480,
+        "file": "/media/portfolio-v2/slot-07-065a9b9f391838bf-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "/media/portfolio-v2/slot-07-065a9b9f391838bf-800.webp"
+      },
+      {
+        "width": 1280,
+        "file": "/media/portfolio-v2/slot-07-065a9b9f391838bf-1280.webp"
+      },
+      {
+        "width": 1600,
+        "file": "/media/portfolio-v2/slot-07-065a9b9f391838bf.webp"
+      }
+    ]
   }
 ]
