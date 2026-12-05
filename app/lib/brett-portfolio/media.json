@@ -191,23 +191,64 @@
   },
   {
     "id": "slot-11",
-    "file": "/media/portfolio-v2/slot-11-4c93f115494b1ca0.webp",
-    "width": 280,
-    "height": 156,
-    "alt": "The Sage School's green-roofed gym and arts wing from the lawn in Foxborough.",
+    "file": "/media/portfolio-v2/slot-11-563b58b11afde8f1.webp",
+    "width": 1600,
+    "height": 1106,
+    "alt": "The Sage School’s brick Foxborough campus and white entrance sign.",
     "caption": "The Sage School campus in Foxborough",
-    "credit": "DRA Architects project photography",
-    "source": "https://www.draws.com/wp-content/uploads/2018/04/Sage_School.pdf",
-    "position": "60% 53%",
+    "credit": "Courtesy of Brett Hannan",
+    "source": "",
+    "position": "38% 100%",
     "license": "",
     "ownerOriginal": false,
     "people": "none",
     "permission": true,
     "renditions": [
       {
-        "width": 280,
-        "file": "/media/portfolio-v2/slot-11-4c93f115494b1ca0.webp"
+        "width": 480,
+        "file": "/media/portfolio-v2/slot-11-563b58b11afde8f1-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "/media/portfolio-v2/slot-11-563b58b11afde8f1-800.webp"
+      },
+      {
+        "width": 1280,
+        "file": "/media/portfolio-v2/slot-11-563b58b11afde8f1-1280.webp"
+      },
+      {
+        "width": 1600,
+        "file": "/media/portfolio-v2/slot-11-563b58b11afde8f1.webp"
       }
     ]
+  },
+  {
+    "id": "slot-13a",
+    "license": "",
+    "ownerOriginal": false,
+    "permission": true,
+    "renditions": [
+      {
+        "width": 480,
+        "file": "/media/portfolio-v2/slot-13a-ebb1bbbc05883dd7-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "/media/portfolio-v2/slot-13a-ebb1bbbc05883dd7-800.webp"
+      },
+      {
+        "width": 1200,
+        "file": "/media/portfolio-v2/slot-13a-ebb1bbbc05883dd7.webp"
+      }
+    ],
+    "alt": "The Claire T. Carney Library at UMass Dartmouth at dusk.",
+    "caption": "Claire T. Carney Library, UMass Dartmouth",
+    "credit": "Leigh Chodos / UMass Dartmouth",
+    "source": "https://www.umassd.edu/news/2026/time.html",
+    "position": "44% 50%",
+    "people": "incidental bystanders",
+    "file": "/media/portfolio-v2/slot-13a-ebb1bbbc05883dd7.webp",
+    "width": 1200,
+    "height": 676
   }
 ]

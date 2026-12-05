@@ -57,7 +57,7 @@
     "title": "Ursuline Academy",
     "context": "Computer science and mathematics teacher",
     "description": "At Ursuline Academy in Dedham, Massachusetts, I teach AP Computer Science Principles, AP Computer Science A, and Advanced Calculus Honors.",
-    "date": "Current",
+    "date": "",
     "location": "Dedham, Massachusetts",
     "status": "",
     "art": "UA",
@@ -85,19 +85,14 @@
     "art": "AP READER",
     "assetSlot": "32",
     "media": "",
-    "links": [
-      {
-        "url": "https://apcentral.collegeboard.org/professional-learning/become-an-ap-reader",
-        "label": "Explore the College Board AP Reader program"
-      }
-    ]
+    "links": []
   },
   {
     "id": "centner",
     "category": "Schools",
     "title": "Centner Academy",
     "context": "Middle and high school principal, academic dean, and AI educator",
-    "description": "Centner Academy is an independent school that emphasizes entrepreneurship and hands-on learning. I served as middle and high school principal and academic dean. I directed AI and innovation, taught physics, and co-coached FIRST LEGO League with Peter Valastro.",
+    "description": "I served as middle and high school principal and academic dean at Centner Academy, an independent Miami school focused on entrepreneurship and hands-on learning. I directed AI and innovation, taught physics, and co-coached FIRST LEGO League with Peter Valastro.",
     "date": "",
     "location": "Miami, Florida",
     "status": "",
@@ -118,8 +113,8 @@
     "id": "greene",
     "category": "Schools",
     "title": "The Greene School",
-    "context": "Founding team, Director of Technology, and school leadership",
-    "description": "I joined The Greene School’s founding team and built its technology and robotics programs. As Director of Technology, I created learning spaces and hired teachers. I also served as Chief Innovation Officer and Assistant Head of School. In 2018, I received the Business Visionary Award from the South Florida Science Center and Aquarium for our early-childhood STEM programming.",
+    "context": "Founding team member, Director of Technology, and school leader",
+    "description": "As a founding team member at The Greene School, I built learning spaces, hired teachers, and developed the school’s innovation, computer science, and robotics programs. I also served as Chief Innovation Officer and Assistant Head of School. In 2018, I received the Business Visionary Award from the South Florida Science Center and Aquarium for our early-childhood STEM programming.",
     "date": "",
     "location": "West Palm Beach, Florida",
     "status": "",
@@ -149,8 +144,8 @@
     "category": "Schools",
     "title": "The Sage School",
     "context": "Director of Technology and K–8 Computer Science",
-    "description": "I built the computational science lab and makerspace, developed the K–8 computer science curriculum, and managed campus technology for a community of more than 300. The work connected programming with the school’s iSTEAM program. I also received a proclamation from the Massachusetts governor.",
-    "date": "2013–2016",
+    "description": "At The Sage School, I developed K–8 computer science curriculum for academically gifted learners and helped put the school’s iSTEAM approach into practice. I built a computational science lab and makerspace, managed campus technology for a community of more than 300, and received a proclamation from the Massachusetts governor.",
+    "date": "",
     "location": "Foxborough, Massachusetts",
     "status": "",
     "art": "SAGE",
@@ -314,34 +309,40 @@
     "id": "education-ms",
     "category": "Education",
     "title": "M.S. in Software Engineering",
-    "context": "University of Massachusetts Dartmouth",
+    "context": "UMass Dartmouth",
     "description": "My graduate AI research focused on intelligent advising and decision support. I was first author on the resulting iHANDs paper.",
     "date": "2013",
     "location": "Dartmouth, Massachusetts",
     "status": "",
     "art": "UMD",
     "assetSlot": "13F",
-    "media": "",
+    "media": "slot-13a",
     "links": [
       {
         "url": "https://doi.org/10.1109/WI-IAT.2014.180",
         "label": "Read the iHANDs paper"
       }
-    ]
+    ],
+    "mediaSlots": {
+      "13F": "slot-13a"
+    }
   },
   {
     "id": "education",
     "category": "Education",
-    "title": "University of Massachusetts Dartmouth",
-    "context": "Computer science",
-    "description": "B.S. in Computer Science, concentration in Software Engineering. Graduated cum laude in 2011.",
+    "title": "B.S. in Computer Science",
+    "context": "UMass Dartmouth",
+    "description": "I graduated cum laude with a concentration in Software Engineering.",
     "date": "2011",
     "location": "Dartmouth, Massachusetts",
     "status": "",
     "art": "UMD",
     "assetSlot": "13A",
-    "media": "",
-    "links": []
+    "media": "slot-13a",
+    "links": [],
+    "mediaSlots": {
+      "13A": "slot-13a"
+    }
   },
   {
     "id": "ihands",
@@ -698,59 +699,75 @@
     ]
   },
   {
-    "id": "amazon",
+    "id": "business",
     "category": "Honors",
-    "title": "Amazon Future Engineer Teacher Ambassador",
-    "context": "Inaugural cohort participant",
-    "description": "",
-    "date": "2023 cohort",
+    "title": "Business Visionary Award",
+    "context": "Recognition",
+    "description": "I received the Business Visionary Award from the South Florida Science Center and Aquarium in 2018 for The Greene School’s early-childhood STEM programming.",
+    "date": "2018",
     "location": "",
     "status": "",
-    "art": "A F E",
-    "assetSlot": "17B",
+    "art": "STEM",
+    "assetSlot": "16A",
     "media": "",
     "links": [
       {
-        "url": "https://www.seattleschools.org/news/amazon-ambassadors/",
-        "label": "Read about the Seattle kickoff"
+        "url": "https://ansg.org/wp-content/uploads/2018/12/ANSG_Palm-Beach-Society_STEM_12.7.18.pdf#page=1",
+        "label": "Palm Beach Society, Dec. 7–13, 2018"
+      },
+      {
+        "url": "https://southfloridahospitalnews.com/2018/11/21/south-florida-science-center-presents-the-stem-innovation-awards-prizes-awarded-to-those-promoting-science-technology-engineering-and-math-in-palm-beach-county/",
+        "label": "South Florida Hospital News, Nov. 21, 2018"
+      },
+      {
+        "url": "https://aroundwellington.com/science-center-presents-the-stem-innovation-awards/",
+        "label": "2018 local coverage naming Brett and The Greene School"
       }
     ]
   },
   {
-    "id": "lego",
+    "id": "makey",
     "category": "Honors",
-    "title": "LEGO Education Ambassador",
-    "context": "Educator ambassador",
-    "description": "",
-    "date": "2024 cohort",
+    "title": "Makey Makey Ambassador",
+    "context": "Recognition",
+    "description": "Makey Makey named Brett an ambassador in 2018 and featured his guide to the relationship between hardware and software.",
+    "date": "Fall 2018",
     "location": "",
     "status": "",
-    "art": "L E A",
-    "assetSlot": "17J",
+    "art": "MAKEY",
+    "assetSlot": "17A",
     "media": "",
     "links": [
       {
-        "url": "https://education.lego.com/en-us/resources/florida/",
-        "label": "Read my comments on LEGO Education"
+        "url": "https://makeymakey.com/blogs/blog/introducing-our-fall-2018-ambassador-class",
+        "label": "Makey Makey’s Fall 2018 ambassador announcement"
+      },
+      {
+        "label": "Related published Makey Makey slides",
+        "url": "https://prezi.com/p/mxmbfbo-j9xz/makey-makey-a-tool-for-the-modern-day-inventor/"
       }
     ]
   },
   {
-    "id": "magicschool",
+    "id": "first-award",
     "category": "Honors",
-    "title": "MagicSchool Ambassador",
-    "context": "Educator ambassador",
-    "description": "",
-    "date": "2025",
+    "title": "South Florida FIRST LEGO League Coaches of the Year",
+    "context": "Recognition",
+    "description": "Centner Academy lists me as a South Florida robotics Coach of the Year in 2021 and 2024. Peter Valastro and I shared the 2024 FIRST LEGO League coaching award.",
+    "date": "2021 and 2024",
     "location": "",
     "status": "",
-    "art": "M A",
-    "assetSlot": "17C",
+    "art": "FIRST",
+    "assetSlot": "16B",
     "media": "",
     "links": [
       {
-        "url": "https://www.magicschool.ai/",
-        "label": "About MagicSchool"
+        "url": "https://centneracademy.com/robotics",
+        "label": "Centner Academy robotics and named coaches"
+      },
+      {
+        "url": "https://centneracademy.com/uncategorized/centner-coaches-named-best-in-south-florida",
+        "label": "Centner Academy’s coaching announcement"
       }
     ]
   },
@@ -1064,52 +1081,40 @@
     "links": []
   },
   {
-    "id": "business",
+    "id": "amazon",
     "category": "Honors",
-    "title": "Business Visionary Award",
-    "context": "Recognition",
-    "description": "I received the Business Visionary Award from the South Florida Science Center and Aquarium in 2018 for The Greene School’s early-childhood STEM programming.",
-    "date": "2018",
+    "title": "Amazon Future Engineer Teacher Ambassador",
+    "context": "Educator ambassador",
+    "description": "",
+    "date": "2023",
     "location": "",
     "status": "",
-    "art": "STEM",
-    "assetSlot": "16A",
+    "art": "A F E",
+    "assetSlot": "17B",
     "media": "",
     "links": [
       {
-        "url": "https://ansg.org/wp-content/uploads/2018/12/ANSG_Palm-Beach-Society_STEM_12.7.18.pdf#page=1",
-        "label": "Palm Beach Society, Dec. 7–13, 2018"
-      },
-      {
-        "url": "https://southfloridahospitalnews.com/2018/11/21/south-florida-science-center-presents-the-stem-innovation-awards-prizes-awarded-to-those-promoting-science-technology-engineering-and-math-in-palm-beach-county/",
-        "label": "South Florida Hospital News, Nov. 21, 2018"
-      },
-      {
-        "url": "https://aroundwellington.com/science-center-presents-the-stem-innovation-awards/",
-        "label": "2018 local coverage naming Brett and The Greene School"
+        "url": "https://www.seattleschools.org/news/amazon-ambassadors/",
+        "label": "Read about the Seattle kickoff"
       }
     ]
   },
   {
-    "id": "makey",
+    "id": "lego",
     "category": "Honors",
-    "title": "Makey Makey Ambassador",
-    "context": "Recognition",
-    "description": "Makey Makey named Brett to its inaugural ambassador cohort in 2018 and featured his guide to the relationship between hardware and software.",
-    "date": "Fall 2018 cohort",
+    "title": "LEGO Education Ambassador",
+    "context": "Educator ambassador",
+    "description": "",
+    "date": "2024",
     "location": "",
     "status": "",
-    "art": "MAKEY",
-    "assetSlot": "17A",
+    "art": "L E A",
+    "assetSlot": "17J",
     "media": "",
     "links": [
       {
-        "url": "https://makeymakey.com/blogs/blog/introducing-our-fall-2018-ambassador-class",
-        "label": "Makey Makey’s Fall 2018 ambassador announcement"
-      },
-      {
-        "label": "Related published Makey Makey slides",
-        "url": "https://prezi.com/p/mxmbfbo-j9xz/makey-makey-a-tool-for-the-modern-day-inventor/"
+        "url": "https://education.lego.com/en-us/resources/florida/",
+        "label": "Read my comments on LEGO Education"
       }
     ]
   },
@@ -1476,25 +1481,21 @@
     ]
   },
   {
-    "id": "first-award",
+    "id": "magicschool",
     "category": "Honors",
-    "title": "South Florida FIRST LEGO League Coaches of the Year",
-    "context": "Recognition",
-    "description": "Centner Academy lists me as a South Florida robotics Coach of the Year in 2021 and 2024. Peter Valastro and I shared the 2024 FIRST LEGO League coaching award.",
-    "date": "2021 and 2024",
+    "title": "MagicSchool Ambassador",
+    "context": "Educator ambassador",
+    "description": "",
+    "date": "2025",
     "location": "",
     "status": "",
-    "art": "FIRST",
-    "assetSlot": "16B",
+    "art": "M A",
+    "assetSlot": "17C",
     "media": "",
     "links": [
       {
-        "url": "https://centneracademy.com/robotics",
-        "label": "Centner Academy robotics and named coaches"
-      },
-      {
-        "url": "https://centneracademy.com/uncategorized/centner-coaches-named-best-in-south-florida",
-        "label": "Centner Academy’s coaching announcement"
+        "url": "https://www.magicschool.ai/",
+        "label": "About MagicSchool"
       }
     ]
   },
