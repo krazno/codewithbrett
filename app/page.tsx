@@ -5,7 +5,10 @@ import { TodayDate } from "@/app/components/TodayDate";
 import { HomeCommunityGate } from "@/app/components/HomeCommunityGate";
 import { COURSES, type Course } from "@/app/lib/courses";
 import {
+  BRETT_COURSE_NAMES,
+  BRETT_FULL_NAME,
   BRETT_PORTRAIT,
+  BRETT_TEACHING_ROLE,
   DEFAULT_OG_IMAGE,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -13,25 +16,23 @@ import {
 } from "@/app/lib/site";
 
 const homeTitle = `${SITE_NAME} · Computer Science & Math at Ursuline Academy`;
-const homeDescription =
-  "Class hubs for AP CSP, AP CSA, Calculus Honors, and Study Hall with Brett Hannan at Ursuline Academy Dedham.";
 
 export const metadata: Metadata = {
   title: { absolute: homeTitle },
-  description: homeDescription,
+  description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     title: homeTitle,
-    description: homeDescription,
+    description: SITE_DESCRIPTION,
     url: "/",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: homeTitle,
-    description: homeDescription,
+    description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE.url],
   },
 };
@@ -62,10 +63,12 @@ const jsonLd = {
     {
       "@type": "Person",
       "@id": `${SITE_URL}/about/#person`,
-      name: "Brett Hannan",
+      name: BRETT_FULL_NAME,
+      alternateName: "Brett Hannan",
+      description: SITE_DESCRIPTION,
       url: `${SITE_URL}/about/`,
       image: `${SITE_URL}${BRETT_PORTRAIT.url}`,
-      jobTitle: "Computer Science and Mathematics Teacher",
+      jobTitle: BRETT_TEACHING_ROLE,
       email: "bhannan@ursulineacademy.net",
       worksFor: { "@id": `${SITE_URL}/#organization` },
     },
@@ -84,19 +87,19 @@ const jsonLd = {
         addressCountry: "US",
       },
     },
-    ...[
-      COURSES.find((c) => c.slug === "ap-csp-b"),
-      COURSES.find((c) => c.slug === "calculus-h-d"),
-      COURSES.find((c) => c.slug === "ap-csa-h"),
-    ]
-      .filter((course): course is Course => course != null && !course.comingSoon)
-      .map((course) => ({
-        "@type": "Course",
-        name: course.title.replace(/\s*\([A-H]\)$/, ""),
-        description: course.description,
-        provider: { "@id": `${SITE_URL}/#organization` },
-        instructor: { "@id": `${SITE_URL}/about/#person` },
-      })),
+    ...Object.entries(BRETT_COURSE_NAMES).flatMap(([slug, name]) => {
+      const course = COURSES.find((entry) => entry.slug === slug);
+      if (!course || course.comingSoon) return [];
+      return [
+        {
+          "@type": "Course",
+          name,
+          description: course.description,
+          provider: { "@id": `${SITE_URL}/#organization` },
+          instructor: { "@id": `${SITE_URL}/about/#person` },
+        },
+      ];
+    }),
   ],
 };
 

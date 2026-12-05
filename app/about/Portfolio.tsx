@@ -9,7 +9,9 @@ import {
 } from "../lib/brett-portfolio/catalog";
 import imageSlots from "../lib/brett-portfolio/slots.json";
 import settings from "../lib/brett-portfolio/settings.json";
+import { BRETT_COURSE_LIST } from "../lib/site";
 import ContactPhotos from "./ContactPhotos";
+import FeatureCard from "./FeatureCard";
 
 const navigation = [
   ["Experience", "#experience"],
@@ -147,10 +149,13 @@ function SchoolTitleArt({
 }
 function SchoolStory() {
   const steps = [
-    { id: "ursuline", title: "Teaching computer science and calculus" },
+    {
+      id: "ursuline",
+      title: "Teaching AP computer science and advanced calculus",
+    },
     { id: "centner", title: "Leading a school and a robotics team" },
-    { id: "greene", title: "Building a school from the start" },
-    { id: "sage", title: "Building a K–8 technology program" },
+    { id: "greene", title: "Building robotics and learning spaces" },
+    { id: "sage", title: "Building a lab and makerspace" },
   ];
   return (
     <section
@@ -208,11 +213,16 @@ function SchoolStory() {
                   </p>
                   <h3>{step.title}</h3>
                   <p className="role">{r.context}</p>
-                  <p>
-                    <span data-nosnippet={r.id === "ursuline" ? "" : undefined}>
-                      {r.description}
-                    </span>
-                  </p>
+                  <p>{r.description}</p>
+                  {r.id === "ursuline" ? (
+                    <p>
+                      I’m also an approved{" "}
+                      <a className="plain-link" href="#record-ap-reader">
+                        College Board AP Reader
+                      </a>{" "}
+                      for AP Computer Science Principles.
+                    </p>
+                  ) : null}
                   <Links record={r} />
                   <RecordImages record={r} />
                 </article>
@@ -221,9 +231,7 @@ function SchoolStory() {
           </div>
         </div>
         <details className="extras">
-          <summary>
-            Engineering, university teaching, and summer programs
-          </summary>
+          <summary>More professional experience</summary>
           <div className="extra-grid">
             {inCategory("Schools")
               .filter((r) => !steps.some((s) => s.id === r.id))
@@ -423,7 +431,7 @@ export default function Portfolio() {
             <div className="cover-type">
               <p className="eyeline">
                 <span className="signal" aria-hidden="true" />
-                <span data-nosnippet="">Dedham, Massachusetts</span>
+                <span>Dedham, Massachusetts</span>
               </p>
               <h1 id="cover-title">
                 <span>Brett</span>{" "}
@@ -436,9 +444,9 @@ export default function Portfolio() {
               </h1>
               <p className="roles">{roles.join(" ")}</p>
               <p className="lede">
-                I bring a software engineering background and more than 15 years
-                in education to school leadership. I build programs in computer
-                science, robotics, AI literacy, and digital fabrication.
+                I teach {BRETT_COURSE_LIST} at Ursuline Academy in Dedham. I
+                bring a software engineering background and more than 15 years
+                in education to school leadership.
               </p>
               <div className="hero-actions">
                 <a className="solid" href="#experience">
@@ -492,7 +500,7 @@ export default function Portfolio() {
           <div className="inner">
             <header className="chapter-head">
               <div>
-                <p className="eyeline">Conferences &amp; workshops</p>
+                <p className="eyeline">Upcoming conferences &amp; workshops</p>
                 <h2 id="speaking-title">
                   Speaking<span className="period">.</span>
                 </h2>
@@ -506,26 +514,15 @@ export default function Portfolio() {
                 <i className="arrow-se" aria-hidden="true" />
               </a>
             </header>
-            <div className="talkgrid">
+            <div className="feature-card-grid">
               {talks.map((r) => (
-                <article
-                  className="talkcard"
-                  data-asset-slot={r.assetSlot}
-                  key={r.id}
-                >
-                  {r.media ? (
-                    <Media id={r.media} slot={r.assetSlot} kind="talk-image" />
-                  ) : (
-                    <div className="talk-art" aria-hidden="true">
-                      <span>{r.art}</span>
-                    </div>
-                  )}
-                  <p className="talk-date">{r.date}</p>
+                <FeatureCard record={r} key={r.id}>
+                  <p className="feature-card-label">{r.date}</p>
                   <h3>{r.title}</h3>
                   <p>{r.context}</p>
-                  {r.location ? <p className="meta">{r.location}</p> : null}
+                  {r.location ? <p>{r.location}</p> : null}
                   <Links record={r} />
-                </article>
+                </FeatureCard>
               ))}
             </div>
           </div>
@@ -680,12 +677,12 @@ export default function Portfolio() {
                 <i className="arrow-se" aria-hidden="true" />
               </a>
             </header>
-            <div className="pro-media">
+            <div className="feature-card-grid">
               {["interview", "business", "laser-slides"].map((id) => {
                 const r = requireRecord(id);
                 return (
-                  <article key={id} data-asset-slot={r.assetSlot}>
-                    <p className="eyeline">
+                  <FeatureCard record={r} key={id}>
+                    <p className="feature-card-label">
                       {id === "business"
                         ? "Award coverage"
                         : id === "interview"
@@ -694,13 +691,6 @@ export default function Portfolio() {
                     </p>
                     <h3>{r.title}</h3>
                     <p>{r.description}</p>
-                    {r.media && mediaById[r.media] ? (
-                      <Media
-                        id={r.media}
-                        slot={r.assetSlot}
-                        kind="press-image"
-                      />
-                    ) : null}
                     {id === "business" ? (
                       <a className="plain-link" href={r.links[0].url}>
                         Read the award coverage{" "}
@@ -709,7 +699,7 @@ export default function Portfolio() {
                     ) : (
                       <Links record={r} />
                     )}
-                  </article>
+                  </FeatureCard>
                 );
               })}
             </div>

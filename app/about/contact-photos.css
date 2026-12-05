@@ -39,7 +39,7 @@
   transition: opacity 680ms ease;
 }
 
-.bhv2 .contact-photo-backdrop img[data-portrait="true"] {
+.bhv2 .contact-photo-backdrop img[data-compact="true"] {
   width: min(49%, 650px);
 }
 
@@ -47,53 +47,9 @@
   opacity: 1;
 }
 
-.bhv2 .contact > :is(.contact-grid, .contact-photo-controls) {
+.bhv2 .contact > .contact-grid {
   position: relative;
   z-index: 1;
-}
-
-.bhv2 .contact-photo-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-block-start: clamp(20px, 3vw, 32px);
-}
-
-.bhv2 .contact-photo-controls button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  min-height: 44px;
-  padding: 0;
-  border: 1px solid #b6c6d28c;
-  border-radius: 2px;
-  background: #132d49e8;
-  color: var(--paper);
-  font-size: 17px;
-  line-height: 1;
-}
-
-.bhv2 .contact-photo-controls button:hover {
-  border-color: var(--orange);
-  color: var(--orange);
-}
-
-.bhv2 .contact-photo-count {
-  min-width: 47px;
-  color: var(--paper);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-}
-
-.bhv2 .contact-photo-announcement {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 @media (min-width: 681px) {
@@ -105,7 +61,7 @@
 
 @media (max-width: 680px) {
   .bhv2 .contact-photo-backdrop img,
-  .bhv2 .contact-photo-backdrop img[data-portrait="true"] {
+  .bhv2 .contact-photo-backdrop img[data-compact="true"] {
     width: 100%;
     mask-image: none;
   }
@@ -127,7 +83,7 @@
 }
 
 @media print {
-  .bhv2 :is(.contact-photo-backdrop, .contact-photo-controls) {
+  .bhv2 .contact-photo-backdrop {
     display: none;
   }
 }

@@ -1,17 +1,23 @@
 import type { Metadata } from "next";
 import { mediaById, requireRecord } from "@/app/lib/brett-portfolio/catalog";
-import { SITE_URL } from "@/app/lib/site";
+import settings from "@/app/lib/brett-portfolio/settings.json";
+import {
+  BRETT_COURSE_NAMES,
+  BRETT_FULL_NAME,
+  BRETT_PROFILE_UPDATED,
+  BRETT_TEACHING_ROLE,
+  SITE_DESCRIPTION,
+  SITE_URL,
+} from "@/app/lib/site";
 import Enhancements from "./Enhancements";
 import Portfolio from "./Portfolio";
 import "./portfolio.css";
 
 const canonical = `${SITE_URL}/about/`;
-const fullName = "Brett Michael Hannan";
 const publicName = "Brett Hannan";
 const personId = `${canonical}#person`;
-const title = `${publicName} | STEAM Education & School Leadership`;
-const description =
-  "Brett Michael Hannan is a STEAM educator and school leader with 15+ years in education, spanning robotics, computer science, AI literacy, and digital fabrication.";
+const title = `${BRETT_FULL_NAME} | Software Engineer & Educator`;
+const description = SITE_DESCRIPTION;
 const socialCard = {
   url: new URL("/media/brett-portfolio/social-card-atlantic.jpg", SITE_URL).href,
   width: 1200,
@@ -23,8 +29,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   applicationName: publicName,
-  authors: [{ name: fullName, url: canonical }],
-  creator: fullName,
+  authors: [{ name: BRETT_FULL_NAME, url: canonical }],
+  creator: BRETT_FULL_NAME,
   publisher: publicName,
   keywords: null,
   alternates: { canonical },
@@ -49,6 +55,8 @@ export const metadata: Metadata = {
 };
 
 const paper = requireRecord("ihands");
+const faculty = requireRecord("ursuline");
+const reader = requireRecord("ap-reader");
 const publicationUrl = "https://doi.org/10.1109/WI-IAT.2014.180";
 const profile = {
   "@context": "https://schema.org",
@@ -58,31 +66,53 @@ const profile = {
   description,
   url: canonical,
   inLanguage: "en-US",
+  dateModified: BRETT_PROFILE_UPDATED,
   mainEntity: {
     "@type": "Person",
     "@id": personId,
-    name: publicName,
-    alternateName: fullName,
+    name: BRETT_FULL_NAME,
+    alternateName: publicName,
     givenName: "Brett",
     additionalName: "Michael",
     familyName: "Hannan",
     url: canonical,
     description,
     image: new URL(mediaById.portrait.file, SITE_URL).href,
-    jobTitle: "Computer Science and Mathematics Teacher",
+    jobTitle: BRETT_TEACHING_ROLE,
     worksFor: {
       "@type": "EducationalOrganization",
       "@id": `${SITE_URL}/#organization`,
       name: "Ursuline Academy",
       url: "https://www.ursulineacademy.net/",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Dedham",
+        addressRegion: "MA",
+        addressCountry: "US",
+      },
     },
     alumniOf: {
       "@type": "CollegeOrUniversity",
       name: "University of Massachusetts Dartmouth",
       url: "https://www.umassd.edu/",
     },
-    sameAs: ["https://dblp.org/pid/156/6606.html"],
+    sameAs: [
+      faculty.links[0].url,
+      settings.contact,
+      "https://dblp.org/pid/156/6606.html",
+    ],
+    memberOf: {
+      "@type": "ProgramMembership",
+      programName: "AP Computer Science Principles Reader pool",
+      url: reader.links[0].url,
+      hostingOrganization: {
+        "@type": "Organization",
+        name: "College Board",
+        url: "https://www.collegeboard.org/",
+      },
+    },
     knowsAbout: [
+      ...Object.values(BRETT_COURSE_NAMES),
       "Software engineering",
       "STEAM education",
       "Educational leadership",

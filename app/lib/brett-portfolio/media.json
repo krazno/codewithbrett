@@ -158,26 +158,34 @@
   },
   {
     "id": "slot-09",
-    "file": "/media/portfolio-v2/slot-09-e3c306d14313254a.webp",
-    "width": 595,
-    "height": 253,
-    "alt": "The white facade and blue canopy of Centner Academy in Miami.",
+    "file": "/media/portfolio-v2/slot-09-177104f9f0bb5105.webp",
+    "width": 1600,
+    "height": 1066,
+    "alt": "Centner Academy’s white Miami campus with its blue entrance canopy and palm trees.",
     "caption": "Centner Academy campus in Miami",
-    "credit": "Homes.com campus photography, supplied by Brett Hannan",
+    "credit": "Homes.com / CoStar campus photography",
     "source": "https://www.homes.com/school/miami-fl/centner-academy-school/016xwl00p7rp9/",
-    "position": "48% 50%",
+    "position": "50% 48%",
     "license": "",
     "ownerOriginal": false,
-    "people": "none",
+    "people": "incidental bystanders",
     "permission": true,
     "renditions": [
       {
         "width": 480,
-        "file": "/media/portfolio-v2/slot-09-e3c306d14313254a-480.webp"
+        "file": "/media/portfolio-v2/slot-09-177104f9f0bb5105-480.webp"
       },
       {
-        "width": 595,
-        "file": "/media/portfolio-v2/slot-09-e3c306d14313254a.webp"
+        "width": 800,
+        "file": "/media/portfolio-v2/slot-09-177104f9f0bb5105-800.webp"
+      },
+      {
+        "width": 1280,
+        "file": "/media/portfolio-v2/slot-09-177104f9f0bb5105-1280.webp"
+      },
+      {
+        "width": 1600,
+        "file": "/media/portfolio-v2/slot-09-177104f9f0bb5105.webp"
       }
     ]
   },

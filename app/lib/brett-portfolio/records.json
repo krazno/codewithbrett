@@ -56,7 +56,7 @@
     "category": "Schools",
     "title": "Ursuline Academy",
     "context": "Computer science and mathematics teacher",
-    "description": "I teach AP Computer Science Principles, AP Computer Science A, and Honors Calculus at Ursuline Academy in Dedham.",
+    "description": "At Ursuline Academy in Dedham, Massachusetts, I teach AP Computer Science Principles, AP Computer Science A, and Advanced Calculus Honors.",
     "date": "Current",
     "location": "Dedham, Massachusetts",
     "status": "",
@@ -65,13 +65,32 @@
     "media": "slot-08",
     "links": [
       {
-        "url": "https://www.ursulineacademy.net/about/faculty-and-staff-directory/?e-page-ec1465d=3",
-        "label": "See the Ursuline faculty directory"
+        "url": "https://www.ursulineacademy.net/faculty-staff/brett-hannan/",
+        "label": "View my Ursuline Academy faculty profile"
       }
     ],
     "mediaSlots": {
       "08": "slot-08"
     }
+  },
+  {
+    "id": "ap-reader",
+    "category": "Schools",
+    "title": "College Board AP Reader",
+    "context": "AP Computer Science Principles",
+    "description": "I was approved for the AP Computer Science Principles Reader pool and completed onboarding for College Board’s 2027 AP Reading.",
+    "date": "2027 AP Reading",
+    "location": "",
+    "status": "",
+    "art": "AP READER",
+    "assetSlot": "32",
+    "media": "",
+    "links": [
+      {
+        "url": "https://apcentral.collegeboard.org/professional-learning/become-an-ap-reader",
+        "label": "Explore the College Board AP Reader program"
+      }
+    ]
   },
   {
     "id": "centner",
@@ -99,8 +118,8 @@
     "id": "greene",
     "category": "Schools",
     "title": "The Greene School",
-    "context": "Founding team, Chief Innovation Officer, and Assistant Head of School",
-    "description": "The Greene School is an independent college-preparatory school focused on hands-on innovation in West Palm Beach, Florida. I joined the founding team and built the school’s technology program. At our family Hour of Code, I led a coding event for children as young as prekindergarten, with former Apple CEO John Sculley as our guest.",
+    "context": "Founding team, Director of Technology, and school leadership",
+    "description": "I joined The Greene School’s founding team and built its technology and robotics programs. As Director of Technology, I created learning spaces and hired teachers. I also served as Chief Innovation Officer and Assistant Head of School. In 2018, I received the Business Visionary Award from the South Florida Science Center and Aquarium for our early-childhood STEM programming.",
     "date": "",
     "location": "West Palm Beach, Florida",
     "status": "",
@@ -115,6 +134,10 @@
       {
         "url": "https://www.prweb.com/releases/the_greene_school_hosts_hour_of_code_for_computer_science_week_with_former_apple_ceo_john_sculley/prweb13923907.htm",
         "label": "Read about the family Hour of Code"
+      },
+      {
+        "url": "https://southfloridahospitalnews.com/2018/11/21/south-florida-science-center-presents-the-stem-innovation-awards-prizes-awarded-to-those-promoting-science-technology-engineering-and-math-in-palm-beach-county/",
+        "label": "Read the Business Visionary Award coverage"
       }
     ],
     "mediaSlots": {
@@ -126,7 +149,7 @@
     "category": "Schools",
     "title": "The Sage School",
     "context": "Director of Technology and K–8 Computer Science",
-    "description": "The Sage School serves academically gifted and advanced learners. I built a K–8 makerspace, developed the computer science curriculum and managed campus technology for a community of more than 300. The work connected programming with the school’s iSTEAM program.",
+    "description": "I built the computational science lab and makerspace, developed the K–8 computer science curriculum, and managed campus technology for a community of more than 300. The work connected programming with the school’s iSTEAM program. I also received a proclamation from the Massachusetts governor.",
     "date": "2013–2016",
     "location": "Foxborough, Massachusetts",
     "status": "",
@@ -1045,7 +1068,7 @@
     "category": "Honors",
     "title": "Business Visionary Award",
     "context": "Recognition",
-    "description": "Business Visionary Award. The South Florida Science Center and Aquarium recognized Brett Hannan and The Greene School for early childhood STEM programming.",
+    "description": "I received the Business Visionary Award from the South Florida Science Center and Aquarium in 2018 for The Greene School’s early-childhood STEM programming.",
     "date": "2018",
     "location": "",
     "status": "",

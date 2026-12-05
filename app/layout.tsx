@@ -7,6 +7,7 @@ import {
   GoogleTagManagerHead,
 } from "./components/GoogleTagManager";
 import {
+  BRETT_COURSE_NAMES,
   DEFAULT_OG_IMAGE,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -48,9 +49,7 @@ export const metadata: Metadata = {
     "Code with Brett",
     "Brett Hannan",
     "Ursuline Academy Dedham",
-    "AP Computer Science Principles",
-    "AP Computer Science A",
-    "Calculus Honors",
+    ...Object.values(BRETT_COURSE_NAMES),
     "Dedham MA",
     "computer science teacher",
   ],
