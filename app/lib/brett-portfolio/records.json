@@ -1,0 +1,1620 @@
+[
+  {
+    "id": "farm-guide",
+    "category": "Websites",
+    "title": "New England Farm Guide",
+    "context": "New England field guide",
+    "description": "What’s in season near you? Browse pick-your-own farms, farm stands and farmers markets by town, crop or season.",
+    "date": "",
+    "location": "",
+    "status": "",
+    "art": "New ",
+    "assetSlot": "06",
+    "media": "farmScreen",
+    "links": [
+      {
+        "url": "https://www.newenglandfarmguide.com/browse",
+        "label": "Find farms and markets"
+      },
+      {
+        "url": "https://www.mass.gov/doc/msrb-active-member-enews-bulletin-fall-2026/download#page=4",
+        "label": "Read the state bulletin"
+      }
+    ],
+    "mediaSlots": {
+      "06B": "farm"
+    }
+  },
+  {
+    "id": "swim-guide",
+    "category": "Websites",
+    "title": "New England Swimming Holes",
+    "context": "New England field guide",
+    "description": "Pick a place to swim. Check the parking, water access and local rules before you leave home.",
+    "date": "",
+    "location": "",
+    "status": "",
+    "art": "New ",
+    "assetSlot": "07",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.newenglandswimmingholes.com/map",
+        "label": "Open the swimming map"
+      }
+    ],
+    "mediaSlots": {
+      "07B": "swimming"
+    }
+  },
+  {
+    "id": "ursuline",
+    "category": "Schools",
+    "title": "Ursuline Academy",
+    "context": "Computer science and mathematics teacher",
+    "description": "I teach AP Computer Science Principles, AP Computer Science A, and Honors Calculus at Ursuline Academy in Dedham.",
+    "date": "Current",
+    "location": "Dedham, Massachusetts",
+    "status": "",
+    "art": "UA",
+    "assetSlot": "08",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.ursulineacademy.net/about/faculty-and-staff-directory/?e-page-ec1465d=3",
+        "label": "See the Ursuline faculty directory"
+      }
+    ]
+  },
+  {
+    "id": "centner",
+    "category": "Schools",
+    "title": "Centner Academy",
+    "context": "Middle and high school principal, academic dean, and AI educator",
+    "description": "I served as middle and high school principal and academic dean. I directed AI and innovation, taught physics, and co-coached FIRST LEGO League with Peter Valastro.",
+    "date": "",
+    "location": "Miami, Florida",
+    "status": "",
+    "art": "CENTNER",
+    "assetSlot": "09",
+    "media": "",
+    "links": [
+      {
+        "url": "https://centneracademy.com/robotics",
+        "label": "See the robotics program"
+      }
+    ]
+  },
+  {
+    "id": "greene",
+    "category": "Schools",
+    "title": "The Greene School",
+    "context": "Founding team, Chief Innovation Officer, and Assistant Head of School",
+    "description": "I joined the founding team and built the school’s technology program. At our family Hour of Code, I led a coding event for children as young as prekindergarten, with former Apple CEO John Sculley as our guest.",
+    "date": "",
+    "location": "West Palm Beach, Florida",
+    "status": "",
+    "art": "GREENE",
+    "assetSlot": "10",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.thegreeneschool.com/about-us",
+        "label": "Read the school history"
+      },
+      {
+        "url": "https://www.prweb.com/releases/the_greene_school_hosts_hour_of_code_for_computer_science_week_with_former_apple_ceo_john_sculley/prweb13923907.htm",
+        "label": "Read about the family Hour of Code"
+      }
+    ]
+  },
+  {
+    "id": "sage",
+    "category": "Schools",
+    "title": "The Sage School",
+    "context": "Director of Technology and K–8 Computer Science",
+    "description": "I built a K–8 makerspace, developed the computer science curriculum and managed campus technology for a community of more than 300. The work connected programming with the school’s iSTEAM program.",
+    "date": "2013–2016",
+    "location": "Foxborough, Massachusetts",
+    "status": "",
+    "art": "SAGE",
+    "assetSlot": "11",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.wordpress.sageschool.org/2014/08/28/full-steam-ahead-at-sage/",
+        "label": "Read the iSTEAM story"
+      },
+      {
+        "label": "Related published EV3 slides",
+        "url": "https://prezi.com/ye2eh4ydvf1u/lego-mindstorms-ev3/"
+      }
+    ]
+  },
+  {
+    "id": "hsrc",
+    "category": "Schools",
+    "title": "Highway Sustainability Research Center",
+    "context": "Chief integration engineer",
+    "description": "I worked on the center’s website, web analytics and outreach events, helping people find the program and understand its work.",
+    "date": "2013–2014",
+    "location": "Fall River, Massachusetts",
+    "status": "",
+    "art": "HSRC",
+    "assetSlot": "12A",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "rbs",
+    "category": "Schools",
+    "title": "Royal Bank of Scotland",
+    "context": "Quantitative analyst and software engineering intern",
+    "description": "I built a Java EE and SQL reporting application for more than 300 Citizens Bank employees. I designed and administered its Oracle 11g database for real-time reporting.",
+    "date": "2012",
+    "location": "Warwick, Rhode Island",
+    "status": "",
+    "art": "RBS",
+    "assetSlot": "04",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "nuwc",
+    "category": "Schools",
+    "title": "Naval Undersea Warfare Center",
+    "context": "Software engineering intern",
+    "description": "As Scrum Master, I led a four-person team developing a training simulation in Second Life. I also worked on image processing and took part in formal code reviews.",
+    "date": "2010–2011",
+    "location": "Newport, Rhode Island",
+    "status": "",
+    "art": "NUWC",
+    "assetSlot": "12C",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "research",
+    "category": "Schools",
+    "title": "UMass Dartmouth",
+    "context": "Computer and information science research assistant",
+    "description": "I studied how software combines evidence when information is incomplete. Our iHANDs research paired medical ontologies with an inference system for health decisions.",
+    "date": "2012–2016",
+    "location": "North Dartmouth, Massachusetts",
+    "status": "",
+    "art": "UMD",
+    "assetSlot": "13B",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.proceedings.com/content/024/024112webtoc.pdf#page=19",
+        "label": "Find the paper in the proceedings"
+      }
+    ]
+  },
+  {
+    "id": "lab",
+    "category": "Schools",
+    "title": "UMass Dartmouth",
+    "context": "Teaching assistant and programming lab instructor",
+    "description": "I taught programming labs in Java, C++ and LC-3 assembly, moving between high-level code and the instructions a machine executes.",
+    "date": "2011–2016",
+    "location": "North Dartmouth, Massachusetts",
+    "status": "",
+    "art": "UMD",
+    "assetSlot": "13C",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "admissions",
+    "category": "Schools",
+    "title": "UMass Dartmouth Undergraduate Admissions",
+    "context": "Web developer, tour guide and orientation leader",
+    "description": "I built the web application that managed our campus tours and events. I also led tours and orientation activities.",
+    "date": "2008–2010",
+    "location": "North Dartmouth, Massachusetts",
+    "status": "",
+    "art": "UMD",
+    "assetSlot": "13D",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "navitas",
+    "category": "Schools",
+    "title": "Navitas at UMass Dartmouth",
+    "context": "Academic tutor",
+    "description": "I tutored international students during their first semester in the College of Engineering.",
+    "date": "",
+    "location": "North Dartmouth, Massachusetts",
+    "status": "",
+    "art": "UMD",
+    "assetSlot": "13E",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "fallriver",
+    "category": "Schools",
+    "title": "Fall River Public Schools",
+    "context": "Summer robotics instructor",
+    "description": "I taught summer robotics to a group of 20 Spanish-speaking students.",
+    "date": "2012–2014",
+    "location": "Fall River, Massachusetts",
+    "status": "",
+    "art": "ROBOTICS",
+    "assetSlot": "14A",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.grantgroup.com/wp-content/uploads/2014/09/FallRiverEducator_Summer2013.pdf#page=9",
+        "label": "Read the program report"
+      }
+    ]
+  },
+  {
+    "id": "camp",
+    "category": "Schools",
+    "title": "Computer Science Robotics Camp",
+    "context": "Summer camp director",
+    "description": "I directed the summer robotics program, overseeing its day-to-day operation and instruction.",
+    "date": "2010–2013",
+    "location": "North Dartmouth, Massachusetts",
+    "status": "",
+    "art": "ROBOTICS",
+    "assetSlot": "14B",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "education",
+    "category": "Education",
+    "title": "University of Massachusetts Dartmouth",
+    "context": "Computer science",
+    "description": "B.S. in Computer Science, concentration in Software Engineering. Graduated cum laude in 2011.",
+    "date": "2011",
+    "location": "Dartmouth, Massachusetts",
+    "status": "",
+    "art": "UMD",
+    "assetSlot": "13A",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "ihands",
+    "category": "Research",
+    "title": "iHANDs: Intelligent Health Advising and Decision-Support Agent",
+    "context": "IEEE/WIC/ACM proceedings",
+    "description": "Brett Hannan, Xiaoqin Zhang, and Kristen Sethares co-authored this paper on combining health information for decision support.",
+    "date": "2014",
+    "location": "Warsaw, Poland",
+    "status": "",
+    "art": "iHANDs",
+    "assetSlot": "15",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.proceedings.com/content/024/024112webtoc.pdf#page=19",
+        "label": "Find the paper in the proceedings"
+      },
+      {
+        "url": "https://dblp.org/rec/conf/webi/HannanZS14.html",
+        "label": "Read the publication record"
+      },
+      {
+        "url": "https://doi.org/10.1109/WI-IAT.2014.180",
+        "label": "Open the paper on IEEE Xplore"
+      }
+    ]
+  },
+  {
+    "id": "curai-patent",
+    "category": "Research",
+    "title": "Curai patent citation",
+    "context": "U.S. Patent 12,169,767",
+    "description": "A Curai patent on machine learning lists the iHANDs paper in its references.",
+    "date": "2024",
+    "location": "",
+    "status": "",
+    "art": "12,169,767",
+    "assetSlot": "15C",
+    "media": "",
+    "links": [
+      {
+        "url": "https://patents.justia.com/patent/12169767",
+        "label": "View the patent references"
+      }
+    ]
+  },
+  {
+    "id": "hiai",
+    "category": "Speaking",
+    "title": "From Entry Tickets to Teacher-Built AI Learning Tools",
+    "context": "Hi, AI! Virtual Conference",
+    "description": "",
+    "date": "January 14–15, 2027 · conference dates",
+    "location": "Online",
+    "status": "Accepted session",
+    "art": "Hi, AI!",
+    "assetSlot": "27A",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.ltcillinois.org/hiai/schedule/",
+        "label": "Visit conference site"
+      }
+    ]
+  },
+  {
+    "id": "ala",
+    "category": "Speaking",
+    "title": "The One-Page Technology Handoff",
+    "context": "American Library Association Core",
+    "description": "",
+    "date": "January 20, 2027",
+    "location": "Online · 2 p.m. Eastern",
+    "status": "Invited webinar presenter",
+    "art": "ALA",
+    "assetSlot": "27B",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.ala.org/core",
+        "label": "ALA Core events"
+      }
+    ]
+  },
+  {
+    "id": "fscj",
+    "category": "Speaking",
+    "title": "A Smooth Graph Is Not Enough: Checking Mathematical Models",
+    "context": "Florida State College at Jacksonville Math Conference",
+    "description": "Brett guides participants through three tests of a mathematical model: units, limiting cases and comparison with a benchmark.",
+    "date": "January 22, 2027",
+    "location": "Online · 11–11:25 a.m. Eastern",
+    "status": "Scheduled session",
+    "art": "FSCJ",
+    "assetSlot": "27C",
+    "media": "",
+    "links": [
+      {
+        "url": "https://canvas.fscj.edu/courses/127671/modules/items/6376033",
+        "label": "View session program"
+      }
+    ]
+  },
+  {
+    "id": "nnsp",
+    "category": "Speaking",
+    "title": "Before We Build: Designing Student Technology Projects With Communities",
+    "context": "National Network of Schools in Partnership Annual Conference",
+    "description": "",
+    "date": "January 27–29, 2027 · conference dates",
+    "location": "Washington, D.C.",
+    "status": "Accepted workshop",
+    "art": "NNSP",
+    "assetSlot": "27D",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.closeup.org/nnsp-annual-conference-registration-2027/",
+        "label": "Visit conference site"
+      }
+    ]
+  },
+  {
+    "id": "gsole",
+    "category": "Speaking",
+    "title": "Beyond AI Detection: Teaching Ownership, Verification, and Voice",
+    "context": "Global Society of Online Literacy Educators Annual Conference",
+    "description": "",
+    "date": "February 3–5, 2027 · conference dates",
+    "location": "Online",
+    "status": "Accepted session",
+    "art": "GSOLE",
+    "assetSlot": "28A",
+    "media": "",
+    "links": [
+      {
+        "url": "https://gsole.org/2027-conference-home",
+        "label": "Visit conference site"
+      }
+    ]
+  },
+  {
+    "id": "clic",
+    "category": "Speaking",
+    "title": "Branching Stories on Paper: A Teen Coding Micro-Lab",
+    "context": "Colorado Library Consortium Virtual Winter Workshop",
+    "description": "Participants map a choose-your-path story, add a condition and a changing variable, and test a partner’s route.",
+    "date": "February 4, 2027",
+    "location": "Online · 11:10–11:55 a.m. Mountain",
+    "status": "Scheduled workshop",
+    "art": "CLiC",
+    "assetSlot": "28B",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.clicweb.org/wp-content/uploads/2026/11/2027-VWW-Thursday-Descriptions.pdf#page=3",
+        "label": "View session program"
+      }
+    ]
+  },
+  {
+    "id": "educon",
+    "category": "Speaking",
+    "title": "What Should Students Still Own in the Age of AI?",
+    "context": "EduCon",
+    "description": "Peter Valastro and I will lead a conversation about the thinking students need to own when they use AI.",
+    "date": "February 6, 2027",
+    "location": "Philadelphia, Pennsylvania · 10–11:30 a.m. Eastern",
+    "status": "Scheduled conversation with Peter Valastro",
+    "art": "EduCon",
+    "assetSlot": "28C",
+    "media": "",
+    "links": [
+      {
+        "url": "https://2027.educon.org/conversations/what_should_students_still_own_in_the_age_of_ai",
+        "label": "View session program"
+      }
+    ]
+  },
+  {
+    "id": "nagc",
+    "category": "Speaking",
+    "title": "Teacher-Built Microinteractives: Make Mathematical Thinking Visible",
+    "context": "National Association for Gifted Children Teachers Summit",
+    "description": "",
+    "date": "February 9–10, 2027 · conference dates",
+    "location": "Online",
+    "status": "Accepted live session",
+    "art": "NAGC",
+    "assetSlot": "28D",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.nagc.org/teachers-summit",
+        "label": "Visit conference site"
+      }
+    ]
+  },
+  {
+    "id": "njecc",
+    "category": "Speaking",
+    "title": "Stuck Together: Build a Help-Seeking Culture in Digital Classrooms",
+    "context": "NJECC Statewide Educational Technology Conference",
+    "description": "Practice a peer-support routine that helps students write useful requests and decide what to try next.",
+    "date": "March 15, 2027",
+    "location": "Online · 10–11:15 a.m. Eastern",
+    "status": "Scheduled session",
+    "art": "NJECC",
+    "assetSlot": "29A",
+    "media": "",
+    "links": [
+      {
+        "url": "https://2027njeccannualedtechconference.sched.com/event/2jAzy/stuck-together-build-a-help-seeking-culture-in-digital-classrooms",
+        "label": "View session program"
+      }
+    ]
+  },
+  {
+    "id": "site-permission",
+    "category": "Speaking",
+    "title": "Before AI Takes Action: Teaching Permission, Approval, and Recovery",
+    "context": "Society for Information Technology and Teacher Education (SITE)",
+    "description": "",
+    "date": "March 16, 2027",
+    "location": "Nashville, Tennessee · 12:10–12:30 p.m. Central",
+    "status": "Accepted in-person session, co-authored with Peter Valastro",
+    "art": "SITE",
+    "assetSlot": "29B",
+    "media": "",
+    "links": [
+      {
+        "url": "https://site.aace.org/site-2027-nashville/",
+        "label": "Visit conference site"
+      }
+    ]
+  },
+  {
+    "id": "site-transfer",
+    "category": "Speaking",
+    "title": "After AI Help: Designing Transfer Checks for Independent Student Learning",
+    "context": "Society for Information Technology and Teacher Education (SITE)",
+    "description": "",
+    "date": "March 17, 2027",
+    "location": "Nashville, Tennessee · 11:30–11:50 a.m. Central",
+    "status": "Accepted in-person session, co-authored with Peter Valastro",
+    "art": "SITE",
+    "assetSlot": "29C",
+    "media": "",
+    "links": [
+      {
+        "url": "https://site.aace.org/site-2027-nashville/",
+        "label": "Visit conference site"
+      }
+    ]
+  },
+  {
+    "id": "site-public",
+    "category": "Speaking",
+    "title": "Public Data, Real People: Student Projects Communities Can Use",
+    "context": "Society for Information Technology and Teacher Education (SITE)",
+    "description": "",
+    "date": "March 17, 2027",
+    "location": "Nashville, Tennessee · 4:15–4:35 p.m. Central",
+    "status": "Accepted in-person session, co-authored with Peter Valastro",
+    "art": "SITE",
+    "assetSlot": "29D",
+    "media": "",
+    "links": [
+      {
+        "url": "https://site.aace.org/site-2027-nashville/",
+        "label": "Visit conference site"
+      }
+    ]
+  },
+  {
+    "id": "cste",
+    "category": "Speaking",
+    "title": "Making Computational Reasoning Visible Through Test Design in AI-Assisted Programming",
+    "context": "International Conference on Computer Science and Technologies in Education (CSTE) · proposal",
+    "description": "",
+    "date": "April 9–11, 2027 · conference dates",
+    "location": "Remote option · conference in Wuhan, China",
+    "status": "Accepted proposal",
+    "art": "CSTE",
+    "assetSlot": "30A",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.cste.net/",
+        "label": "Visit conference site"
+      }
+    ]
+  },
+  {
+    "id": "cce",
+    "category": "Speaking",
+    "title": "Make, Test, Explain: Low-Cost Creative Environments for Computational Thinking",
+    "context": "Council for Creative Education Finland International Symposium on Creative Education · proposal",
+    "description": "",
+    "date": "April 27–28, 2027 · conference dates",
+    "location": "Online symposium",
+    "status": "Accepted proposal",
+    "art": "CCE",
+    "assetSlot": "30B",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.ccefinland.org/14th-symposium",
+        "label": "Visit conference site"
+      }
+    ]
+  },
+  {
+    "id": "academic-event-6",
+    "category": "Research",
+    "title": "iHANDs research",
+    "context": "IEEE/WIC/ACM International Conference on Web Intelligence",
+    "description": "",
+    "date": "November 2013",
+    "location": "Atlanta, Georgia",
+    "status": "Co-author",
+    "art": "iHANDs",
+    "assetSlot": "21B",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.umassd.edu/media/umassdartmouth/profiles/nursing/KristenSetharesCV.pdf#page=25",
+        "label": "View university record"
+      }
+    ]
+  },
+  {
+    "id": "academic-event-7",
+    "category": "Research",
+    "title": "iHANDs research poster",
+    "context": "Sigma Xi Annual Research Meeting, UMass Dartmouth",
+    "description": "",
+    "date": "April 2013",
+    "location": "Dartmouth, Massachusetts",
+    "status": "Co-author and poster contributor",
+    "art": "iHANDs",
+    "assetSlot": "21A",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.umassd.edu/media/umassdartmouth/profiles/nursing/KristenSetharesCV.pdf#page=25",
+        "label": "View university record"
+      }
+    ]
+  },
+  {
+    "id": "amazon",
+    "category": "Honors",
+    "title": "Amazon Future Engineer Teacher Ambassador",
+    "context": "Inaugural cohort participant",
+    "description": "",
+    "date": "2023 cohort",
+    "location": "",
+    "status": "",
+    "art": "A F E",
+    "assetSlot": "17B",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.seattleschools.org/news/amazon-ambassadors/",
+        "label": "Read about the Seattle kickoff"
+      }
+    ]
+  },
+  {
+    "id": "lego",
+    "category": "Honors",
+    "title": "LEGO Education Ambassador",
+    "context": "Educator ambassador",
+    "description": "",
+    "date": "2024 cohort",
+    "location": "",
+    "status": "",
+    "art": "L E A",
+    "assetSlot": "17J",
+    "media": "",
+    "links": [
+      {
+        "url": "https://education.lego.com/en-us/resources/florida/",
+        "label": "Read my comments on LEGO Education"
+      }
+    ]
+  },
+  {
+    "id": "magicschool",
+    "category": "Honors",
+    "title": "MagicSchool Ambassador",
+    "context": "Educator ambassador",
+    "description": "",
+    "date": "2025",
+    "location": "",
+    "status": "",
+    "art": "M A",
+    "assetSlot": "17C",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.magicschool.ai/",
+        "label": "About MagicSchool"
+      }
+    ]
+  },
+  {
+    "id": "press-stem-2018",
+    "category": "Media",
+    "title": "STEM Innovation Awards",
+    "context": "Press",
+    "description": "South Florida coverage named Brett Hannan and The Greene School for the Business Visionary Award in early childhood STEM.",
+    "date": "November and December 2018",
+    "location": "",
+    "status": "",
+    "art": "S I A",
+    "assetSlot": "19D",
+    "media": "",
+    "links": [
+      {
+        "url": "https://ansg.org/wp-content/uploads/2018/12/ANSG_Palm-Beach-Society_STEM_12.7.18.pdf#page=1",
+        "label": "Palm Beach Society, Dec. 7–13, 2018"
+      },
+      {
+        "url": "https://southfloridahospitalnews.com/2018/11/21/south-florida-science-center-presents-the-stem-innovation-awards-prizes-awarded-to-those-promoting-science-technology-engineering-and-math-in-palm-beach-county/",
+        "label": "South Florida Hospital News, Nov. 21, 2018"
+      },
+      {
+        "url": "https://aroundwellington.com/science-center-presents-the-stem-innovation-awards/",
+        "label": "2018 local coverage naming Brett and The Greene School"
+      }
+    ]
+  },
+  {
+    "id": "press-vr-2017",
+    "category": "Media",
+    "title": "The future of learning? West Palm school tests virtual reality labs",
+    "context": "Press",
+    "description": "The Palm Beach Post covered virtual-reality labs at The Greene School. WPBF also reported on the school’s use of Microsoft HoloLens.",
+    "date": "May 12, 2017",
+    "location": "",
+    "status": "",
+    "art": "T F O",
+    "assetSlot": "19B",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.wpbf.com/article/new-technology-at-the-greene-school/9232412",
+        "label": "WPBF television report, April 4, 2017"
+      }
+    ]
+  },
+  {
+    "id": "press-facebook-2016",
+    "category": "Media",
+    "title": "Meeting with Facebook founder leads to Greene School opportunity",
+    "context": "Press",
+    "description": "Palm Beach Daily News reported on a meeting that led to an opportunity at The Greene School.",
+    "date": "October 30, 2016",
+    "location": "",
+    "status": "",
+    "art": "M W F",
+    "assetSlot": "19G",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "press-hour-2016",
+    "category": "Media",
+    "title": "The Greene School hosts a family Hour of Code",
+    "context": "Press",
+    "description": "Brett led an Hour of Code for students in prekindergarten through fourth grade and their families. Former Apple CEO John Sculley visited and spoke to the students about coding.",
+    "date": "December 14, 2016 (release date)",
+    "location": "",
+    "status": "",
+    "art": "T G S",
+    "assetSlot": "19C",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.prweb.com/releases/the_greene_school_hosts_hour_of_code_for_computer_science_week_with_former_apple_ceo_john_sculley/prweb13923907.htm",
+        "label": "School announcement distributed by PRWeb, Dec. 14, 2016"
+      }
+    ]
+  },
+  {
+    "id": "press-sage-2015",
+    "category": "Media",
+    "title": "The Sage School hosts Hour of Code",
+    "context": "Press",
+    "description": "Wicked Local covered Hour of Code at The Sage School in Foxborough.",
+    "date": "December 19, 2015 (article date)",
+    "location": "",
+    "status": "",
+    "art": "T S S",
+    "assetSlot": "19E",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "press-umass-2013",
+    "category": "Media",
+    "title": "Innovation at UMass Dartmouth",
+    "context": "Press",
+    "description": "UMass Dartmouth opened its inauguration-week innovation exhibit on April 1, featuring student research and projects.",
+    "date": "April 1, 2013 (exhibit opening)",
+    "location": "",
+    "status": "",
+    "art": "I A U",
+    "assetSlot": "19F",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.umassd.edu/news/2013/a-celebration-of-transformation.html",
+        "label": "UMass Dartmouth inauguration-week program"
+      },
+      {
+        "url": "https://www.umassd.edu/media/umassdartmouth/profiles/nursing/KristenSetharesCV.pdf#page=25",
+        "label": "UMass Dartmouth co-author’s record, p. 25"
+      }
+    ]
+  },
+  {
+    "id": "grant-jrrobotics",
+    "category": "Grants",
+    "title": "Green Mouse Academy JrRobotics",
+    "context": "Grants",
+    "description": "Junior robotics programming received $895 in support.",
+    "date": "2017",
+    "location": "",
+    "status": "",
+    "art": "G M A",
+    "assetSlot": "18C",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "grant-chancellor",
+    "category": "Grants",
+    "title": "UMass Dartmouth research funding for iHANDs",
+    "context": "Grants",
+    "description": "A $10,000 UMass Dartmouth Healey grant supported the iHANDs prototype. Faculty co-investigators Xiaoqin Zhang and Kristen Sethares led the grant. Brett co-authored the resulting paper with them.",
+    "date": "2012",
+    "location": "",
+    "status": "",
+    "art": "U D R",
+    "assetSlot": "18A",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.umassd.edu/research/research-development/internalawards/2012-awardees-internal-grants/",
+        "label": "UMass Dartmouth 2012 grant awards"
+      },
+      {
+        "url": "https://www.umassd.edu/media/umassdartmouth/profiles/nursing/KristenSetharesCV.pdf#page=39",
+        "label": "Co-investigator’s university record, p. 39"
+      }
+    ]
+  },
+  {
+    "id": "honor-apple",
+    "category": "Learning & service",
+    "title": "Apple educator professional learning",
+    "context": "Training and membership",
+    "description": "Apple educator professional learning.",
+    "date": "2017 and 2018",
+    "location": "",
+    "status": "",
+    "art": "A E P",
+    "assetSlot": "17D",
+    "media": "",
+    "links": [
+      {
+        "url": "https://education.apple.com/learning-center/T006360A-en_US",
+        "label": "Apple Education Community"
+      }
+    ]
+  },
+  {
+    "id": "honor-volunteer",
+    "category": "Learning & service",
+    "title": "Robotics volunteer service",
+    "context": "Service",
+    "description": "Volunteered in robotics.",
+    "date": "2019",
+    "location": "",
+    "status": "",
+    "art": "R V S",
+    "assetSlot": "17I",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "honor-google",
+    "category": "Learning & service",
+    "title": "Google for Education professional learning",
+    "context": "Training and membership",
+    "description": "Google for Education professional learning.",
+    "date": "2014–2018",
+    "location": "",
+    "status": "",
+    "art": "G F E",
+    "assetSlot": "17E",
+    "media": "",
+    "links": [
+      {
+        "url": "https://cloud.googleblog.com/2015/06/",
+        "label": "Google, June 2015 education update"
+      }
+    ]
+  },
+  {
+    "id": "honor-skype",
+    "category": "Learning & service",
+    "title": "Skype in the Classroom professional learning",
+    "context": "Training and membership",
+    "description": "Skype in the Classroom professional learning.",
+    "date": "2014 and 2016–2018",
+    "location": "",
+    "status": "",
+    "art": "S I T",
+    "assetSlot": "17F",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "honor-codeorg",
+    "category": "Learning & service",
+    "title": "Code.org CS Discoveries",
+    "context": "Training and membership",
+    "description": "Code.org CS Discoveries professional learning in Broward County, Florida.",
+    "date": "2017–2018",
+    "location": "",
+    "status": "",
+    "art": "C C D",
+    "assetSlot": "17G",
+    "media": "",
+    "links": [
+      {
+        "url": "https://code.org/en-US/curriculum/computer-science-discoveries",
+        "label": "Code.org Computer Science Discoveries curriculum"
+      }
+    ]
+  },
+  {
+    "id": "honor-iste",
+    "category": "Learning & service",
+    "title": "International Society for Technology in Education",
+    "context": "Training and membership",
+    "description": "Member, International Society for Technology in Education.",
+    "date": "2017–2018",
+    "location": "",
+    "status": "",
+    "art": "I S F",
+    "assetSlot": "17H",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "business",
+    "category": "Honors",
+    "title": "Business Visionary Award",
+    "context": "Recognition",
+    "description": "Business Visionary Award. The South Florida Science Center and Aquarium recognized Brett Hannan and The Greene School for early childhood STEM programming.",
+    "date": "2018",
+    "location": "",
+    "status": "",
+    "art": "STEM",
+    "assetSlot": "16A",
+    "media": "",
+    "links": [
+      {
+        "url": "https://ansg.org/wp-content/uploads/2018/12/ANSG_Palm-Beach-Society_STEM_12.7.18.pdf#page=1",
+        "label": "Palm Beach Society, Dec. 7–13, 2018"
+      },
+      {
+        "url": "https://southfloridahospitalnews.com/2018/11/21/south-florida-science-center-presents-the-stem-innovation-awards-prizes-awarded-to-those-promoting-science-technology-engineering-and-math-in-palm-beach-county/",
+        "label": "South Florida Hospital News, Nov. 21, 2018"
+      },
+      {
+        "url": "https://aroundwellington.com/science-center-presents-the-stem-innovation-awards/",
+        "label": "2018 local coverage naming Brett and The Greene School"
+      }
+    ]
+  },
+  {
+    "id": "makey",
+    "category": "Honors",
+    "title": "Makey Makey Ambassador",
+    "context": "Recognition",
+    "description": "Makey Makey named Brett to its inaugural ambassador cohort in 2018 and featured his guide to the relationship between hardware and software.",
+    "date": "Fall 2018 cohort",
+    "location": "",
+    "status": "",
+    "art": "MAKEY",
+    "assetSlot": "17A",
+    "media": "",
+    "links": [
+      {
+        "url": "https://makeymakey.com/blogs/blog/introducing-our-fall-2018-ambassador-class",
+        "label": "Makey Makey’s Fall 2018 ambassador announcement"
+      },
+      {
+        "label": "Related published Makey Makey slides",
+        "url": "https://prezi.com/p/mxmbfbo-j9xz/makey-makey-a-tool-for-the-modern-day-inventor/"
+      }
+    ]
+  },
+  {
+    "id": "event-makers-2016",
+    "category": "Learning & service",
+    "title": "Maker Night",
+    "context": "Engagements",
+    "description": "Took part in a school Maker Night.",
+    "date": "2016",
+    "location": "",
+    "status": "",
+    "art": "M N",
+    "assetSlot": "23A",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "event-iste-2017",
+    "category": "Learning & service",
+    "title": "ISTE Conference & Expo",
+    "context": "Engagements",
+    "description": "Participated in the ISTE Conference & Expo in San Antonio.",
+    "date": "2017",
+    "location": "",
+    "status": "",
+    "art": "I C &",
+    "assetSlot": "23B",
+    "media": "",
+    "links": [
+      {
+        "url": "https://iste.org/news/worlds-most-comprehensive-edtech-gathering-to-draw-education-thought-leaders-from-across-the-globe",
+        "label": "ISTE conference announcement"
+      }
+    ]
+  },
+  {
+    "id": "event-fetc-2016",
+    "category": "Learning & service",
+    "title": "Florida education technology conference",
+    "context": "Engagements",
+    "description": "Participated in a Florida education technology conference.",
+    "date": "2016",
+    "location": "",
+    "status": "",
+    "art": "F E T",
+    "assetSlot": "23C",
+    "media": "",
+    "links": [
+      {
+        "url": "https://concord.org/events/fetc-2016/",
+        "label": "Concord Consortium’s FETC 2016 event record"
+      }
+    ]
+  },
+  {
+    "id": "event-hour-2013",
+    "category": "Learning & service",
+    "title": "Hour of Code",
+    "context": "Engagements",
+    "description": "Took part in Hour of Code.",
+    "date": "2013",
+    "location": "",
+    "status": "",
+    "art": "H O C",
+    "assetSlot": "23D-2013",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "event-hour-2014",
+    "category": "Learning & service",
+    "title": "Hour of Code",
+    "context": "Engagements",
+    "description": "Took part in Hour of Code.",
+    "date": "2014",
+    "location": "",
+    "status": "",
+    "art": "H O C",
+    "assetSlot": "23D-2014",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "event-hour-2016",
+    "category": "Speaking",
+    "title": "Family Hour of Code at The Greene School",
+    "context": "Engagements",
+    "description": "Led a family Hour of Code at The Greene School. Former Apple CEO John Sculley spoke to students about coding.",
+    "date": "December 2016",
+    "location": "",
+    "status": "",
+    "art": "F H O",
+    "assetSlot": "23D-2016",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.prweb.com/releases/the_greene_school_hosts_hour_of_code_for_computer_science_week_with_former_apple_ceo_john_sculley/prweb13923907.htm",
+        "label": "School announcement distributed by PRWeb, Dec. 14, 2016"
+      }
+    ]
+  },
+  {
+    "id": "event-hour-2017",
+    "category": "Learning & service",
+    "title": "Hour of Code",
+    "context": "Engagements",
+    "description": "Took part in Hour of Code.",
+    "date": "2017",
+    "location": "",
+    "status": "",
+    "art": "H O C",
+    "assetSlot": "23D-2017",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "event-hour-2018",
+    "category": "Learning & service",
+    "title": "Hour of Code",
+    "context": "Engagements",
+    "description": "Took part in Hour of Code.",
+    "date": "2018",
+    "location": "",
+    "status": "",
+    "art": "H O C",
+    "assetSlot": "23D-2018",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "event-fll-2017",
+    "category": "Learning & service",
+    "title": "FIRST LEGO League tournament",
+    "context": "Engagements",
+    "description": "Took part in a FIRST LEGO League tournament.",
+    "date": "2017",
+    "location": "",
+    "status": "",
+    "art": "F L L",
+    "assetSlot": "23E",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "event-masscue",
+    "category": "Learning & service",
+    "title": "MassCUE conference",
+    "context": "Engagements",
+    "description": "Participated in the MassCUE conference in Massachusetts.",
+    "date": "2015",
+    "location": "",
+    "status": "",
+    "art": "M C",
+    "assetSlot": "23F",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.masscue.org/wp-content/uploads/2016/08/MassCUEAnnualReportFY2015-16.pdf#page=2",
+        "label": "MassCUE FY2015–16 annual report"
+      }
+    ]
+  },
+  {
+    "id": "event-newton",
+    "category": "Learning & service",
+    "title": "Newton Public Schools workshop",
+    "context": "Engagements",
+    "description": "Participated in a Newton Public Schools workshop.",
+    "date": "2015",
+    "location": "",
+    "status": "",
+    "art": "N P S",
+    "assetSlot": "23G",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "event-nuvu",
+    "category": "Learning & service",
+    "title": "NuVu Studio, Cambridge",
+    "context": "Engagements",
+    "description": "Took part in a NuVu Studio program in Cambridge, Massachusetts.",
+    "date": "2014",
+    "location": "",
+    "status": "",
+    "art": "N S C",
+    "assetSlot": "23H",
+    "media": "",
+    "links": [
+      {
+        "url": "https://news.mit.edu/2014/a-maker-education-0708",
+        "label": "MIT News, A maker education"
+      }
+    ]
+  },
+  {
+    "id": "event-marketing",
+    "category": "Learning & service",
+    "title": "Digital marketing conference",
+    "context": "Engagements",
+    "description": "Attended a digital marketing conference.",
+    "date": "2014",
+    "location": "",
+    "status": "",
+    "art": "D M C",
+    "assetSlot": "23I",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "event-maker-faire",
+    "category": "Learning & service",
+    "title": "World Maker Faire New York",
+    "context": "Engagements",
+    "description": "Participated in World Maker Faire New York.",
+    "date": "2014",
+    "location": "",
+    "status": "",
+    "art": "W M F",
+    "assetSlot": "23J",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "event-nasa",
+    "category": "Learning & service",
+    "title": "Makerspace Design in K–12",
+    "context": "Engagements",
+    "description": "Studied how to equip a K–12 makerspace, organize workstations, and plan projects at Kennedy Space Center in Florida.",
+    "date": "2019",
+    "location": "",
+    "status": "",
+    "art": "M D A",
+    "assetSlot": "24A",
+    "media": "",
+    "links": [
+      {
+        "url": "https://floridaspacegrant.org/program/astronaut-memorial-foundation-teacher-workshops/",
+        "label": "Florida Space Grant Consortium educator workshops"
+      }
+    ]
+  },
+  {
+    "id": "event-amf",
+    "category": "Learning & service",
+    "title": "Computational Science Exploration",
+    "context": "Engagements",
+    "description": "Took part in a one-day Astronauts Memorial Foundation workshop on computational science.",
+    "date": "2019",
+    "location": "",
+    "status": "",
+    "art": "C S E",
+    "assetSlot": "24B",
+    "media": "",
+    "links": [
+      {
+        "url": "https://floridaspacegrant.org/program/astronaut-memorial-foundation-teacher-workshops/",
+        "label": "Florida Space Grant Consortium educator workshops"
+      }
+    ]
+  },
+  {
+    "id": "event-fcis-2018",
+    "category": "Speaking",
+    "title": "Physical Computing: Promoting Movement with Virtual Technologies and Scratch",
+    "context": "Engagements",
+    "description": "Co-presented a physical computing session with Denise Spirou at the Florida Council of Independent Schools convention in Jacksonville. Participants used body movement to control Scratch animations.",
+    "date": "November 15, 2018",
+    "location": "",
+    "status": "",
+    "art": "P C P",
+    "assetSlot": "22B",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.fcis.org/uploaded/WORKSHOPS/2018_Convention/FCIS_Convention_Program_2018.pdf#page=13",
+        "label": "Florida Council of Independent Schools, 2018 program, p. 13"
+      }
+    ]
+  },
+  {
+    "id": "event-fcis-2019",
+    "category": "Speaking",
+    "title": "Physical Computing: Promoting Movement with Virtual Technologies and Scratch",
+    "context": "Engagements",
+    "description": "Denise Spirou and I showed how to turn a partner’s instructions into a Scratch animation controlled by body movement.",
+    "date": "November 8, 2019",
+    "location": "",
+    "status": "",
+    "art": "P C P",
+    "assetSlot": "22C",
+    "media": "",
+    "links": [
+      {
+        "url": "https://resources.finalsite.net/images/v1565725940/fcis/mfm5p4tq0wyqbvxgkp2p/FCISConventionProgram2019_2.pdf#page=44",
+        "label": "Florida Council of Independent Schools, 2019 program, p. 44"
+      }
+    ]
+  },
+  {
+    "id": "event-scratch-2018",
+    "category": "Speaking",
+    "title": "Makey Makey & Scratch",
+    "context": "Engagements",
+    "description": "Charles Gordon, Silias Baroni, and I contributed a poster on using everyday objects as switches to trigger an animated Scratch story.",
+    "date": "July 26, 2018",
+    "location": "",
+    "status": "",
+    "art": "M M &",
+    "assetSlot": "22A",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.media.mit.edu/events/scratch-conference/",
+        "label": "MIT Media Lab event record"
+      },
+      {
+        "url": "https://en.scratch-wiki.info/wiki/Scratch@MIT_2018",
+        "label": "Archived Scratch@MIT program"
+      }
+    ]
+  },
+  {
+    "id": "grant-centner-8000",
+    "category": "Grants",
+    "title": "Robotics kits and educator development",
+    "context": "Grants",
+    "description": "Centner Academy received $7,000 in robotics kits and $1,000 for educator professional development from FIRST LEGO League.",
+    "date": "2023",
+    "location": "",
+    "status": "",
+    "art": "R K A",
+    "assetSlot": "18B",
+    "media": "",
+    "links": [
+      {
+        "url": "https://centneracademy.com/uncategorized/first-lego-league-take-centner-academy-robotics-program-to-the-next-level-with-8000-in-grants-and-hands-on-learning-opportunities",
+        "label": "School’s original funding announcement"
+      }
+    ]
+  },
+  {
+    "id": "grant-centner-6000",
+    "category": "Grants",
+    "title": "Elementary robotics kits",
+    "context": "Grants",
+    "description": "Centner Academy reported $6,000 in robotics kits for its elementary STEM program.",
+    "date": "2023 season per school recap",
+    "location": "",
+    "status": "",
+    "art": "E R K",
+    "assetSlot": "18D",
+    "media": "",
+    "links": [
+      {
+        "url": "https://centneracademy.com/uncategorized/centner-academy-expands-robotics-with-grant",
+        "label": "School’s report on elementary kits"
+      },
+      {
+        "url": "https://centneracademy.com/robotics",
+        "label": "Centner Academy robotics and named coaches"
+      }
+    ]
+  },
+  {
+    "id": "first-award",
+    "category": "Honors",
+    "title": "South Florida FIRST LEGO League Coaches of the Year",
+    "context": "Recognition",
+    "description": "Centner Academy lists me as a South Florida robotics Coach of the Year in 2021 and 2024. Peter Valastro and I shared the 2024 FIRST LEGO League coaching award.",
+    "date": "2021 and 2024",
+    "location": "",
+    "status": "",
+    "art": "FIRST",
+    "assetSlot": "16B",
+    "media": "",
+    "links": [
+      {
+        "url": "https://centneracademy.com/robotics",
+        "label": "Centner Academy robotics and named coaches"
+      },
+      {
+        "url": "https://centneracademy.com/uncategorized/centner-coaches-named-best-in-south-florida",
+        "label": "Centner Academy’s coaching announcement"
+      }
+    ]
+  },
+  {
+    "id": "event-first-2025",
+    "category": "Speaking",
+    "title": "Building Beyond Bricks: CAD Designs and Scratch Programming for Robotics",
+    "context": "Engagements",
+    "description": "Peter Valastro and I presented how to move from a CAD drawing to LEGO build instructions and a working Scratch program.",
+    "date": "April 18, 2025",
+    "location": "",
+    "status": "",
+    "art": "FIRST",
+    "assetSlot": "03",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.chiefdelphi.com/uploads/short-url/cqTeEVySrjxrGcfbmIhXXCbKvc2.pdf#page=7",
+        "label": "FIRST Championship schedule, p. 7"
+      }
+    ]
+  },
+  {
+    "id": "laser-slides",
+    "category": "Media",
+    "title": "Laser cutting at The Greene School",
+    "context": "Slide deck",
+    "description": "My presentation at The Greene School explains how a laser cutter follows a digital design. The published deck is available on Prezi.",
+    "date": "Updated May 17, 2021",
+    "location": "",
+    "status": "",
+    "art": "L C A",
+    "assetSlot": "05",
+    "media": "laserDeck",
+    "links": [
+      {
+        "url": "https://prezi.com/p/edp-hczubgbn/laser-cutter-tgs/",
+        "label": "Open the laser cutting slides"
+      }
+    ]
+  },
+  {
+    "id": "interview",
+    "category": "Media",
+    "title": "Taking The Greene School online",
+    "context": "WPBF interview",
+    "description": "WPBF interviewed me about how The Greene School kept classes connected when teaching moved online.",
+    "date": "March 19, 2020",
+    "location": "",
+    "status": "",
+    "art": "T T G",
+    "assetSlot": "19A",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.wpbf.com/article/the-greene-school-goes-beyond-the-classroom-to-teaching-online/31783557",
+        "label": "Read the WPBF interview"
+      }
+    ]
+  },
+  {
+    "id": "media-sqlSlides",
+    "category": "Media",
+    "title": "SQL at The Greene School",
+    "context": "Brett Hannan on Prezi",
+    "description": "A database lesson Brett published for The Greene School.",
+    "date": "Updated May 24, 2021",
+    "location": "",
+    "status": "",
+    "art": "Slide",
+    "assetSlot": "20.sqlSlides",
+    "media": "",
+    "links": [
+      {
+        "url": "https://prezi.com/p/kizy3k0utag-/sql-thegreeneschool/",
+        "label": "View the SQL slides"
+      }
+    ]
+  },
+  {
+    "id": "media-broadbandSlides",
+    "category": "Media",
+    "title": "Town of Dartmouth Broadband Initiative Project",
+    "context": "Brett Hannan on Prezi",
+    "description": "A historical project presentation on a town broadband initiative.",
+    "date": "Updated March 26, 2015",
+    "location": "",
+    "status": "",
+    "art": "SLIDES",
+    "assetSlot": "20.broadbandSlides",
+    "media": "",
+    "links": [
+      {
+        "url": "https://prezi.com/u52maclb-mqt/town-of-dartmouth-broadband-initiative-project/",
+        "label": "Open the broadband presentation"
+      }
+    ]
+  },
+  {
+    "id": "media-engineeringSlide",
+    "category": "Media",
+    "title": "Engineering Job",
+    "context": "Brett Hannan on Prezi",
+    "description": "A published presentation with a readable transcript.",
+    "date": "Updated May 24, 2021",
+    "location": "",
+    "status": "",
+    "art": "Slide",
+    "assetSlot": "20.engineeringSlide",
+    "media": "",
+    "links": [
+      {
+        "url": "https://prezi.com/p/bz-cxstqevd_/engineering-job/",
+        "label": "Open the engineering presentation"
+      }
+    ]
+  },
+  {
+    "id": "media-newtech",
+    "category": "Media",
+    "title": "HoloLens at The Greene School",
+    "context": "WPBF 25 News",
+    "description": "WPBF covered The Greene School’s use of Microsoft HoloLens in 2017.",
+    "date": "April 4, 2017",
+    "location": "",
+    "status": "",
+    "art": "School",
+    "assetSlot": "19B-WPBF",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.wpbf.com/article/new-technology-at-the-greene-school/9232412",
+        "label": "Watch the HoloLens report"
+      }
+    ]
+  },
+  {
+    "id": "press-greene-robotics-2019",
+    "category": "Media",
+    "title": "Greene School team rules in robotics regional tournament",
+    "context": "Palm Beach Daily News · School news",
+    "description": "The paper covered The Greene School team’s regional robotics tournament result.",
+    "date": "March 12, 2019",
+    "location": "Palm Beach County, Florida",
+    "status": "",
+    "art": "PRESS",
+    "assetSlot": "19H",
+    "media": "",
+    "links": []
+  },
+  {
+    "id": "press-sage-expo-2016",
+    "category": "Media",
+    "title": "Sage students take on the refugee crisis",
+    "context": "The Boston Globe · School coverage",
+    "description": "The Boston Globe followed a Sage initiative ahead of an April 28 exhibition at Wheaton College. Academic dean Nitzan Resnick directed the initiative.",
+    "date": "April 22, 2016",
+    "location": "",
+    "status": "",
+    "art": "PRESS",
+    "assetSlot": "11D",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.bostonglobe.com/metro/regionals/south/2016/04/22/foxborough-middle-school-wrestling-with-refugee-crisis/Yv2XOcdjQWwv8GBQnMSZIM/story.html",
+        "label": "Read the Boston Globe coverage"
+      }
+    ]
+  },
+  {
+    "id": "press-greene-opening-2016",
+    "category": "Media",
+    "title": "The Greene School opens in West Palm Beach",
+    "context": "WPTV · School coverage",
+    "description": "WPTV previewed the school’s opening and its plans for teaching engineering and computer science.",
+    "date": "2016",
+    "location": "",
+    "status": "",
+    "art": "PRESS",
+    "assetSlot": "19G-WPTV",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.wptv.com/news/region-c-palm-beach-county/west-palm-beach/the-greene-school-opening-in-september",
+        "label": "Read the WPTV report"
+      }
+    ]
+  },
+  {
+    "id": "press-centner-lego-2023",
+    "category": "Media",
+    "title": "LEGO visits Centner Academy",
+    "context": "Centner Academy · School coverage",
+    "description": "LEGO representatives visited the school’s robotics program and met its students.",
+    "date": "2023",
+    "location": "",
+    "status": "",
+    "art": "PRESS",
+    "assetSlot": "09A",
+    "media": "",
+    "links": [
+      {
+        "url": "https://centneracademy.com/robotics/lego-headquarters-visits-centner-academy",
+        "label": "Read the school’s account"
+      }
+    ]
+  },
+  {
+    "id": "press-centner-host",
+    "category": "Media",
+    "title": "Hosting a FIRST LEGO League tournament",
+    "context": "Centner Academy · School coverage",
+    "description": "Students helped run judging, refereeing, and fundraising at the school’s FIRST LEGO League tournament.",
+    "date": "",
+    "location": "",
+    "status": "",
+    "art": "PRESS",
+    "assetSlot": "09B",
+    "media": "",
+    "links": [
+      {
+        "url": "https://centneracademy.com/robotics/first-lego-league-tournament-at-centner-academy",
+        "label": "Read the tournament report"
+      }
+    ]
+  },
+  {
+    "id": "press-centner-values-2024",
+    "category": "Media",
+    "title": "Mighty Bees earn regional Core Values recognition",
+    "context": "Centner Academy · School coverage",
+    "description": "Centner’s Mighty Bees took third place for Core Values at the South Florida regional tournament.",
+    "date": "2024",
+    "location": "",
+    "status": "",
+    "art": "PRESS",
+    "assetSlot": "09C",
+    "media": "",
+    "links": [
+      {
+        "url": "https://centneracademy.com/robotics/mighty-bees-earn-core-values-award",
+        "label": "Read the team award announcement"
+      }
+    ]
+  }
+]

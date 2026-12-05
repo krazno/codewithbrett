@@ -1,0 +1,57 @@
+[
+  {
+    "id": "portrait",
+    "file": "/media/portfolio-v2/portrait.webp",
+    "width": 499,
+    "height": 499,
+    "alt": "Brett Hannan in a white collared shirt.",
+    "source": "https://www.codewithbrett.com/about/",
+    "credit": "Brett Hannan portfolio",
+    "caption": "Brett Michael Hannan",
+    "position": "50% 50%"
+  },
+  {
+    "id": "farm",
+    "file": "/media/portfolio-v2/farm.webp",
+    "width": 960,
+    "height": 686,
+    "alt": "Dairy cows graze in a Vermont pasture with autumn foliage in the distance.",
+    "source": "https://commons.wikimedia.org/wiki/File:NRCSVT84001_-_Vermont_(6683)(NRCS_Photo_Gallery).jpg",
+    "credit": "Tim McCabe, USDA Natural Resources Conservation Service (public domain).",
+    "caption": "Dairy pasture in central Vermont",
+    "position": "50% 50%"
+  },
+  {
+    "id": "swimming",
+    "file": "/media/portfolio-v2/swimming.webp",
+    "width": 1200,
+    "height": 903,
+    "alt": "The Swift River cascades over granite at Lower Falls in New Hampshire.",
+    "source": "https://commons.wikimedia.org/wiki/File:Kancamagus_Lower_Falls_1_(6236694469).jpg",
+    "credit": "Lower Falls, Tony Hisgett, CC BY 2.0. Cropped for display.",
+    "caption": "Kancamagus Lower Falls 1",
+    "position": "50% 50%"
+  },
+  {
+    "id": "farmScreen",
+    "file": "/media/portfolio-v2/farmScreen.webp",
+    "width": 1200,
+    "height": 844,
+    "alt": "The winter Farm Guide homepage with its search and farm map destinations.",
+    "source": "https://www.newenglandfarmguide.com/",
+    "credit": "New England Farm Guide",
+    "caption": "New England Farm Guide",
+    "position": "50% 50%"
+  },
+  {
+    "id": "laserDeck",
+    "file": "/media/portfolio-v2/laserDeck.webp",
+    "width": 704,
+    "height": 396,
+    "alt": "Brett’s laser-cutting presentation, with a laser tracing a design.",
+    "source": "https://prezi.com/p/edp-hczubgbn/laser-cutter-tgs/",
+    "credit": "Brett Hannan, via Prezi",
+    "caption": "The Greene School laser cutter deck",
+    "position": "50% 50%"
+  }
+]
