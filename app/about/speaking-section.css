@@ -169,6 +169,10 @@
   font-weight: 700;
 }
 
+.bhv2 .speaking-calendar-credit {
+  color: var(--on-ink-muted);
+}
+
 .bhv2 .speaking-calendar-entry > .source-links {
   align-self: start;
   justify-content: flex-end;

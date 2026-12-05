@@ -42,38 +42,49 @@ export default function ExperienceTimeline({
   renderPhoto?: (record: PortfolioRecord) => ReactNode;
   renderSupportingContent?: (record: PortfolioRecord) => ReactNode;
 }) {
-  const timeline = [...records].sort((left, right) => lastYear(right) - lastYear(left));
+  const apReader = records.find((record) => record.id === "ap-reader");
+  const timeline = records
+    .filter((record) => record !== apReader)
+    .sort((left, right) => lastYear(right) - lastYear(left));
+  const renderEntry = (record: PortfolioRecord) => {
+    const Icon = roleIcons[record.id] ?? BriefcaseBusiness;
+    const metadata = [record.date, record.location].filter(Boolean).join(" · ");
+    return (
+      <li key={record.id}>
+        <span className="experience-timeline-icon" aria-hidden="true">
+          <Icon size={18} strokeWidth={1.65} />
+        </span>
+        <article className="experience-entry" data-asset-slot={record.assetSlot}>
+          <header className="experience-entry-heading">
+            <div>
+              <h3>{record.title}</h3>
+              <p className="experience-entry-role">{record.context}</p>
+            </div>
+            {metadata ? <p className="experience-entry-meta">{metadata}</p> : null}
+          </header>
+          {record.description ? (
+            <p className="experience-entry-description">{record.description}</p>
+          ) : null}
+          {renderPhoto?.(record)}
+          {renderSupportingContent?.(record)}
+        </article>
+      </li>
+    );
+  };
 
   return (
-    <details className="extras experience-disclosure">
-      <summary>Engineering, academic, and professional roles</summary>
-      <ol className="experience-timeline" role="list">
-        {timeline.map((record) => {
-          const Icon = roleIcons[record.id] ?? BriefcaseBusiness;
-          const metadata = [record.date, record.location].filter(Boolean).join(" · ");
-          return (
-            <li key={record.id}>
-              <span className="experience-timeline-icon" aria-hidden="true">
-                <Icon size={18} strokeWidth={1.65} />
-              </span>
-              <article className="experience-entry" data-asset-slot={record.assetSlot}>
-                <header className="experience-entry-heading">
-                  <div>
-                    <h3>{record.title}</h3>
-                    <p className="experience-entry-role">{record.context}</p>
-                  </div>
-                  {metadata ? <p className="experience-entry-meta">{metadata}</p> : null}
-                </header>
-                {record.description ? (
-                  <p className="experience-entry-description">{record.description}</p>
-                ) : null}
-                {renderPhoto?.(record)}
-                {renderSupportingContent?.(record)}
-              </article>
-            </li>
-          );
-        })}
-      </ol>
-    </details>
+    <>
+      {apReader ? (
+        <ul className="experience-timeline experience-credential" role="list">
+          {renderEntry(apReader)}
+        </ul>
+      ) : null}
+      <details className="extras experience-disclosure">
+        <summary>Earlier engineering &amp; academic roles</summary>
+        <ol className="experience-timeline" role="list">
+          {timeline.map(renderEntry)}
+        </ol>
+      </details>
+    </>
   );
 }

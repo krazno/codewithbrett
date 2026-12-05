@@ -359,12 +359,17 @@
 .bhv2 .secondary-sources > summary {
   padding-block: 4px;
   min-height: 34px;
+  color: var(--quiet);
   font-size: 14px;
+  font-weight: 600;
 }
 .bhv2 .secondary-sources > .source-links {
   display: grid;
   gap: 0;
   margin-block-start: 0;
+}
+.bhv2 .secondary-sources > .source-links a {
+  font-weight: 600;
 }
 .bhv2 .story {
   background: var(--wash);

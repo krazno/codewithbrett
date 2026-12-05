@@ -24,8 +24,10 @@ function SourceDisclosure({
   if (!links.length) return null;
 
   return (
-    <details className="credential-sources">
-      <summary data-portfolio-target={`${target}-sources`}>Sources</summary>
+    <details className="secondary-sources credential-sources">
+      <summary data-portfolio-target={`${target}-sources`}>
+        Additional sources
+      </summary>
       <ul>
         {links.map((link, index) => (
           <li key={link.url}>
@@ -49,9 +51,7 @@ export function EducationFoundation() {
       aria-labelledby="education-foundation-title"
     >
       <div className="foundation-heading">
-        <h3 id="education-foundation-title">
-          Education &amp; research foundation
-        </h3>
+        <h3 id="education-foundation-title">Academic foundation</h3>
         <p>University of Massachusetts Dartmouth</p>
       </div>
       <div className="foundation-academics">
@@ -133,7 +133,8 @@ export function ResearchChapter() {
               Research<span className="chapter-period" aria-hidden="true" />
             </h2>
             <p className="research-intro">
-              From intelligent decision systems to recognized STEM leadership.
+              Research into how intelligent systems evaluate evidence and support
+              decisions.
             </p>
           </div>
         </header>
@@ -151,10 +152,10 @@ export function ResearchChapter() {
               <strong>Brett Hannan</strong>, Xiaoqin Zhang, and Kristen Sethares
             </p>
             <p className="publication-abstract">
-              As first author, I helped build an advising agent that uses
-              electronic health record context to search and combine evidence
-              from the web and a medical knowledge base, weighing the reliability
-              of its sources.
+              As first author, I studied how an intelligent advising agent could
+              support decisions with incomplete evidence. The agent uses electronic
+              health record context to find and combine evidence from the web and a
+              medical knowledge base, weighing each source’s reliability.
             </p>
             <div className="credential-references publication-actions">
               {paperLink ? (
