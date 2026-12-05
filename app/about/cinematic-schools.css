@@ -1,0 +1,69 @@
+.bhv2 .story-stage[data-school-tracked] > .scene[data-active="false"] {
+  opacity: 0;
+}
+
+.bhv2 .story-stage[data-school-tracked] > .scene[data-active="true"] {
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bhv2 .story-stage[data-school-motion] > .scene {
+    transition: opacity 0.52s ease;
+  }
+
+  .bhv2 .story-stage[data-school-motion] > .scene[data-active="false"] :is(figcaption, .school-title-art > span, .school-title-art > strong) {
+    visibility: hidden;
+  }
+
+  .bhv2 .story-stage[data-school-motion] .school-title-art > img {
+    transform: scale(1.075);
+    transition: transform 0.72s cubic-bezier(0.2, 0.75, 0.3, 1);
+  }
+
+  .bhv2 .story-stage[data-school-motion] > .scene[data-active="true"] .school-title-art > img {
+    transform: scale(1);
+  }
+}
+
+.bhv2 .school-signal {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bhv2 .school-signal > span {
+  position: absolute;
+  inset-block-start: 43%;
+  inset-inline-start: 61%;
+  width: 4px;
+  height: 4px;
+  background: #ffb697;
+  box-shadow: 0 0 8px #ff8052d4;
+  opacity: 0;
+}
+
+.bhv2 .school-signal > span:nth-child(3n + 1) {
+  border: 1px solid #ffd5bd;
+  background: transparent;
+}
+
+.bhv2 .school-signal > span:nth-child(3n + 2) {
+  width: 6px;
+  height: 3px;
+  background: var(--orange);
+}
+
+.bhv2 .school-signal > span:nth-child(5n) {
+  width: 6px;
+  height: 6px;
+  background: var(--paper);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+@media (max-width: 680px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .bhv2 .school-signal {
+    display: none;
+  }
+}

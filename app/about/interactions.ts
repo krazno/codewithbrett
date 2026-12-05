@@ -4,7 +4,6 @@ export function enhancePortfolio(root: HTMLElement) {
   root.dataset.enhanced = "true";
   const abort = new AbortController(),
     signal = abort.signal;
-  const observers: IntersectionObserver[] = [];
   const options = { signal };
   const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s);
   const all = <T extends HTMLElement>(s: string) =>
@@ -240,6 +239,9 @@ export function enhancePortfolio(root: HTMLElement) {
           setImage(trigger);
           dialog.showModal();
           root.classList.add("viewer-open");
+          dialog.dispatchEvent(
+            new CustomEvent("portfolio:viewer-open", { detail: { opener: trigger } }),
+          );
         },
         options,
       ),
@@ -292,37 +294,12 @@ export function enhancePortfolio(root: HTMLElement) {
       options,
     );
   }
-  const steps = all<HTMLElement>("[data-step]");
-  const scenes = all<HTMLElement>("[data-scene]");
-  if ("IntersectionObserver" in window && steps.length) {
-    const visibleSteps = new Set<Element>();
-    const stepsFromBottom = [...steps].reverse();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const { target, isIntersecting } of entries) {
-          if (isIntersecting) visibleSteps.add(target);
-          else visibleSteps.delete(target);
-        }
-        const current = stepsFromBottom.find((step) => visibleSteps.has(step));
-        if (!current) return;
-        scenes.forEach(
-          (scene) =>
-            (scene.dataset.active = String(
-              scene.dataset.scene === current.dataset.step,
-            )),
-        );
-      },
-      { rootMargin: "-15% 0px -48% 0px", threshold: 0 },
-    );
-    steps.forEach((step) => observer.observe(step));
-    observers.push(observer);
-  }
-
   const cover = $<HTMLElement>(".cover");
   const portrait = $<HTMLElement>(".portrait-art");
   const roles = $<HTMLElement>(".cover .roles");
   const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
   let portraitFrame = 0;
+  let renderedProgress = -1;
   if (cover && portrait && roles) {
     const updatePortrait = () => {
       portraitFrame = 0;
@@ -334,6 +311,8 @@ export function enhancePortfolio(root: HTMLElement) {
         Math.min(mobile ? 160 : 300, cover.clientHeight * 0.62),
       );
       const progress = Math.max(0, Math.min(window.scrollY / range, 1));
+      if (progress === renderedProgress) return;
+
       const lowerEdge = (mobile ? roles : cover).getBoundingClientRect();
       const boundary = mobile ? lowerEdge.top : lowerEdge.bottom;
       const clearance = Math.max(
@@ -343,6 +322,7 @@ export function enhancePortfolio(root: HTMLElement) {
       const travel = Math.min(mobile ? 17 : 78, clearance);
       portrait.style.setProperty("--portrait-progress", String(progress));
       portrait.style.setProperty("--portrait-drop", `${progress * travel}px`);
+      renderedProgress = progress;
     };
 
     function queuePortrait() {
@@ -351,35 +331,22 @@ export function enhancePortfolio(root: HTMLElement) {
       }
     }
 
+    const refreshPortrait = () => {
+      renderedProgress = -1;
+      queuePortrait();
+    };
+
     window.addEventListener("scroll", queuePortrait, {
       ...options,
       passive: true,
     });
-    window.addEventListener("resize", queuePortrait, options);
-    motion.addEventListener("change", queuePortrait, options);
+    window.addEventListener("resize", refreshPortrait, options);
+    motion.addEventListener("change", refreshPortrait, options);
     queuePortrait();
-  }
-
-  if (motion.matches && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(({ target, isIntersecting }) => {
-          if (!isIntersecting) return;
-          target.classList.add("scroll-entered");
-          observer.unobserve(target);
-        });
-      },
-      { rootMargin: "0px 0px 24px 0px" },
-    );
-    all(".chapter-head, #school-title, #contact-title").forEach((heading) =>
-      observer.observe(heading),
-    );
-    observers.push(observer);
   }
 
   return () => {
     abort.abort();
-    observers.forEach((observer) => observer.disconnect());
     cancelAnimationFrame(portraitFrame);
     portrait?.style.removeProperty("--portrait-progress");
     portrait?.style.removeProperty("--portrait-drop");
