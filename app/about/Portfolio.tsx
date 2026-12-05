@@ -576,12 +576,6 @@ export default function Portfolio() {
                   <i className="arrow-ne" aria-hidden="true" />
                 </a>
               </div>
-              <p className="school-contact">
-                For school-related questions, use my{" "}
-                <a href={requireRecord("ursuline").links[0].url}>
-                  Ursuline Academy faculty profile
-                </a>.
-              </p>
             </div>
           </div>
           <ContactPhotos />
