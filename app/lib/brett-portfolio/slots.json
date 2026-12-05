@@ -166,7 +166,7 @@
     "targets": [
       "ursuline"
     ],
-    "current": "",
+    "current": "slot-08",
     "kind": "primary",
     "group": "08",
     "recordId": "ursuline",
@@ -177,7 +177,7 @@
     "targets": [
       "centner"
     ],
-    "current": "",
+    "current": "slot-09",
     "kind": "primary",
     "group": "09",
     "recordId": "centner",
@@ -222,7 +222,7 @@
     "targets": [
       "greene"
     ],
-    "current": "",
+    "current": "slot-10",
     "kind": "primary",
     "group": "10",
     "recordId": "greene",
@@ -245,7 +245,7 @@
     "targets": [
       "sage"
     ],
-    "current": "",
+    "current": "slot-11",
     "kind": "primary",
     "group": "11",
     "recordId": "sage",

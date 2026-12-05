@@ -458,6 +458,8 @@
 .bhv2 .scene {
   position: absolute;
   inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   opacity: 0;
   transition: opacity 0.4s;
 }
@@ -470,15 +472,7 @@
   .scene:first-child {
   opacity: 0;
 }
-.bhv2 .scene img,
-.bhv2 .scene .record-art {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-}
 .bhv2 .scene figcaption {
-  position: absolute;
-  inset: auto 0 0;
   background: #132d49ed;
   color: var(--white);
   padding: 12px 17px;
@@ -1008,20 +1002,7 @@
     display: block;
   }
   .bhv2 .story-stage {
-    position: relative;
-    top: auto;
-    aspect-ratio: 1.7;
-    margin-bottom: 23px;
-  }
-  .bhv2 .story-stage .scene {
     display: none;
-  }
-  .bhv2 .story-stage .scene:first-child,
-  .bhv2
-    .story-stage:has(.scene:not(:first-child)[data-active="true"])
-    .scene:first-child {
-    display: block;
-    opacity: 1;
   }
   .bhv2 .career {
     padding: 18px 0 23px;
@@ -1159,7 +1140,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 8% 8% 25%;
+  padding: 8% 8% 17%;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -1169,23 +1150,24 @@
 .bhv2 .school-title-art:after {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 1;
   inset: 0 -5% 0 40%;
   background: #7496b5;
   transform: skew(-14deg);
   opacity: 0.38;
 }
-.bhv2 .school-has-photo img {
+.bhv2 .school-title-art > img {
   position: absolute;
-  z-index: -2;
+  z-index: 0;
   inset: 0;
-  opacity: 0.72;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.88;
 }
-.bhv2 .school-has-photo:after {
-  inset: 0;
-  background: linear-gradient(95deg, #132d49e8 10%, #132d499c 58%, #132d4933);
-  transform: none;
-  opacity: 1;
+.bhv2 .school-title-art > :is(span, strong) {
+  position: relative;
+  z-index: 2;
 }
 .bhv2 .school-title-art strong {
   font-family: var(--display);
@@ -1220,8 +1202,35 @@
 .bhv2 .school-sage:after {
   background: #82a49c;
 }
-.bhv2 .role-mobile-image {
+.bhv2 .school-has-photo {
+  background: var(--ink);
+}
+.bhv2 .school-has-photo:after {
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #132d49f5 0%,
+    #132d49de 36%,
+    #132d49a8 60%,
+    #132d4938 100%
+  );
+  transform: none;
+  opacity: 1;
+}
+.bhv2 .school-title-mobile {
   display: none;
+}
+@media (681px <= width <= 850px) {
+  .bhv2 .scene .school-title-art {
+    padding: 7%;
+  }
+  .bhv2 .scene .school-title-art strong {
+    font-size: clamp(40px, 5.8vw, 50px);
+  }
+  .bhv2 .scene figcaption {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
 }
 .bhv2 .about-photo {
   max-width: 900px;
@@ -1307,12 +1316,19 @@
   display: none;
 }
 @media (max-width: 680px) {
-  .bhv2 .story-stage {
-    display: none;
+  .bhv2 .school-title-mobile {
+    display: flex;
+    height: auto;
+    min-height: clamp(142px, 44vw, 230px);
+    justify-content: flex-end;
+    padding: 7%;
+    margin-block-end: 12px;
   }
-  .bhv2 .role-mobile-image {
-    display: block;
-    margin-block: 10px;
+  .bhv2 .school-title-mobile strong {
+    font-size: clamp(35px, 9.2vw, 59px);
+  }
+  .bhv2 .career-school-name {
+    display: none;
   }
   .bhv2 .reviewed-guides,
   .bhv2 .pro-media,
