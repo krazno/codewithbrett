@@ -2,7 +2,7 @@
 export const SITE_URL = "https://www.codewithbrett.com";
 export const SITE_NAME = "Code with Brett";
 export const BRETT_FULL_NAME = "Brett Michael Hannan";
-export const BRETT_PROFILE_UPDATED = "2026-12-05T03:20:47Z";
+export const BRETT_PROFILE_UPDATED = "2026-12-05T03:38:05Z";
 export const BRETT_TEACHING_ROLE = "Teacher of AP Computer Science and Advanced Calculus Honors";
 export const BRETT_COURSE_NAMES = {
   "ap-csp-b": "AP Computer Science Principles",

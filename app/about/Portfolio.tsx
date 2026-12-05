@@ -11,6 +11,7 @@ import imageSlots from "../lib/brett-portfolio/slots.json";
 import settings from "../lib/brett-portfolio/settings.json";
 import { BRETT_COURSE_LIST } from "../lib/site";
 import ContactPhotos from "./ContactPhotos";
+import ExperienceTimeline from "./ExperienceTimeline";
 import FeatureCard from "./FeatureCard";
 
 const navigation = [
@@ -30,6 +31,7 @@ function archiveCategoryLabel(category: string) {
   return category === "Schools" ? "Schools and Industries" : category;
 }
 function Links({ record }: { record: PortfolioRecord }) {
+  if (!record.links.length) return null;
   return (
     <div className="source-links">
       {record.links.map((l) => (
@@ -153,9 +155,9 @@ function SchoolStory() {
       id: "ursuline",
       title: "Teaching AP computer science and advanced calculus",
     },
-    { id: "centner", title: "Leading a school and a robotics team" },
-    { id: "greene", title: "Building robotics and learning spaces" },
-    { id: "sage", title: "Building a lab and makerspace" },
+    { id: "centner", title: "Leading an entrepreneurial school" },
+    { id: "greene", title: "Founding team member and technology leader" },
+    { id: "sage", title: "Building a STEAM program for gifted learners" },
   ];
   return (
     <section
@@ -230,28 +232,22 @@ function SchoolStory() {
             })}
           </div>
         </div>
-        <details className="extras">
-          <summary>More professional experience</summary>
-          <div className="extra-grid">
-            {inCategory("Schools")
-              .filter((r) => !steps.some((s) => s.id === r.id))
-              .map((r) => (
-                <article key={r.id} data-asset-slot={r.assetSlot}>
-                  {r.media && mediaById[r.media] ? (
-                    <Media id={r.media} slot={r.assetSlot} />
-                  ) : null}
-                  <p className="career-meta">
-                    {[r.date, r.location].filter(Boolean).join(" · ")}
-                  </p>
-                  <h3>{r.title}</h3>
-                  <p className="role">{r.context}</p>
-                  <p>{r.description}</p>
-                  <Links record={r} />
-                  <RecordImages record={r} />
-                </article>
-              ))}
-          </div>
-        </details>
+        <ExperienceTimeline
+          records={inCategory("Schools").filter(
+            (r) => !steps.some((s) => s.id === r.id),
+          )}
+          renderPhoto={(r) =>
+            r.media && mediaById[r.media] ? (
+              <Media id={r.media} slot={r.assetSlot} />
+            ) : null
+          }
+          renderSupportingContent={(r) => (
+            <>
+              <Links record={r} />
+              <RecordImages record={r} />
+            </>
+          )}
+        />
       </div>
     </section>
   );
@@ -429,10 +425,6 @@ export default function Portfolio() {
         <section className="cover" aria-labelledby="cover-title">
           <div className="inner cover-layout">
             <div className="cover-type">
-              <p className="eyeline">
-                <span className="signal" aria-hidden="true" />
-                <span>Dedham, Massachusetts</span>
-              </p>
               <h1 id="cover-title">
                 <span>Brett</span>{" "}
                 <span>
@@ -444,9 +436,9 @@ export default function Portfolio() {
               </h1>
               <p className="roles">{roles.join(" ")}</p>
               <p className="lede">
-                I teach {BRETT_COURSE_LIST} at Ursuline Academy in Dedham. I
-                bring a software engineering background and more than 15 years
-                in education to school leadership.
+                I teach {BRETT_COURSE_LIST} at Ursuline Academy. I bring a
+                software engineering background and more than 15 years in
+                education to school leadership.
               </p>
               <div className="hero-actions">
                 <a className="solid" href="#experience">
@@ -482,12 +474,6 @@ export default function Portfolio() {
                   fetchPriority="high"
                 />
               </a>
-              <div className="portrait-bottom">
-                <span>Brett Michael Hannan</span>
-                <a href="#contact">
-                  Contact Brett <i className="arrow-ne" aria-hidden="true" />
-                </a>
-              </div>
             </div>
           </div>
         </section>
@@ -724,10 +710,15 @@ export default function Portfolio() {
                 Tell me who it’s for and what you want people to leave able to
                 do.
               </p>
-              <a className="solid" href={settings.contact}>
-                Connect on LinkedIn{" "}
-                <i className="arrow-ne" aria-hidden="true" />
-              </a>
+              <div className="contact-actions">
+                <a className="solid" href={`mailto:${settings.email}`}>
+                  Send me an email
+                </a>
+                <a className="plain-link" href={settings.contact}>
+                  Connect on LinkedIn{" "}
+                  <i className="arrow-ne" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
           <ContactPhotos />
@@ -735,7 +726,6 @@ export default function Portfolio() {
       </main>
       <footer className="footer">
         <div className="inner">
-          <p>Brett Michael Hannan</p>
           <a href="#top">Back to top ↑</a>
         </div>
       </footer>

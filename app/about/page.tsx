@@ -56,7 +56,6 @@ export const metadata: Metadata = {
 
 const paper = requireRecord("ihands");
 const faculty = requireRecord("ursuline");
-const reader = requireRecord("ap-reader");
 const publicationUrl = "https://doi.org/10.1109/WI-IAT.2014.180";
 const profile = {
   "@context": "https://schema.org",
@@ -104,7 +103,6 @@ const profile = {
     memberOf: {
       "@type": "ProgramMembership",
       programName: "AP Computer Science Principles Reader pool",
-      url: reader.links[0].url,
       hostingOrganization: {
         "@type": "Organization",
         name: "College Board",

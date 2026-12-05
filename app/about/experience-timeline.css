@@ -1,0 +1,121 @@
+.bhv2 .experience-disclosure > summary {
+  padding-block: 14px;
+  font-size: clamp(17px, 1.7vw, 21px);
+  line-height: 1.4;
+}
+
+.bhv2 .experience-disclosure > summary::marker {
+  color: var(--rust);
+}
+
+.bhv2 .experience-timeline {
+  --experience-node: 38px;
+  --experience-gap: clamp(12px, 1.35vw, 18px);
+  --experience-node-offset: 4px;
+  display: grid;
+  gap: var(--experience-gap);
+  padding-block: 8px 24px;
+  list-style: none;
+}
+
+.bhv2 .experience-timeline > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--experience-node) minmax(0, 1fr);
+  gap: clamp(9px, 1.45vw, 19px);
+  align-items: start;
+}
+
+.bhv2 .experience-timeline > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--experience-node-offset) calc(-1 * var(--experience-gap) - var(--experience-node-offset));
+  inset-inline-start: calc(var(--experience-node) / 2);
+  width: 1px;
+  background: var(--line);
+}
+
+.bhv2 .experience-timeline-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--experience-node);
+  height: var(--experience-node);
+  margin-block-start: var(--experience-node-offset);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--rust);
+}
+
+.bhv2 .experience-timeline > li:first-child .experience-timeline-icon {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--orange);
+}
+
+.bhv2 .experience-entry {
+  min-width: 0;
+  padding: clamp(14px, 2.1vw, 28px);
+  border: 1px solid var(--line);
+  background: var(--white);
+  overflow-wrap: anywhere;
+}
+
+.bhv2 .experience-entry-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 5px 20px;
+}
+
+.bhv2 .experience-entry h3 {
+  font-size: clamp(20px, 2vw, 28px);
+}
+
+.bhv2 .experience-entry-role {
+  margin-top: 4px;
+  color: var(--quiet);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.bhv2 .experience-entry-meta {
+  flex: 0 1 38ch;
+  color: var(--quiet);
+  font-size: 13px;
+  text-align: end;
+}
+
+.bhv2 .experience-entry-description {
+  max-width: 77ch;
+  margin-block-start: 9px;
+  font-size: 15px;
+}
+
+.bhv2 .experience-entry > .zoom-link {
+  max-width: 36rem;
+  aspect-ratio: 16 / 9;
+  margin-block: 12px;
+}
+
+@media (max-width: 760px) {
+  .bhv2 .experience-timeline {
+    --experience-node: 32px;
+  }
+
+  .bhv2 .experience-entry-heading {
+    display: grid;
+  }
+
+  .bhv2 .experience-entry-meta {
+    text-align: start;
+  }
+}
+
+@media print {
+  .bhv2 .experience-timeline > li {
+    break-inside: avoid;
+  }
+}

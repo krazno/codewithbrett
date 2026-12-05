@@ -181,17 +181,6 @@
   z-index: 2;
   padding: clamp(32px, 4vw, 58px) 10px clamp(40px, 4.3vw, 64px) 0;
 }
-.bhv2 .cover .eyeline {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--on-ink-muted);
-}
-.bhv2 .signal {
-  width: 24px;
-  height: 2px;
-  background: var(--orange);
-}
 .bhv2 h1,
 .bhv2 h2,
 .bhv2 .record-art {
@@ -281,17 +270,18 @@
   border-radius: 50% 50% 0 0 / 30% 30% 0 0;
   clip-path: polygon(0 0, 100% 0, 100% 71%, 24% 98%, 0 98%);
 }
-.bhv2 .portrait-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-block-start: 9px;
-  color: var(--paper);
-  font-size: 12px;
+@media (prefers-reduced-motion: no-preference) {
+  .bhv2 .portrait-art {
+    animation: bh-portrait-entry 650ms ease-out;
+  }
 }
-.bhv2 .portrait-bottom a {
-  font-weight: 700;
+@keyframes bh-portrait-entry {
+  from {
+    translate: 0 10px;
+  }
+  to {
+    translate: 0 0;
+  }
 }
 @supports (animation-timeline: view()) {
   @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
@@ -302,13 +292,13 @@
     .bhv2 .cover-portrait {
       animation: bh-portrait-depth linear both;
       animation-timeline: --portrait-frame;
-      animation-range: exit 0% exit 100%;
+      animation-range: exit 0% exit 75%;
     }
     .bhv2 .portrait-window::before {
-      --portrait-shift: -4px;
+      --portrait-shift: -6px;
     }
     .bhv2 .cover-portrait {
-      --portrait-shift: 8px;
+      --portrait-shift: 12px;
     }
   }
 }
@@ -493,8 +483,7 @@
   font-size: clamp(28px, 3.4vw, 49px);
   margin: 7px 0 13px;
 }
-.bhv2 .career .role,
-.bhv2 .extra-grid .role {
+.bhv2 .career .role {
   font-size: 14px;
   color: var(--quiet);
   font-weight: 700;
@@ -504,18 +493,6 @@
   padding: 11px 0;
   min-height: 44px;
   font-weight: 700;
-}
-.bhv2 .extra-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-  padding: 10px 0 28px;
-}
-.bhv2 .extra-grid h3 {
-  margin-bottom: 8px;
-}
-.bhv2 .extra-grid p {
-  font-size: 15px;
 }
 .bhv2 .talks {
   background: var(--ink);
@@ -737,7 +714,11 @@
 .bhv2 .contact p {
   max-width: 54ch;
 }
-.bhv2 .contact .solid {
+.bhv2 .contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
   margin-top: 19px;
 }
 .bhv2 .footer {
@@ -746,9 +727,8 @@
 .bhv2 .footer .inner {
   padding-block: 16px;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  gap: 15px;
   font-size: 13px;
 }
 .bhv2 .footer a {
@@ -845,9 +825,6 @@
   .bhv2 .cover .lede {
     font-size: 16px;
   }
-  .bhv2 .extra-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .bhv2 .sitegrid {
     gap: 16px;
   }
@@ -925,9 +902,6 @@
     width: 72%;
     height: 120%;
     clip-path: polygon(0 0, 100% 0, 100% 74%, 26% 91%, 0 91%);
-  }
-  .bhv2 .portrait-bottom {
-    display: none;
   }
   .bhv2 .roles,
   .bhv2 .lede,
@@ -1238,8 +1212,7 @@
   .bhv2 .career-school-name {
     display: none;
   }
-  .bhv2 .reviewed-guides,
-  .bhv2 .extra-grid {
+  .bhv2 .reviewed-guides {
     grid-template-columns: 1fr;
   }
   .bhv2 .sitegrid h3 {
