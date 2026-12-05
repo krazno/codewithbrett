@@ -13,7 +13,7 @@ const title = `${publicName} | STEAM Education & School Leadership`;
 const description =
   "Brett Michael Hannan is a STEAM educator and school leader with 15+ years in education, spanning robotics, computer science, AI literacy, and digital fabrication.";
 const socialCard = {
-  url: new URL("/media/brett-portfolio/social-card.jpg", SITE_URL).href,
+  url: new URL("/media/brett-portfolio/social-card-atlantic.jpg", SITE_URL).href,
   width: 1200,
   height: 630,
   alt: "Brett Hannan, software engineer, educator and school leader",
