@@ -275,15 +275,21 @@ export function enhancePortfolio(root: HTMLElement) {
   const steps = all<HTMLElement>("[data-step]");
   const scenes = all<HTMLElement>("[data-scene]");
   if ("IntersectionObserver" in window && steps.length) {
+    const visibleSteps = new Set<Element>();
+    const stepsFromBottom = [...steps].reverse();
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting);
-        if (!visible.length) return;
-        const current = (visible[visible.length - 1].target as HTMLElement)
-          .dataset.step;
+        for (const { target, isIntersecting } of entries) {
+          if (isIntersecting) visibleSteps.add(target);
+          else visibleSteps.delete(target);
+        }
+        const current = stepsFromBottom.find((step) => visibleSteps.has(step));
+        if (!current) return;
         scenes.forEach(
           (scene) =>
-            (scene.dataset.active = String(scene.dataset.scene === current)),
+            (scene.dataset.active = String(
+              scene.dataset.scene === current.dataset.step,
+            )),
         );
       },
       { rootMargin: "-15% 0px -48% 0px", threshold: 0 },

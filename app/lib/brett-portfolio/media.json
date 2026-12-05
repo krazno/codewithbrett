@@ -104,5 +104,113 @@
         "file": "/media/portfolio-v2/slot-07-065a9b9f391838bf.webp"
       }
     ]
+  },
+  {
+    "id": "slot-08",
+    "file": "/media/portfolio-v2/slot-08-88920bc224ac9c75.webp",
+    "width": 854,
+    "height": 640,
+    "alt": "The brick entrance to Ursuline Academy in Dedham framed by a flowering tree.",
+    "caption": "Ursuline Academy campus entrance",
+    "credit": "Code with Brett’s Ursuline Academy site media",
+    "source": "https://www.codewithbrett.com/orientation/",
+    "position": "58% 45%",
+    "license": "",
+    "ownerOriginal": false,
+    "people": "none",
+    "permission": true,
+    "renditions": [
+      {
+        "width": 480,
+        "file": "/media/portfolio-v2/slot-08-88920bc224ac9c75-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "/media/portfolio-v2/slot-08-88920bc224ac9c75-800.webp"
+      },
+      {
+        "width": 854,
+        "file": "/media/portfolio-v2/slot-08-88920bc224ac9c75.webp"
+      }
+    ]
+  },
+  {
+    "id": "slot-10",
+    "file": "/media/portfolio-v2/slot-10-5c4b7f754c5fed65.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "The Greene School's white West Palm Beach campus facade with its black sign and a landscaped entrance.",
+    "caption": "The Greene School campus in West Palm Beach",
+    "credit": "Schmidt Nichols project photography",
+    "source": "https://www.snlandplan.com/private-schools",
+    "position": "58% 47%",
+    "license": "",
+    "ownerOriginal": false,
+    "people": "none",
+    "permission": true,
+    "renditions": [
+      {
+        "width": 480,
+        "file": "/media/portfolio-v2/slot-10-5c4b7f754c5fed65-480.webp"
+      },
+      {
+        "width": 800,
+        "file": "/media/portfolio-v2/slot-10-5c4b7f754c5fed65-800.webp"
+      },
+      {
+        "width": 1280,
+        "file": "/media/portfolio-v2/slot-10-5c4b7f754c5fed65-1280.webp"
+      },
+      {
+        "width": 1600,
+        "file": "/media/portfolio-v2/slot-10-5c4b7f754c5fed65.webp"
+      }
+    ]
+  },
+  {
+    "id": "slot-09",
+    "file": "/media/portfolio-v2/slot-09-e3c306d14313254a.webp",
+    "width": 595,
+    "height": 253,
+    "alt": "The white facade and blue canopy of Centner Academy in Miami.",
+    "caption": "Centner Academy campus in Miami",
+    "credit": "Homes.com campus photography, supplied by Brett Hannan",
+    "source": "https://www.homes.com/school/miami-fl/centner-academy-school/016xwl00p7rp9/",
+    "position": "48% 50%",
+    "license": "",
+    "ownerOriginal": false,
+    "people": "none",
+    "permission": true,
+    "renditions": [
+      {
+        "width": 480,
+        "file": "/media/portfolio-v2/slot-09-e3c306d14313254a-480.webp"
+      },
+      {
+        "width": 595,
+        "file": "/media/portfolio-v2/slot-09-e3c306d14313254a.webp"
+      }
+    ]
+  },
+  {
+    "id": "slot-11",
+    "file": "/media/portfolio-v2/slot-11-4c93f115494b1ca0.webp",
+    "width": 280,
+    "height": 156,
+    "alt": "The Sage School's green-roofed gym and arts wing from the lawn in Foxborough.",
+    "caption": "The Sage School campus in Foxborough",
+    "credit": "DRA Architects project photography",
+    "source": "https://www.draws.com/wp-content/uploads/2018/04/Sage_School.pdf",
+    "position": "60% 53%",
+    "license": "",
+    "ownerOriginal": false,
+    "people": "none",
+    "permission": true,
+    "renditions": [
+      {
+        "width": 280,
+        "file": "/media/portfolio-v2/slot-11-4c93f115494b1ca0.webp"
+      }
+    ]
   }
 ]

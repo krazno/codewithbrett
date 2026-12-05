@@ -62,13 +62,16 @@
     "status": "",
     "art": "UA",
     "assetSlot": "08",
-    "media": "",
+    "media": "slot-08",
     "links": [
       {
         "url": "https://www.ursulineacademy.net/about/faculty-and-staff-directory/?e-page-ec1465d=3",
         "label": "See the Ursuline faculty directory"
       }
-    ]
+    ],
+    "mediaSlots": {
+      "08": "slot-08"
+    }
   },
   {
     "id": "centner",
@@ -81,13 +84,16 @@
     "status": "",
     "art": "CENTNER",
     "assetSlot": "09",
-    "media": "",
+    "media": "slot-09",
     "links": [
       {
         "url": "https://centneracademy.com/robotics",
         "label": "See the robotics program"
       }
-    ]
+    ],
+    "mediaSlots": {
+      "09": "slot-09"
+    }
   },
   {
     "id": "greene",
@@ -100,7 +106,7 @@
     "status": "",
     "art": "GREENE",
     "assetSlot": "10",
-    "media": "",
+    "media": "slot-10",
     "links": [
       {
         "url": "https://www.thegreeneschool.com/about-us",
@@ -110,7 +116,10 @@
         "url": "https://www.prweb.com/releases/the_greene_school_hosts_hour_of_code_for_computer_science_week_with_former_apple_ceo_john_sculley/prweb13923907.htm",
         "label": "Read about the family Hour of Code"
       }
-    ]
+    ],
+    "mediaSlots": {
+      "10": "slot-10"
+    }
   },
   {
     "id": "sage",
@@ -123,7 +132,7 @@
     "status": "",
     "art": "SAGE",
     "assetSlot": "11",
-    "media": "",
+    "media": "slot-11",
     "links": [
       {
         "url": "https://www.wordpress.sageschool.org/2014/08/28/full-steam-ahead-at-sage/",
@@ -133,7 +142,10 @@
         "label": "Related published EV3 slides",
         "url": "https://prezi.com/ye2eh4ydvf1u/lego-mindstorms-ev3/"
       }
-    ]
+    ],
+    "mediaSlots": {
+      "11": "slot-11"
+    }
   },
   {
     "id": "hsrc",

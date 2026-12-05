@@ -43,16 +43,18 @@ function renditionSet(asset: PortfolioMedia) {
 function Picture({
   asset,
   eager = false,
+  decorative = false,
 }: {
   asset: PortfolioMedia;
   eager?: boolean;
+  decorative?: boolean;
 }) {
   return (
     <img
       src={asset.file}
       srcSet={renditionSet(asset)}
       sizes="(max-width: 680px) 93vw, 52vw"
-      alt={asset.alt}
+      alt={decorative ? "" : asset.alt}
       width={asset.width}
       height={asset.height}
       loading={eager ? "eager" : "lazy"}
@@ -121,6 +123,24 @@ function Art({ r, label = r.art }: { r: PortfolioRecord; label?: string }) {
     </div>
   );
 }
+function SchoolTitleArt({
+  record,
+  mobile = false,
+}: {
+  record: PortfolioRecord;
+  mobile?: boolean;
+}) {
+  const asset = mediaById[record.media];
+  return (
+    <div
+      className={`school-title-art school-${record.id}${asset ? " school-has-photo" : ""}${mobile ? " school-title-mobile" : ""}`}
+    >
+      {asset ? <Picture asset={asset} decorative /> : null}
+      {mobile ? null : <span>{record.location}</span>}
+      <strong>{record.title}</strong>
+    </div>
+  );
+}
 function SchoolStory() {
   const steps = [
     { id: "ursuline", title: "Teaching computer science and calculus" },
@@ -153,8 +173,7 @@ function SchoolStory() {
         <div className="story-grid">
           <div className="story-stage" aria-hidden="true">
             {steps.map((step, i) => {
-              const r = requireRecord(step.id),
-                m = mediaById[r.media];
+              const r = requireRecord(step.id);
               return (
                 <figure
                   key={r.id}
@@ -162,13 +181,7 @@ function SchoolStory() {
                   data-scene={step.id}
                   data-active={i === 0 ? "true" : "false"}
                 >
-                  <div
-                    className={`school-title-art school-${r.id}${m ? " school-has-photo" : ""}`}
-                  >
-                    {m && <Picture asset={m} />}
-                    <span>{r.location}</span>
-                    <strong>{r.title}</strong>
-                  </div>
+                  <SchoolTitleArt record={r} />
                   <figcaption>{r.context}</figcaption>
                 </figure>
               );
@@ -184,16 +197,12 @@ function SchoolStory() {
                   data-step={r.id}
                   id={"role-" + r.id}
                 >
-                  <p className="eyeline">{r.title}</p>
+                  <SchoolTitleArt record={r} mobile />
+                  <p className="eyeline career-school-name">{r.title}</p>
                   <p className="career-meta">
                     {[r.date, r.location].filter(Boolean).join(" · ")}
                   </p>
                   <h3>{step.title}</h3>
-                  {r.media && mediaById[r.media] ? (
-                    <div className="role-mobile-image">
-                      <Media id={r.media} slot={r.assetSlot} />
-                    </div>
-                  ) : null}
                   <p className="role">{r.context}</p>
                   <p>
                     <span data-nosnippet={r.id === "ursuline" ? "" : undefined}>
