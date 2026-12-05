@@ -252,16 +252,28 @@
   align-self: center;
 }
 .bhv2 .portrait-window {
+  position: relative;
   display: block;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-block-end: 3px solid var(--orange);
-  background: #e5e7eb;
+  isolation: isolate;
+}
+.bhv2 .portrait-window::before {
+  content: "";
+  position: absolute;
+  inset: 13% 0 5% 14%;
+  background: var(--orange);
+  clip-path: polygon(28% 0, 100% 0, 78% 100%, 0 100%);
 }
 .bhv2 .cover-portrait {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 89%;
+  height: 96%;
   object-fit: cover;
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+  clip-path: polygon(0 0, 100% 0, 100% 71%, 24% 98%, 0 98%);
 }
 .bhv2 .portrait-bottom {
   display: flex;
@@ -274,6 +286,33 @@
 }
 .bhv2 .portrait-bottom a {
   font-weight: 700;
+}
+@supports (animation-timeline: view()) {
+  @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+    .bhv2 .portrait-window {
+      view-timeline-name: --portrait-frame;
+    }
+    .bhv2 .portrait-window::before,
+    .bhv2 .cover-portrait {
+      animation: bh-portrait-depth linear both;
+      animation-timeline: --portrait-frame;
+      animation-range: exit 0% exit 100%;
+    }
+    .bhv2 .portrait-window::before {
+      --portrait-shift: -4px;
+    }
+    .bhv2 .cover-portrait {
+      --portrait-shift: 8px;
+    }
+  }
+}
+@keyframes bh-portrait-depth {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 var(--portrait-shift);
+  }
 }
 .bhv2 .chapter {
   padding-block: clamp(54px, 6.4vw, 96px);
@@ -908,6 +947,19 @@
   }
   .bhv2 .portrait-art {
     grid-area: 2/2;
+  }
+  .bhv2 .portrait-window {
+    aspect-ratio: 4 / 3;
+  }
+  .bhv2 .portrait-window::before {
+    inset: 8% 0 6% 13%;
+  }
+  .bhv2 .cover-portrait {
+    inset-block-start: -8%;
+    inset-inline-start: 4%;
+    width: 72%;
+    height: 120%;
+    clip-path: polygon(0 0, 100% 0, 100% 74%, 26% 91%, 0 91%);
   }
   .bhv2 .portrait-bottom {
     display: none;
