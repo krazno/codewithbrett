@@ -1,8 +1,18 @@
 /** Canonical site constants for metadata, robots, and JSON-LD. */
 export const SITE_URL = "https://www.codewithbrett.com";
 export const SITE_NAME = "Code with Brett";
-export const SITE_DESCRIPTION =
-  "Computer science and mathematics with Brett Hannan at Ursuline Academy Dedham — AP CSP, AP CSA, Calculus Honors, and class resources.";
+export const BRETT_FULL_NAME = "Brett Michael Hannan";
+export const BRETT_PROFILE_UPDATED = "2026-12-05T03:20:47Z";
+export const BRETT_TEACHING_ROLE = "Teacher of AP Computer Science and Advanced Calculus Honors";
+export const BRETT_COURSE_NAMES = {
+  "ap-csp-b": "AP Computer Science Principles",
+  "ap-csa-h": "AP Computer Science A",
+  "calculus-h-d": "Advanced Calculus Honors",
+} as const;
+export const BRETT_COURSE_LIST = new Intl.ListFormat("en-US").format(
+  Object.values(BRETT_COURSE_NAMES),
+);
+export const SITE_DESCRIPTION = `Brett Hannan teaches ${BRETT_COURSE_LIST} at Ursuline Academy in Dedham, Massachusetts.`;
 
 export const DEFAULT_OG_IMAGE = {
   url: "/media/branded/brett-with-students.png",

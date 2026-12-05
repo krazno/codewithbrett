@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "./lib/site";
+import { BRETT_PROFILE_UPDATED, SITE_URL } from "./lib/site";
 
 export const dynamic = "force-static";
 
@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/about/`,
-      lastModified: "2026-12-05T01:47:25Z",
+      lastModified: BRETT_PROFILE_UPDATED,
       changeFrequency: "monthly",
       priority: 0.9,
     },

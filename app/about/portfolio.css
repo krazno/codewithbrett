@@ -149,8 +149,7 @@
   display: none;
 }
 .bhv2 .eyeline,
-.bhv2 .record-meta,
-.bhv2 .talk-date {
+.bhv2 .record-meta {
   font: 700 12px/1.45 var(--sans);
   letter-spacing: 0.095em;
   text-transform: uppercase;
@@ -195,8 +194,7 @@
 }
 .bhv2 h1,
 .bhv2 h2,
-.bhv2 .record-art,
-.bhv2 .talk-art {
+.bhv2 .record-art {
   font-family: var(--display);
   font-weight: 700;
 }
@@ -408,8 +406,7 @@
   gap: 3px 12px;
   margin-top: 5px;
 }
-.bhv2 .record-art,
-.bhv2 .talk-art {
+.bhv2 .record-art {
   display: grid;
   align-content: end;
   position: relative;
@@ -424,8 +421,7 @@
   padding: 10%;
   letter-spacing: -0.04em;
 }
-.bhv2 .record-art:before,
-.bhv2 .talk-art:before {
+.bhv2 .record-art:before {
   content: "";
   position: absolute;
   right: 4%;
@@ -525,42 +521,10 @@
   background: var(--ink);
   color: var(--white);
 }
-.bhv2 .talkgrid,
 .bhv2 .sitegrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(16px, 2.1vw, 32px);
-}
-.bhv2 .talkcard .talk-art {
-  aspect-ratio: 2.1;
-  font-size: clamp(46px, 5.5vw, 90px);
-  padding: 7%;
-  color: var(--ink);
-  background: var(--orange);
-}
-.bhv2 .talkcard:nth-child(2) .talk-art {
-  background: #efe0cf;
-  color: var(--ink);
-}
-.bhv2 .talkcard:nth-child(3) .talk-art {
-  background: #cbd6e1;
-  color: var(--ink);
-}
-.bhv2 .talk-date {
-  color: #ffc4af;
-  margin: 16px 0 7px;
-}
-.bhv2 .talkcard h3 {
-  font-size: clamp(22px, 2.15vw, 32px);
-  margin-bottom: 8px;
-}
-.bhv2 .talkcard .meta {
-  color: var(--on-ink-muted);
-  font-size: 14px;
-  margin: 5px 0;
-}
-.bhv2 .talkcard > p:not([class]) {
-  font-size: 15px;
 }
 .bhv2 .research-layout {
   grid-template-columns: 1.05fr 0.95fr;
@@ -884,7 +848,6 @@
   .bhv2 .extra-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .bhv2 .talkgrid,
   .bhv2 .sitegrid {
     gap: 16px;
   }
@@ -1007,33 +970,9 @@
   .bhv2 .career {
     padding: 18px 0 23px;
   }
-  .bhv2 .talkgrid,
   .bhv2 .sitegrid {
     grid-template-columns: 1fr;
     gap: 25px;
-  }
-  .bhv2 .talkgrid .talkcard {
-    display: grid;
-    grid-template-columns: 90px minmax(0, 1fr);
-    gap: 3px 14px;
-    align-items: start;
-  }
-  .bhv2 .talkcard .talk-art {
-    grid-row: 1/6;
-    width: 90px;
-    aspect-ratio: 0.86;
-    font-size: 28px;
-    align-content: end;
-    overflow-wrap: anywhere;
-    padding: 9px;
-  }
-  .bhv2 .talkcard .talk-date,
-  .bhv2 .talkcard h3,
-  .bhv2 .talkcard .meta {
-    margin: 0;
-  }
-  .bhv2 .talkcard > *:not(.talk-art) {
-    grid-column: 2;
   }
   .bhv2 .honors > div {
     grid-template-columns: 70px minmax(0, 1fr);
@@ -1111,18 +1050,6 @@
 .bhv2 .arrow-se {
   transform: rotate(90deg);
 }
-.bhv2 .talk-image {
-  aspect-ratio: 2.1;
-}
-@media (max-width: 680px) {
-  .bhv2 .talkgrid .talkcard > .talk-image {
-    grid-column: 1;
-    grid-row: 1/6;
-    width: 90px;
-    aspect-ratio: 0.86;
-  }
-}
-
 .bhv2 .viewer-frame button {
   min-height: 44px;
   border: 1px solid currentColor;
@@ -1252,8 +1179,7 @@
 .bhv2 .reviewed-guides {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.bhv2 .sitegrid h3,
-.bhv2 .pro-media h3 {
+.bhv2 .sitegrid h3 {
   font-size: clamp(24px, 2.45vw, 35px);
   margin: 12px 0 8px;
 }
@@ -1262,24 +1188,6 @@
   color: var(--quiet);
   max-width: 58ch;
 }
-.bhv2 .pro-media {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2.2vw, 33px);
-}
-.bhv2 .pro-media article {
-  border-top: 1px solid var(--edge);
-  padding-top: 18px;
-}
-.bhv2 .pro-media p:not(.eyeline) {
-  font-size: 16px;
-  color: var(--on-ink-muted);
-}
-.bhv2 .press-image {
-  aspect-ratio: 16 / 9;
-  margin-block: 12px;
-}
-.bhv2 .press-image img,
 .bhv2 .output-images .zoom-link img {
   object-fit: contain;
 }
@@ -1331,12 +1239,10 @@
     display: none;
   }
   .bhv2 .reviewed-guides,
-  .bhv2 .pro-media,
   .bhv2 .extra-grid {
     grid-template-columns: 1fr;
   }
-  .bhv2 .sitegrid h3,
-  .bhv2 .pro-media h3 {
+  .bhv2 .sitegrid h3 {
     font-size: 26px;
   }
   .bhv2 .chapter-head {

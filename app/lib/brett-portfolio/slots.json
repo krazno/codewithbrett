@@ -1947,5 +1947,16 @@
     "kind": "alias",
     "group": "16",
     "aliasTo": "16B"
+  },
+  "32": {
+    "label": "College Board AP Reader",
+    "targets": [
+      "ap-reader"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "32",
+    "recordId": "ap-reader",
+    "subslots": []
   }
 }
