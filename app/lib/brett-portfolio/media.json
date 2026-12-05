@@ -1,9 +1,9 @@
 [
   {
     "id": "portrait",
-    "file": "/media/portfolio-v2/portrait.webp",
-    "width": 499,
-    "height": 499,
+    "file": "/media/portfolio-v2/brett-hannan-about.webp",
+    "width": 1000,
+    "height": 1280,
     "alt": "Brett Hannan in a white collared shirt.",
     "source": "https://www.codewithbrett.com/about/",
     "credit": "Brett Hannan portfolio",
