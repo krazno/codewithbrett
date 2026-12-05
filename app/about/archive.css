@@ -1,3 +1,7 @@
+html:has(.portfolio-archive:target, .portfolio-archive :target) {
+  scroll-behavior: auto;
+}
+
 .bhv2 .portfolio-archive {
   --archive-offset: 1.5rem;
   background: var(--white);

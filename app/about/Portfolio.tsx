@@ -147,11 +147,37 @@ function SchoolStory() {
   const steps = [
     {
       id: "ursuline",
-      title: "Teaching AP computer science and advanced calculus",
+      title: "Teaching students to think in systems",
+      specialties: "AP Computer Science · Honors Calculus · Computational Thinking",
+      detail: [
+        "My classes connect advanced mathematics with the logic and precision of software engineering. I teach students to reason computationally and tackle problems without obvious answers.",
+      ],
     },
-    { id: "centner", title: "Leading an entrepreneurial school" },
-    { id: "greene", title: "Founding team member and technology leader" },
-    { id: "sage", title: "Building a STEAM program for gifted learners" },
+    {
+      id: "centner",
+      title: "Leading an entrepreneurial school",
+      specialties: "Executive School Leadership · AI Strategy · Competitive Robotics",
+      detail: [
+        "I taught physics and co-coached FIRST LEGO League with Peter Valastro, putting engineering design, computational thinking, and robotics into practice.",
+      ],
+    },
+    {
+      id: "greene",
+      title: "Building a school from the ground up",
+      specialties: "Founding Leadership · Institutional Strategy · Technology & Innovation",
+      detail: [
+        "As Chief Innovation Officer and Assistant Head of School, I helped shape academic strategy and developed programs that connected technology with classroom learning.",
+        "In 2018, I received the Business Visionary Award from the South Florida Science Center and Aquarium for our early-childhood STEM programming.",
+      ],
+    },
+    {
+      id: "sage",
+      title: "Building a STEAM program for gifted learners",
+      specialties: "Curriculum Design · Makerspace Development · K–8 Technology Leadership",
+      detail: [
+        "Through the school’s iSTEAM initiative, I connected computer science, engineering, and hands-on fabrication so students could design and build with the tools they were learning.",
+      ],
+    },
   ];
   return (
     <section
@@ -164,10 +190,18 @@ function SchoolStory() {
         <h2 id="school-title">
           Schools &amp; engineering<span className="period">.</span>
         </h2>
-        <p className="career-intro">
-          Four school roles span advanced coursework, school leadership,
-          and building learning spaces and programs from the ground up.
-        </p>
+        <div className="story-intro">
+          <p className="career-intro">
+            Before leading schools, I engineered software for financial
+            institutions, naval operations, and universities. I brought that
+            experience into education, helping launch a school, lead academic
+            teams, and build programs in computer science, AI, robotics, and
+            advanced mathematics.
+          </p>
+          <p className="career-thesis">
+            I didn’t leave engineering behind. I brought it into education.
+          </p>
+        </div>
         {imageSlots["02"].current && mediaById[imageSlots["02"].current] ? (
           <div className="about-photo">
             <Media id={imageSlots["02"].current} slot="02" />
@@ -203,9 +237,13 @@ function SchoolStory() {
                   <SchoolTitleArt record={r} mobile />
                   <p className="eyeline career-school-name">{r.title}</p>
                   {r.location ? <p className="career-meta">{r.location}</p> : null}
+                  <p className="eyeline career-specialties">{step.specialties}</p>
                   <h3>{step.title}</h3>
                   <p className="role">{r.context}</p>
-                  <p>{r.description}</p>
+                  <div className="career-copy">
+                    <p>{r.description}</p>
+                    {step.detail.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                  </div>
                   <Links record={r} />
                   <RecordImages record={r} />
                 </article>
