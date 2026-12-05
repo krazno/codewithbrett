@@ -3,15 +3,13 @@ import { inCategory, type PortfolioRecord } from "../lib/brett-portfolio/catalog
 import SpeakingCalendarVisibility from "./SpeakingCalendarVisibility";
 import "./speaking-section.css";
 
-const featuredPrograms = [
-  ["educon", "View the EduCon session"],
-  ["clic", "View the Colorado Library Consortium program"],
-  ["site-transfer", "Visit the SITE conference"],
-] as const;
+const featuredOrder = ["educon", "clic", "site-transfer"];
 const featurePriority = new Map<string, number>(
-  featuredPrograms.map(([id], index) => [id, index]),
+  featuredOrder.map((id, index) => [id, index]),
 );
-const featuredLinkLabels = new Map<string, string>(featuredPrograms);
+const featuredCalendarCredits: Readonly<Partial<Record<string, string>>> = {
+  educon: "With Peter Valastro",
+};
 const months = new Map(
   [
     "January", "February", "March", "April", "May", "June",
@@ -37,6 +35,7 @@ function eventSchedule(record: PortfolioRecord) {
     record,
     start,
     end: Date.UTC(calendarYear, monthIndex, endDay),
+    year: calendarYear,
     monthLabel: `${month} ${year}`,
     monthId: `speaking-${year}-${month.toLowerCase()}`,
     dateTime: firstDay && !lastDay ? new Date(start).toISOString().slice(0, 10) : undefined,
@@ -44,14 +43,6 @@ function eventSchedule(record: PortfolioRecord) {
 }
 
 type ScheduledEvent = NonNullable<ReturnType<typeof eventSchedule>>;
-
-function withProgramLabel(record: PortfolioRecord) {
-  const label = featuredLinkLabels.get(record.id);
-  const [program, ...links] = record.links;
-  return label && program
-    ? { ...record, links: [{ ...program, label }, ...links] }
-    : record;
-}
 
 export default function SpeakingSection({
   renderLinks,
@@ -68,10 +59,15 @@ export default function SpeakingSection({
 
   const featured = [...upcoming]
     .sort((left, right) =>
-      (featurePriority.get(left.record.id) ?? featuredPrograms.length) -
-      (featurePriority.get(right.record.id) ?? featuredPrograms.length),
+      (featurePriority.get(left.record.id) ?? featuredOrder.length) -
+      (featurePriority.get(right.record.id) ?? featuredOrder.length),
     )
-    .slice(0, featuredPrograms.length);
+    .slice(0, featuredOrder.length);
+  const featuredIds = new Set(featured.map(({ record }) => record.id));
+  const upcomingYears = [...new Set(upcoming.map(({ year }) => year))];
+  const calendarTitle = upcomingYears.length === 1
+    ? `${upcomingYears[0]} speaking calendar`
+    : "Upcoming speaking calendar";
 
   const calendar = new Map<string, ScheduledEvent[]>();
   for (const event of upcoming) {
@@ -89,13 +85,13 @@ export default function SpeakingSection({
       <div className="inner">
         <header className="chapter-head">
           <div>
-            <p className="eyeline">Conferences &amp; workshops</p>
+            <p className="eyeline">Selected engagements</p>
             <h2 id="speaking-title">
               Speaking &amp; conferences<span className="chapter-period" aria-hidden="true" />
             </h2>
             <p className="speaking-intro">
-              I lead conference sessions and workshops on how students learn to
-              code, use AI, and build with robotics.
+              I design and lead sessions that make AI, programming, robotics,
+              and mathematical thinking practical for educators.
             </p>
           </div>
           <a className="plain-link" href="#archive-speaking" data-category-jump="Speaking">
@@ -121,7 +117,7 @@ export default function SpeakingSection({
                   </p>
                   {record.location ? <p className="speaking-location">{record.location}</p> : null}
                 </div>
-                {renderLinks(withProgramLabel(record))}
+                {renderLinks(record)}
               </article>
             ))}
           </div>
@@ -132,31 +128,41 @@ export default function SpeakingSection({
             id="speaking-calendar"
             aria-labelledby="speaking-calendar-title"
           >
-            <h3 id="speaking-calendar-title">Upcoming calendar</h3>
+            <h3 id="speaking-calendar-title">{calendarTitle}</h3>
             {[...calendar].map(([monthId, events]) => (
               <section className="speaking-month" key={monthId} aria-labelledby={monthId}>
                 <h4 id={monthId}>{events[0].monthLabel}</h4>
                 <ol role="list">
-                  {events.map(({ record, dateTime, end }) => (
-                    <li
-                      className="speaking-calendar-entry"
-                      key={record.id}
-                      data-speaking-through={end}
-                    >
-                      <div className="speaking-calendar-date">
-                        {dateTime ? (
-                          <time dateTime={dateTime}>{record.date}</time>
-                        ) : record.date}
-                      </div>
-                      <div className="speaking-calendar-session">
-                        <h5>{record.title}</h5>
-                        <p className="speaking-calendar-organization">{record.context}</p>
-                        {record.location ? <p className="speaking-location">{record.location}</p> : null}
-                        {record.description ? <p>{record.description}</p> : null}
-                      </div>
-                      {renderLinks(withProgramLabel(record))}
-                    </li>
-                  ))}
+                  {events.map(({ record, dateTime, end }) => {
+                    const isFeatured = featuredIds.has(record.id);
+                    const summary = isFeatured
+                      ? featuredCalendarCredits[record.id]
+                      : record.description;
+                    return (
+                      <li
+                        className="speaking-calendar-entry"
+                        key={record.id}
+                        data-speaking-through={end}
+                      >
+                        <div className="speaking-calendar-date">
+                          {dateTime ? (
+                            <time dateTime={dateTime}>{record.date}</time>
+                          ) : record.date}
+                        </div>
+                        <div className="speaking-calendar-session">
+                          <h5>{record.title}</h5>
+                          <p className="speaking-calendar-organization">{record.context}</p>
+                          {record.location ? <p className="speaking-location">{record.location}</p> : null}
+                          {summary ? (
+                            <p className={isFeatured ? "speaking-calendar-credit" : undefined}>
+                              {summary}
+                            </p>
+                          ) : null}
+                        </div>
+                        {renderLinks(record)}
+                      </li>
+                    );
+                  })}
                 </ol>
               </section>
             ))}

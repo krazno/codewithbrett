@@ -18,6 +18,11 @@
   list-style: none;
 }
 
+.bhv2 .experience-credential {
+  margin-block-start: 25px;
+  padding-block: 0;
+}
+
 .bhv2 .experience-timeline > li {
   position: relative;
   display: grid;

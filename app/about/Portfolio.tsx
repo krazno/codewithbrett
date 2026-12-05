@@ -69,7 +69,7 @@ function Links({
         {sourceLink({ ...mainLink, label: primary.label ?? mainLink.label })}
         {otherLinks.length ? (
           <details className="secondary-sources">
-            <summary data-portfolio-target={`${record.id}-sources`}>Sources</summary>
+            <summary data-portfolio-target={`${record.id}-sources`}>Additional sources</summary>
             <div className="source-links">{otherLinks.map(sourceLink)}</div>
           </details>
         ) : null}
@@ -189,25 +189,25 @@ function SchoolStory() {
     {
       id: "ursuline",
       title: "Where code meets calculus",
-      description: `I teach ${BRETT_COURSE_LIST}, connecting mathematical reasoning with how students design and test software.`,
+      description: `I teach ${BRETT_COURSE_LIST}, connecting rigorous mathematics with software design, testing, and computational thinking.`,
       action: "View my Ursuline faculty profile",
     },
     {
       id: "centner",
       title: "Leading a school and advancing AI",
-      description: "I led academic operations, directed the school’s work on AI and emerging technologies, and taught physics. I co-coached FIRST LEGO League with Peter Valastro.",
+      description: "I led academic operations, directed AI and emerging technology initiatives, and taught physics. I coached FIRST LEGO League alongside Peter Valastro.",
       action: "Explore Centner’s robotics program",
     },
     {
       id: "greene",
       title: "Building a school from day one",
-      description: "I helped launch the school, built its technology infrastructure and learning spaces, hired teachers, and developed computer science and robotics programs. I also helped shape academic strategy.",
+      description: "As part of the founding team, I built the school’s technology infrastructure and learning spaces, recruited teachers, and developed its computer science and robotics programs. My leadership also extended to academic strategy.",
       action: "Read the school’s founding story",
     },
     {
       id: "sage",
       title: "Building a lab and makerspace for gifted learners",
-      description: "I developed a K–8 computer science curriculum for gifted learners, built a computational science lab and makerspace, and led technology operations for a school community of more than 300. Through iSTEAM, I taught students to design and build with programming and fabrication.",
+      description: "I developed a K–8 computer science curriculum for gifted learners, built a computational science lab and makerspace, and led technology operations for a school community of more than 300. Through iSTEAM, I connected coding, engineering, and fabrication in hands-on projects.",
       action: "Explore the iSTEAM initiative",
     },
   ];
@@ -224,10 +224,8 @@ function SchoolStory() {
         </h2>
         <div className="story-intro">
           <p className="career-intro">
-            I started in software, building a reporting application for
-            hundreds of bank employees, a naval training simulation, and tools
-            for university operations. Those projects shaped how I design
-            programs and lead teams in schools.
+            Before leading schools, I developed software for financial
+            reporting, naval training, and university operations.
           </p>
           <p className="career-thesis">
             I didn’t leave engineering behind. I brought it into education.
@@ -274,7 +272,10 @@ function SchoolStory() {
                     <p>{step.description}</p>
                     {r.id === "greene" ? (
                       <p className="career-recognition">
-                        <a href="#record-business">Business Visionary Award</a> · 2018
+                        In 2018, I received the{" "}
+                        <a href="#record-business">Business Visionary Award</a>{" "}
+                        from the South Florida Science Center and Aquarium for
+                        our work in early childhood STEM education.
                       </p>
                     ) : null}
                   </div>
@@ -339,7 +340,7 @@ function PressSection() {
             href="#archive-media"
             data-category-jump="Media"
           >
-            Explore all press &amp; media <i className="arrow-se" aria-hidden="true" />
+            Browse coverage and presentations <i className="arrow-se" aria-hidden="true" />
           </a>
         </header>
         <article className="press-lead" data-asset-slot={release.assetSlot}>
@@ -366,7 +367,7 @@ function PressSection() {
               <span>December 2016</span>
             </p>
             <p className="press-description">{release.description}</p>
-            <Links record={release} />
+            <Links record={release} primary={{}} />
           </div>
         </article>
         <div className="press-grid">
@@ -431,8 +432,8 @@ export default function Portfolio() {
               <p className="roles">Software engineer. School leader. Educator.</p>
               <p className="lede">
                 I’ve built enterprise software, helped launch schools, and led
-                academic teams. My work spans AI research, computer science
-                education, and robotics.
+                academic teams. My work connects software, AI research,
+                robotics, and education.
               </p>
               <div className="hero-actions">
                 <a className="solid" href="#experience">
@@ -479,8 +480,8 @@ export default function Portfolio() {
                   New England field guides<span className="chapter-period" aria-hidden="true" />
                 </h2>
                 <p className="guide-intro">
-                  I build public tools for finding local farms and places to
-                  swim across New England.
+                  Beyond the classroom, I develop free, searchable guides to
+                  New England farms, markets, waterfalls, and swimming spots.
                 </p>
               </div>
             </header>
@@ -504,9 +505,7 @@ export default function Portfolio() {
                     <p>{description}</p>
                     <Links
                       record={r}
-                      primary={id === "farm-guide"
-                        ? { index: 1 }
-                        : { label: "Explore swimming locations" }}
+                      primary={id === "farm-guide" ? { index: 1 } : {}}
                     />
                   </article>
                 );

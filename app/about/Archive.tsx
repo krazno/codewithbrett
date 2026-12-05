@@ -147,8 +147,8 @@ export default function Archive({
             The archive
           </h2>
           <p className="archive-intro">
-            Explore roles, speaking engagements, research, honors, press,
-            independent websites, degrees, grants, and professional learning.
+            A searchable record of my leadership, engineering, research, speaking,
+            and professional recognition.
           </p>
         </header>
         <div className="archive-layout">

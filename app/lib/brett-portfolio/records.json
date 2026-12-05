@@ -18,7 +18,7 @@
       },
       {
         "url": "https://www.newenglandfarmguide.com/browse",
-        "label": "Find farms and markets"
+        "label": "Explore farms and markets"
       },
       {
         "url": "https://www.mass.gov/doc/msrb-active-member-enews-bulletin-fall-2026/download#page=4",
@@ -44,7 +44,7 @@
     "links": [
       {
         "url": "https://www.newenglandswimmingholes.com/map",
-        "label": "Open the swimming map"
+        "label": "Explore swimming holes"
       }
     ],
     "mediaSlots": {
@@ -56,7 +56,7 @@
     "category": "Schools",
     "title": "Ursuline Academy",
     "context": "Mathematics and Computer Science Teacher",
-    "description": "I teach AP computer science and advanced calculus.",
+    "description": "I teach AP Computer Science Principles, AP Computer Science A, and Advanced Calculus Honors.",
     "date": "",
     "location": "",
     "status": "",
@@ -78,7 +78,7 @@
     "category": "Schools",
     "title": "College Board AP Reader",
     "context": "AP Computer Science Principles",
-    "description": "I completed College Board onboarding after approval for the AP Computer Science Principles Reader pool for the 2027 AP Reading.",
+    "description": "I was approved for the 2027 AP Computer Science Principles Reader pool and completed College Board onboarding.",
     "date": "2027 AP Reading",
     "location": "",
     "status": "",
@@ -92,7 +92,7 @@
     "category": "Schools",
     "title": "Centner Academy",
     "context": "Middle and High School Principal · Academic Dean · Director of AI & Innovation",
-    "description": "I led academic operations and directed the school’s AI and innovation initiatives. I also taught physics and co-coached FIRST LEGO League with Peter Valastro.",
+    "description": "I led academic operations and directed initiatives in AI and emerging technology. I also taught physics and coached FIRST LEGO League alongside Peter Valastro.",
     "date": "",
     "location": "Miami, Florida",
     "status": "",
@@ -114,7 +114,7 @@
     "category": "Schools",
     "title": "The Greene School",
     "context": "Founding Team Member · Director of Technology · Chief Innovation Officer · Assistant Head of School",
-    "description": "I helped launch the school, built its technology infrastructure and learning spaces, hired teachers, and developed programs in computer science, robotics, and innovation.",
+    "description": "As part of the founding team, I built technology infrastructure and learning spaces, recruited teachers, and developed programs in computer science, robotics, and innovation.",
     "date": "",
     "location": "West Palm Beach, Florida",
     "status": "",
@@ -144,7 +144,7 @@
     "category": "Schools",
     "title": "The Sage School",
     "context": "Director of Technology · K–8 Computer Science",
-    "description": "I developed the K–8 computer science curriculum for academically gifted students, built a computational science lab and makerspace, and led technology operations for a school community of more than 300. The school’s iSTEAM work connected coding, engineering, and fabrication. I received a proclamation from the Massachusetts governor.",
+    "description": "I developed the K–8 computer science curriculum for gifted learners, established a computational science lab and makerspace, and led technology operations for a school community of more than 300. Through iSTEAM, I brought together coding, engineering, and fabrication. I received a proclamation from the Massachusetts governor.",
     "date": "",
     "location": "Foxborough, Massachusetts",
     "status": "",
@@ -212,7 +212,7 @@
     "category": "Schools",
     "title": "UMass Dartmouth",
     "context": "Computer and information science research assistant",
-    "description": "I developed an AI decision-support prototype for health advising with the iHANDs research team.",
+    "description": "With the iHANDs research team, I developed an AI prototype for health advising and decision support.",
     "date": "2012–2016",
     "location": "North Dartmouth, Massachusetts",
     "status": "",
@@ -296,7 +296,7 @@
     "category": "Schools",
     "title": "Computer Science Robotics Camp",
     "context": "Summer camp director",
-    "description": "I directed the summer robotics camp, overseeing its operations and instruction.",
+    "description": "I directed daily operations and robotics instruction.",
     "date": "2010–2013",
     "location": "North Dartmouth, Massachusetts",
     "status": "",
@@ -403,7 +403,7 @@
     "category": "Speaking",
     "title": "From Entry Tickets to Teacher-Built AI Learning Tools",
     "context": "Hi, AI! Virtual Conference",
-    "description": "I show how short classroom prompts can become learning tools teachers build with AI.",
+    "description": "Turn everyday classroom prompts into purposeful, teacher-built AI learning tools.",
     "date": "January 14–15, 2027 · conference dates",
     "location": "Online",
     "status": "",
@@ -413,7 +413,7 @@
     "links": [
       {
         "url": "https://www.ltcillinois.org/hiai/schedule/",
-        "label": "Visit conference site"
+        "label": "View the Hi, AI! conference schedule"
       }
     ]
   },
@@ -422,7 +422,7 @@
     "category": "Speaking",
     "title": "The One-Page Technology Handoff",
     "context": "American Library Association Core",
-    "description": "I share a one-page template for documenting classroom technology and who is responsible for it.",
+    "description": "Clarify classroom technology, its owner, and support responsibilities in one practical handoff.",
     "date": "January 20, 2027",
     "location": "Online · 2 p.m. Eastern",
     "status": "",
@@ -432,7 +432,7 @@
     "links": [
       {
         "url": "https://www.ala.org/core",
-        "label": "ALA Core events"
+        "label": "Visit ALA Core"
       }
     ]
   },
@@ -441,7 +441,7 @@
     "category": "Speaking",
     "title": "A Smooth Graph Is Not Enough: Checking Mathematical Models",
     "context": "Florida State College at Jacksonville Math Conference",
-    "description": "I use units, limiting cases, and benchmarks to test mathematical models.",
+    "description": "Stress-test mathematical models using units, limiting cases, and meaningful benchmarks.",
     "date": "January 22, 2027",
     "location": "Online · 11–11:25 a.m. Eastern",
     "status": "",
@@ -451,7 +451,7 @@
     "links": [
       {
         "url": "https://canvas.fscj.edu/courses/127671/modules/items/6376033",
-        "label": "View session program"
+        "label": "View the FSCJ Math Conference program"
       }
     ]
   },
@@ -460,7 +460,7 @@
     "category": "Speaking",
     "title": "Before We Build: Designing Student Technology Projects With Communities",
     "context": "National Network of Schools in Partnership Annual Conference",
-    "description": "I share ways for schools and community partners to define student technology projects before choosing tools.",
+    "description": "Define useful student technology projects with community partners before choosing the tools.",
     "date": "January 27–29, 2027 · conference dates",
     "location": "Washington, D.C.",
     "status": "",
@@ -470,7 +470,7 @@
     "links": [
       {
         "url": "https://www.closeup.org/nnsp-annual-conference-registration-2027/",
-        "label": "Visit conference site"
+        "label": "Visit the NNSP Annual Conference page"
       }
     ]
   },
@@ -479,7 +479,7 @@
     "category": "Speaking",
     "title": "Beyond AI Detection: Teaching Ownership, Verification, and Voice",
     "context": "Global Society of Online Literacy Educators Annual Conference",
-    "description": "I share ways to help students verify AI-assisted work, explain their choices, and write in their own voice.",
+    "description": "Move beyond AI detection to strengthen student ownership, verification, and authentic voice.",
     "date": "February 3–5, 2027 · conference dates",
     "location": "Online",
     "status": "",
@@ -489,7 +489,7 @@
     "links": [
       {
         "url": "https://gsole.org/2027-conference-home",
-        "label": "Visit conference site"
+        "label": "Visit the GSOLE Annual Conference page"
       }
     ]
   },
@@ -498,7 +498,7 @@
     "category": "Speaking",
     "title": "Branching Stories on Paper: A Teen Coding Micro-Lab",
     "context": "Colorado Library Consortium Virtual Winter Workshop",
-    "description": "Participants build a paper-based choose-your-path story using branching logic, conditions, and variables.",
+    "description": "Create a choose-your-path story on paper using branching logic, conditions, and variables.",
     "date": "February 4, 2027",
     "location": "Online · 11:10–11:55 a.m. Mountain",
     "status": "",
@@ -508,7 +508,7 @@
     "links": [
       {
         "url": "https://www.clicweb.org/wp-content/uploads/2026/11/2027-VWW-Thursday-Descriptions.pdf#page=3",
-        "label": "View session program"
+        "label": "View the Colorado Library Consortium program"
       }
     ]
   },
@@ -517,7 +517,7 @@
     "category": "Speaking",
     "title": "What Should Students Still Own in the Age of AI?",
     "context": "EduCon",
-    "description": "Peter Valastro and I will discuss what students should think through for themselves when they use AI.",
+    "description": "With Peter Valastro, examine which decisions and thinking students must retain when using AI.",
     "date": "February 6, 2027",
     "location": "Philadelphia, Pennsylvania · 10–11:30 a.m. Eastern",
     "status": "",
@@ -527,7 +527,7 @@
     "links": [
       {
         "url": "https://2027.educon.org/conversations/what_should_students_still_own_in_the_age_of_ai",
-        "label": "View session program"
+        "label": "View the EduCon session"
       }
     ]
   },
@@ -536,7 +536,7 @@
     "category": "Speaking",
     "title": "Teacher-Built Microinteractives: Make Mathematical Thinking Visible",
     "context": "National Association for Gifted Children Teachers Summit",
-    "description": "I show how teachers can build short interactive activities that make students’ mathematical reasoning visible.",
+    "description": "Use small interactive experiences to reveal the mathematical reasoning behind student answers.",
     "date": "February 9–10, 2027 · conference dates",
     "location": "Online",
     "status": "",
@@ -546,7 +546,7 @@
     "links": [
       {
         "url": "https://www.nagc.org/teachers-summit",
-        "label": "Visit conference site"
+        "label": "Visit the NAGC Teachers Summit page"
       }
     ]
   },
@@ -555,7 +555,7 @@
     "category": "Speaking",
     "title": "Stuck Together: Build a Help-Seeking Culture in Digital Classrooms",
     "context": "NJECC Statewide Educational Technology Conference",
-    "description": "I share a peer-support routine that helps students write clear requests for help and decide what to try next.",
+    "description": "Build practical peer-support routines that turn vague requests for help into productive next steps.",
     "date": "March 15, 2027",
     "location": "Online · 10–11:15 a.m. Eastern",
     "status": "",
@@ -565,7 +565,7 @@
     "links": [
       {
         "url": "https://2027njeccannualedtechconference.sched.com/event/2jAzy/stuck-together-build-a-help-seeking-culture-in-digital-classrooms",
-        "label": "View session program"
+        "label": "View the NJECC session program"
       }
     ]
   },
@@ -574,7 +574,7 @@
     "category": "Speaking",
     "title": "Before AI Takes Action: Teaching Permission, Approval, and Recovery",
     "context": "Society for Information Technology and Teacher Education (SITE)",
-    "description": "I discuss when an AI system needs permission, who approves its actions, and how users can recover from mistakes.",
+    "description": "Establish clear boundaries for AI autonomy through permission, human approval, and recovery protocols.",
     "date": "March 16, 2027",
     "location": "Nashville, Tennessee · 12:10–12:30 p.m. Central",
     "status": "",
@@ -584,7 +584,7 @@
     "links": [
       {
         "url": "https://site.aace.org/site-2027-nashville/",
-        "label": "Visit conference site"
+        "label": "Visit the SITE conference"
       }
     ]
   },
@@ -593,7 +593,7 @@
     "category": "Speaking",
     "title": "After AI Help: Designing Transfer Checks for Independent Student Learning",
     "context": "Society for Information Technology and Teacher Education (SITE)",
-    "description": "Designing checks that show what students can do on their own after using AI.",
+    "description": "Use independent transfer checks to see what students can do after AI assistance.",
     "date": "March 17, 2027",
     "location": "Nashville, Tennessee · 11:30–11:50 a.m. Central",
     "status": "",
@@ -603,7 +603,7 @@
     "links": [
       {
         "url": "https://site.aace.org/site-2027-nashville/",
-        "label": "Visit conference site"
+        "label": "Visit the SITE conference"
       }
     ]
   },
@@ -612,7 +612,7 @@
     "category": "Speaking",
     "title": "Public Data, Real People: Student Projects Communities Can Use",
     "context": "Society for Information Technology and Teacher Education (SITE)",
-    "description": "I show how students can use public data to build projects that serve a community’s needs.",
+    "description": "Turn public data into student projects grounded in community needs.",
     "date": "March 17, 2027",
     "location": "Nashville, Tennessee · 4:15–4:35 p.m. Central",
     "status": "",
@@ -622,7 +622,7 @@
     "links": [
       {
         "url": "https://site.aace.org/site-2027-nashville/",
-        "label": "Visit conference site"
+        "label": "Visit the SITE conference"
       }
     ]
   },
@@ -631,7 +631,7 @@
     "category": "Speaking",
     "title": "Making Computational Reasoning Visible Through Test Design in AI-Assisted Programming",
     "context": "International Conference on Computer Science and Technologies in Education (CSTE)",
-    "description": "I show how designing tests can reveal students’ reasoning about AI-assisted code.",
+    "description": "Make computational reasoning visible through deliberate test design and AI-assisted programming.",
     "date": "April 9–11, 2027 · conference dates",
     "location": "Remote option · conference in Wuhan, China",
     "status": "",
@@ -641,7 +641,7 @@
     "links": [
       {
         "url": "https://www.cste.net/",
-        "label": "Visit conference site"
+        "label": "Visit the CSTE conference site"
       }
     ]
   },
@@ -650,7 +650,7 @@
     "category": "Speaking",
     "title": "Make, Test, Explain: Low-Cost Creative Environments for Computational Thinking",
     "context": "Council for Creative Education Finland International Symposium on Creative Education",
-    "description": "I share low-cost ways for students to build, test, and explain their computational ideas.",
+    "description": "Make computational thinking tangible through accessible environments for building, testing, and explaining ideas.",
     "date": "April 27–28, 2027 · conference dates",
     "location": "Online symposium",
     "status": "",
@@ -660,7 +660,7 @@
     "links": [
       {
         "url": "https://www.ccefinland.org/14th-symposium",
-        "label": "Visit conference site"
+        "label": "Visit the CCE International Symposium page"
       }
     ]
   },
@@ -669,7 +669,7 @@
     "category": "Research",
     "title": "iHANDs research",
     "context": "IEEE/WIC/ACM International Conference on Web Intelligence",
-    "description": "I co-authored the iHANDs research presented at Web Intelligence in Atlanta.",
+    "description": "I co-authored the iHANDs work presented at Web Intelligence in Atlanta.",
     "date": "November 2013",
     "location": "Atlanta, Georgia",
     "status": "Co-author",
@@ -688,7 +688,7 @@
     "category": "Research",
     "title": "iHANDs research poster",
     "context": "Sigma Xi Annual Research Meeting, UMass Dartmouth",
-    "description": "I co-authored and contributed to the iHANDs poster shared at UMass Dartmouth’s Sigma Xi meeting.",
+    "description": "I contributed to the iHANDs poster presented at UMass Dartmouth’s Sigma Xi meeting.",
     "date": "April 2013",
     "location": "Dartmouth, Massachusetts",
     "status": "Co-author and poster contributor",
@@ -780,7 +780,7 @@
     "category": "Media",
     "title": "STEM Innovation Awards",
     "context": "Press",
-    "description": "South Florida outlets covered the Business Visionary Award for my work on early-childhood STEM at The Greene School.",
+    "description": "South Florida outlets covered the Business Visionary Award for The Greene School’s early-childhood STEM program.",
     "date": "November and December 2018",
     "location": "",
     "status": "",
@@ -840,7 +840,7 @@
     "category": "Media",
     "title": "The Greene School hosts a family Hour of Code",
     "context": "Press",
-    "description": "The school covered the coding event I led for prekindergarten through fourth-grade students and their families. Former Apple CEO John Sculley spoke to students about coding.",
+    "description": "The Greene School’s December 2016 announcement profiled the family Hour of Code Brett Hannan led for students in prekindergarten through fourth grade. Former Apple CEO John Sculley addressed the students.",
     "date": "December 14, 2016 (release date)",
     "location": "",
     "status": "",
@@ -850,7 +850,7 @@
     "links": [
       {
         "url": "https://www.prweb.com/releases/the_greene_school_hosts_hour_of_code_for_computer_science_week_with_former_apple_ceo_john_sculley/prweb13923907.htm",
-        "label": "School announcement distributed by PRWeb, Dec. 14, 2016"
+        "label": "Read the 2016 Hour of Code announcement"
       }
     ]
   },
@@ -896,7 +896,7 @@
     "category": "Grants",
     "title": "Ceramic and Glass Industry Foundation Kit Grant",
     "context": "Ceramic and Glass Industry Foundation",
-    "description": "The Ceramic and Glass Industry Foundation awarded a Materials Science Classroom Kit to Ursuline Academy for Materials Behind the Technology: A Girls’ STEM Pilot. The kit supports hands-on engineering and materials science in BearTech Club.",
+    "description": "The Ceramic and Glass Industry Foundation awarded Ursuline Academy a Materials Science Classroom Kit for Materials Behind the Technology: A Girls’ STEM Pilot. The kit supports hands-on engineering and materials science in BearTech Club.",
     "date": "October 22, 2026",
     "location": "",
     "status": "",
@@ -934,7 +934,7 @@
     "category": "Grants",
     "title": "Lectrify circuitry supplies",
     "context": "Imagination Supply Co. · In-kind donation",
-    "description": "Imagination Supply Co., the maker of Lectrify, donated circuitry supplies for hands-on electronics activities with Ursuline Academy’s BearTech Club.",
+    "description": "Imagination Supply Co. donated Lectrify circuitry supplies for hands-on electronics activities with Ursuline Academy’s BearTech Club.",
     "date": "October 26, 2026",
     "location": "",
     "status": "",
@@ -1075,7 +1075,7 @@
     "category": "Learning & service",
     "title": "International Society for Technology in Education",
     "context": "Training and membership",
-    "description": "I was a member of ISTE.",
+    "description": "",
     "date": "2017–2018",
     "location": "",
     "status": "",
@@ -1088,7 +1088,7 @@
     "id": "amazon",
     "category": "Honors",
     "title": "Amazon Future Engineer Teacher Ambassador",
-    "context": "Educator ambassador",
+    "context": "",
     "description": "",
     "date": "2023",
     "location": "",
@@ -1107,7 +1107,7 @@
     "id": "lego",
     "category": "Honors",
     "title": "LEGO Education Ambassador",
-    "context": "Educator ambassador",
+    "context": "",
     "description": "",
     "date": "2024",
     "location": "",
@@ -1126,8 +1126,8 @@
     "id": "event-makers-2016",
     "category": "Learning & service",
     "title": "Maker Night",
-    "context": "Engagements",
-    "description": "I participated in a school Maker Night.",
+    "context": "School event",
+    "description": "",
     "date": "2016",
     "location": "",
     "status": "",
@@ -1141,9 +1141,9 @@
     "category": "Learning & service",
     "title": "ISTE Conference & Expo",
     "context": "Engagements",
-    "description": "I attended the conference in San Antonio.",
+    "description": "",
     "date": "2017",
-    "location": "",
+    "location": "San Antonio",
     "status": "",
     "art": "I C &",
     "assetSlot": "23B",
@@ -1268,9 +1268,9 @@
     "category": "Learning & service",
     "title": "MassCUE conference",
     "context": "Engagements",
-    "description": "I participated in the conference in Massachusetts.",
+    "description": "",
     "date": "2015",
-    "location": "",
+    "location": "Massachusetts",
     "status": "",
     "art": "M C",
     "assetSlot": "23F",
@@ -1300,10 +1300,10 @@
     "id": "event-nuvu",
     "category": "Learning & service",
     "title": "NuVu Studio, Cambridge",
-    "context": "Engagements",
-    "description": "I took part in a NuVu Studio program in Cambridge, Massachusetts.",
+    "context": "Studio program",
+    "description": "",
     "date": "2014",
-    "location": "",
+    "location": "Cambridge, Massachusetts",
     "status": "",
     "art": "N S C",
     "assetSlot": "23H",
@@ -1488,7 +1488,7 @@
     "id": "magicschool",
     "category": "Honors",
     "title": "MagicSchool Ambassador",
-    "context": "Educator ambassador",
+    "context": "",
     "description": "",
     "date": "2025",
     "location": "",
@@ -1499,7 +1499,7 @@
     "links": [
       {
         "url": "https://www.magicschool.ai/",
-        "label": "About MagicSchool"
+        "label": "Visit MagicSchool"
       }
     ]
   },
@@ -1546,7 +1546,7 @@
     "category": "Media",
     "title": "Taking The Greene School online",
     "context": "WPBF interview",
-    "description": "I spoke with WPBF about how The Greene School kept students and teachers connected during the move online.",
+    "description": "WPBF interviewed Brett Hannan about how The Greene School kept students and teachers connected as classes moved online.",
     "date": "March 19, 2020",
     "location": "",
     "status": "",
@@ -1693,7 +1693,7 @@
     "category": "Media",
     "title": "LEGO visits Centner Academy",
     "context": "Centner Academy · School coverage",
-    "description": "Centner Academy reported on LEGO representatives meeting students in the school’s robotics program.",
+    "description": "The school reported that LEGO representatives visited its robotics program and met students.",
     "date": "2023",
     "location": "",
     "status": "",
