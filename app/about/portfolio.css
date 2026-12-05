@@ -94,7 +94,7 @@
   background: var(--ink);
   color: var(--paper);
 }
-.bhv2 :is(.topbar, .cover, .contact, .footer, .talks, .media, .viewer-frame) {
+.bhv2 :is(.topbar, .cover, .contact, .footer, .talks, .media) {
   --focus: var(--orange);
 }
 .bhv2 .topbar {
@@ -336,30 +336,16 @@
   gap: 18px;
   margin-bottom: clamp(21px, 2.7vw, 39px);
 }
-.bhv2 .zoom-link {
+.bhv2 .media-frame {
   display: block;
   position: relative;
   overflow: hidden;
   background: #e3e7e7;
 }
-.bhv2 .zoom-link img {
+.bhv2 .media-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.bhv2 .expand-mark {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  line-height: 1;
-  color: var(--paper);
-  background: #132d49ed;
-  font-size: 19px;
-  border: 1px solid #ffffff55;
 }
 .bhv2 .source-links {
   gap: 3px 12px;
@@ -476,10 +462,10 @@
 .bhv2 .sites > .inner {
   max-width: 1350px;
 }
-.bhv2 .sitegrid .zoom-link {
+.bhv2 .sitegrid .media-frame {
   aspect-ratio: 16 / 9;
 }
-.bhv2 .sitegrid .zoom-link img {
+.bhv2 .sitegrid .media-frame img {
   object-fit: contain;
 }
 .bhv2 .guide-intro {
@@ -654,8 +640,9 @@
 .bhv2 .footer .inner {
   padding-block: 16px;
   display: flex;
-  justify-content: flex-end;
-  align-items: center;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4px 24px;
   font-size: 13px;
 }
 .bhv2 .footer a {
@@ -663,70 +650,25 @@
   display: inline-flex;
   align-items: center;
 }
-.bhv2 dialog {
-  border: 0;
-  color: var(--white);
-  background: transparent;
-  max-width: 95vw;
-  max-height: 92dvh;
-  width: min(1020px, 95vw);
-  padding: 0;
+.bhv2 .image-credits summary {
+  min-height: 38px;
+  padding-block: 8px;
 }
-.bhv2 dialog::backdrop {
-  background: #081a2bd9;
-}
-.bhv2 .viewer-frame {
-  background: var(--ink2);
-  border: 1px solid var(--edge);
-  padding: 12px;
-  overflow: hidden;
-}
-.bhv2 .viewer-frame header {
-  display: flex;
-  gap: 7px;
-  padding-bottom: 9px;
-}
-.bhv2 .viewer-frame button {
-  width: auto;
-  padding: 0 12px;
-  font: 700 14px var(--sans);
-  color: var(--paper);
-}
-.bhv2 .viewer-frame .close {
-  margin-left: auto;
-}
-.bhv2 .viewer-stage {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: min(66dvh, 690px);
-  background: #0e253d;
-  overflow: auto;
-}
-.bhv2 .viewer-stage img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.bhv2 .magnified .viewer-stage {
-  display: block;
-}
-.bhv2 .magnified .viewer-stage img {
-  max-width: none;
-  width: 165%;
-  height: auto;
-  min-height: 100%;
-  object-fit: contain;
-}
-.bhv2 .viewer-frame footer {
-  padding: 10px 2px 0;
-  font-size: 14px;
-}
-.bhv2 .viewer-frame footer span,
-.bhv2 .viewer-frame footer a {
-  font-size: 12px;
-  margin-right: 9px;
+.bhv2 .image-credits dl {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 10px;
   color: var(--on-ink-muted);
+}
+.bhv2 .image-credits dt {
+  color: var(--paper);
+  font-weight: 700;
+}
+.bhv2 .image-credits dd {
+  margin: 0;
+}
+.bhv2 .image-credits a {
+  display: inline;
 }
 @media (max-width: 850px) {
   .bhv2 .cover-layout {
@@ -856,12 +798,6 @@
     flex-wrap: wrap;
     gap: 0 16px;
   }
-  .bhv2 .viewer-frame {
-    padding: 7px;
-  }
-  .bhv2 .viewer-stage {
-    height: min(62dvh, 510px);
-  }
 }
 @media (max-width: 370px) {
   .bhv2 .inner {
@@ -917,11 +853,6 @@
 }
 .bhv2 .arrow-se {
   transform: rotate(90deg);
-}
-.bhv2 .viewer-frame button {
-  min-height: 44px;
-  border: 1px solid currentColor;
-  background: transparent;
 }
 .bhv2 .story-intro {
   display: grid;
@@ -1052,7 +983,7 @@
   max-width: 900px;
   margin: 24px 0;
 }
-.bhv2 .about-photo .zoom-link {
+.bhv2 .about-photo .media-frame {
   max-height: 460px;
 }
 .bhv2 .reviewed-guides {
@@ -1067,7 +998,7 @@
   color: var(--quiet);
   max-width: 58ch;
 }
-.bhv2 .output-images .zoom-link img {
+.bhv2 .output-images .media-frame img {
   object-fit: contain;
 }
 .bhv2 .extras {
@@ -1081,7 +1012,7 @@
   margin-block: 14px;
   gap: 13px;
 }
-.bhv2 .output-images .zoom-link {
+.bhv2 .output-images .media-frame {
   aspect-ratio: 1.7;
 }
 .bhv2 .output-images figcaption {
@@ -1156,7 +1087,6 @@
 }
 @media print {
   .bhv2 .topbar,
-  .bhv2 dialog,
   .bhv2 .skip {
     display: none !important;
   }

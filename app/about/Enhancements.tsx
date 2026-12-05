@@ -1,6 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { enhancePortfolio } from "./interactions";
+import { setupPortfolioAnalytics } from "./portfolioAnalytics";
 import { setupSchoolStory } from "./schoolStory";
 
 export default function Enhancements() {
@@ -9,6 +10,7 @@ export default function Enhancements() {
     if (!root) return;
 
     const stopInteractions = enhancePortfolio(root);
+    const stopAnalytics = setupPortfolioAnalytics(root);
     const stopSchoolStory = setupSchoolStory(root);
     const preference = window.matchMedia("(prefers-reduced-motion: no-preference)");
     let disposed = false;
@@ -39,6 +41,7 @@ export default function Enhancements() {
       preference.removeEventListener("change", applyMotionPreference);
       stopMotion?.();
       stopSchoolStory();
+      stopAnalytics();
       stopInteractions?.();
     };
   }, []);

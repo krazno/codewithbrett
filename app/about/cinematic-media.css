@@ -19,16 +19,12 @@
 }
 
 @media screen and (min-width: 761px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .bhv2 dialog[data-viewer] {
-    perspective: 1000px;
-  }
-
   @supports (animation-timeline: view()) and (animation-range: entry 10% exit 90%) {
-    .bhv2 .reviewed-guides .zoom-link {
+    .bhv2 .reviewed-guides .media-frame {
       view-timeline-name: --guide-frame;
     }
 
-    .bhv2 .reviewed-guides .zoom-link img {
+    .bhv2 .reviewed-guides .media-frame img {
       animation: bh-guide-depth linear both;
       animation-timeline: --guide-frame;
       animation-range: entry 10% exit 90%;

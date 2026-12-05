@@ -42,7 +42,11 @@ function Links({
 }) {
   if (!record.links.length) return null;
   const sourceLink = ({ url, label }: PortfolioRecord["links"][number]) => (
-    <a key={url} href={url}>
+    <a
+      key={url}
+      href={url}
+      data-portfolio-target={`${record.id}-source-${record.links.findIndex((link) => link.url === url) + 1}`}
+    >
       {label}
       <i className="arrow-ne" aria-hidden="true" />
     </a>
@@ -55,7 +59,7 @@ function Links({
         {sourceLink({ ...mainLink, label: primary.label ?? mainLink.label })}
         {otherLinks.length ? (
           <details className="secondary-sources">
-            <summary>Sources</summary>
+            <summary data-portfolio-target={`${record.id}-sources`}>Sources</summary>
             <div className="source-links">{otherLinks.map(sourceLink)}</div>
           </details>
         ) : null}
@@ -75,12 +79,10 @@ function renditionSet(asset: PortfolioMedia) {
 }
 function Picture({
   asset,
-  eager = false,
   decorative = false,
   sizes = "(max-width: 680px) 93vw, 52vw",
 }: {
   asset: PortfolioMedia;
-  eager?: boolean;
   decorative?: boolean;
   sizes?: string;
 }) {
@@ -92,7 +94,7 @@ function Picture({
       alt={decorative ? "" : asset.alt}
       width={asset.width}
       height={asset.height}
-      loading={eager ? "eager" : "lazy"}
+      loading="lazy"
       decoding="async"
       style={{ objectPosition: asset.position }}
     />
@@ -101,36 +103,40 @@ function Picture({
 function Media({
   id,
   slot,
-  kind = "",
-  eager = false,
   sizes,
-  enlargeLabel,
 }: {
   id: string;
   slot: string;
-  kind?: string;
-  eager?: boolean;
   sizes?: string;
-  enlargeLabel?: string;
 }) {
   const asset = mediaById[id];
   if (!asset) return null;
   return (
-    <a
-      className={"zoom-link " + kind}
-      href={asset.file}
-      data-open-media=""
-      data-asset-slot={slot}
-      data-caption={asset.caption}
-      data-credit={asset.credit}
-      data-source={asset.source}
-      aria-label={enlargeLabel ?? "Enlarge image: " + asset.alt}
-    >
-      <Picture asset={asset} eager={eager} sizes={sizes} />
-      <span className="expand-mark" aria-hidden="true">
-        +
-      </span>
-    </a>
+    <div className="media-frame" data-asset-slot={slot}>
+      <Picture asset={asset} sizes={sizes} />
+    </div>
+  );
+}
+
+function ImageCredits() {
+  return (
+    <details className="image-credits">
+      <summary data-portfolio-target="image-credits">Image credits</summary>
+      <dl>
+        {Object.values(mediaById).map(({ id, caption, credit, source }) => (
+          <div key={id}>
+            <dt>{id === "portrait" ? "Portrait" : caption}</dt>
+            <dd>
+              {source ? (
+                <a href={source} data-portfolio-target={`image-credit-${id}`}>
+                  {credit}
+                </a>
+              ) : credit}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </details>
   );
 }
 function RecordImages({ record }: { record: PortfolioRecord }) {
@@ -372,7 +378,11 @@ function PressSection() {
                     ? "Palm Beach Society covered the 2018 STEM Innovation Awards ceremony."
                     : record.description}
                 </p>
-                <a className="plain-link" href={record.links[0].url}>
+                <a
+                  className="plain-link"
+                  href={record.links[0].url}
+                  data-portfolio-target={`${record.id}-source-1`}
+                >
                   {linkLabel} <i className="arrow-ne" aria-hidden="true" />
                 </a>
               </article>
@@ -381,46 +391,6 @@ function PressSection() {
         </div>
       </div>
     </section>
-  );
-}
-function Viewer() {
-  return (
-    <dialog data-viewer="" aria-labelledby="bh-viewer-caption">
-      <div className="viewer-frame">
-        <header>
-          <button type="button" data-back="" aria-label="Previous image">
-            ←
-          </button>
-          <button type="button" data-forward="" aria-label="Next image">
-            →
-          </button>
-          <button type="button" data-magnify="" aria-pressed="false">
-            Zoom
-          </button>
-          <button
-            type="button"
-            className="close"
-            data-close=""
-            aria-label="Close image viewer"
-            autoFocus
-          >
-            Close ×
-          </button>
-        </header>
-        <div className="viewer-stage">
-          <img data-viewer-image="" alt="" />
-        </div>
-        <footer>
-          <p id="bh-viewer-caption" data-viewer-caption="" aria-live="polite">
-            Portfolio photograph
-          </p>
-          <span data-viewer-credit="" />
-          <a data-viewer-source="" hidden>
-            View source
-          </a>
-        </footer>
-      </div>
-    </dialog>
   );
 }
 export default function Portfolio() {
@@ -466,16 +436,7 @@ export default function Portfolio() {
               </div>
             </div>
             <div className="portrait-art">
-              <a
-                className="portrait-window"
-                href={hero.file}
-                data-open-media=""
-                data-asset-slot="01"
-                data-caption={hero.caption}
-                data-credit={hero.credit}
-                data-source={hero.source}
-                aria-label="Enlarge Brett Hannan’s portrait"
-              >
+              <div className="portrait-window" data-asset-slot="01">
                 <img
                   className="cover-portrait"
                   src={hero.file}
@@ -487,7 +448,7 @@ export default function Portfolio() {
                   style={{ objectPosition: hero.position }}
                   fetchPriority="high"
                 />
-              </a>
+              </div>
             </div>
           </div>
         </section>
@@ -525,11 +486,7 @@ export default function Portfolio() {
                       </span>
                     </div>
                     {r.media ? (
-                      <Media
-                        id={r.media}
-                        slot={r.assetSlot}
-                        enlargeLabel={`Enlarge ${r.title} screenshot`}
-                      />
+                      <Media id={r.media} slot={r.assetSlot} />
                     ) : (
                       <p className="guide-title-fallback">{r.title}</p>
                     )}
@@ -583,10 +540,10 @@ export default function Portfolio() {
       </main>
       <footer className="footer">
         <div className="inner">
+          <ImageCredits />
           <a href="#top">Back to top ↑</a>
         </div>
       </footer>
-      <Viewer />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 /** Canonical site constants for metadata, robots, and JSON-LD. */
 export const SITE_URL = "https://www.codewithbrett.com";
 export const SITE_NAME = "Code with Brett";
+export const GA_MEASUREMENT_ID = "G-YWTLFCFMLB";
 export const BRETT_FULL_NAME = "Brett Michael Hannan";
 export const BRETT_PROFILE_UPDATED = "2026-12-05T15:35:12Z";
 export const BRETT_TEACHING_ROLE = "Teacher of AP Computer Science and Advanced Calculus Honors";

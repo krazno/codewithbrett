@@ -1,6 +1,5 @@
 import Script from "next/script";
-
-export const GA_MEASUREMENT_ID = "G-YWTLFCFMLB";
+import { GA_MEASUREMENT_ID } from "../lib/site";
 
 export function GoogleAnalyticsHead() {
   return (

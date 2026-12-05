@@ -228,7 +228,7 @@ html:has(.portfolio-archive:target, .portfolio-archive :target) {
   scroll-margin-block-start: var(--archive-offset);
 }
 
-.bhv2 .portfolio-archive .records > .archive-record:has(> .archive-thumbnail > .zoom-link) {
+.bhv2 .portfolio-archive .records > .archive-record:has(> .archive-thumbnail > .media-frame) {
   --archive-thumb: 4.5rem;
 }
 
@@ -236,7 +236,7 @@ html:has(.portfolio-archive:target, .portfolio-archive :target) {
   padding-block: 1.18rem;
 }
 
-.bhv2 .portfolio-archive .records > .archive-record[data-emphasis="featured"]:has(> .archive-thumbnail > .zoom-link) {
+.bhv2 .portfolio-archive .records > .archive-record[data-emphasis="featured"]:has(> .archive-thumbnail > .media-frame) {
   --archive-thumb: 6.875rem;
 }
 
@@ -253,18 +253,14 @@ html:has(.portfolio-archive:target, .portfolio-archive :target) {
   color: var(--quiet);
 }
 
-.bhv2 .archive-thumbnail > .zoom-link {
+.bhv2 .archive-thumbnail > .media-frame {
   inline-size: 100%;
   aspect-ratio: 3 / 2;
   background: var(--paper);
 }
 
-.bhv2 .archive-thumbnail > .zoom-link img {
+.bhv2 .archive-thumbnail > .media-frame img {
   object-fit: contain;
-}
-
-.bhv2 .archive-thumbnail .expand-mark {
-  display: none;
 }
 
 .bhv2 .archive-record-heading {
@@ -388,8 +384,8 @@ html:has(.portfolio-archive:target, .portfolio-archive :target) {
     block-size: 1rem;
   }
 
-  .bhv2 .portfolio-archive .records > .archive-record:has(> .archive-thumbnail > .zoom-link),
-  .bhv2 .portfolio-archive .records > .archive-record[data-emphasis="featured"]:has(> .archive-thumbnail > .zoom-link) {
+  .bhv2 .portfolio-archive .records > .archive-record:has(> .archive-thumbnail > .media-frame),
+  .bhv2 .portfolio-archive .records > .archive-record[data-emphasis="featured"]:has(> .archive-thumbnail > .media-frame) {
     --archive-thumb: 4rem;
   }
 }
