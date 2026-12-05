@@ -28,9 +28,16 @@ export function setupSchoolStory(root: HTMLElement): () => void {
   let frame = 0;
   let crossedIndex = -1;
   let activeScene: HTMLElement | undefined;
+  const measureReadingLine = () => {
+    const stickyInset = Number.parseFloat(getComputedStyle(stage).top);
+    // Match the pinned frame's top so a new photo doesn't lead the visible role.
+    return stage.getClientRects().length && Number.isFinite(stickyInset)
+      ? stickyInset
+      : window.innerHeight * 0.35;
+  };
+  let readingLine = measureReadingLine();
 
   function synchronize(animate: boolean) {
-    const readingLine = window.innerHeight * 0.35;
     let index = entries.length - 1;
     while (
       index >= 0 && entries[index].step.getBoundingClientRect().top > readingLine
@@ -69,6 +76,7 @@ export function setupSchoolStory(root: HTMLElement): () => void {
   function refresh() {
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
+    readingLine = measureReadingLine();
     synchronize(false);
   }
 
