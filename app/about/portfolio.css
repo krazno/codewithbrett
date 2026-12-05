@@ -160,6 +160,7 @@
 }
 .bhv2 .cover {
   overflow: hidden;
+  overflow: clip;
   position: relative;
   isolation: isolate;
 }
@@ -256,6 +257,7 @@
   display: block;
   aspect-ratio: 4 / 5;
   overflow: hidden;
+  overflow: clip;
   isolation: isolate;
 }
 .bhv2 .portrait-window::before {
