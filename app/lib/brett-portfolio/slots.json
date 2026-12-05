@@ -87,7 +87,7 @@
     "targets": [
       "laser-slides"
     ],
-    "current": "laserDeck",
+    "current": "",
     "kind": "primary",
     "group": "05",
     "recordId": "laser-slides",
@@ -336,7 +336,8 @@
       "13B",
       "13C",
       "13D",
-      "13E"
+      "13E",
+      "13F"
     ]
   },
   "13A": {
@@ -388,6 +389,16 @@
     "kind": "primary",
     "group": "13",
     "recordId": "navitas"
+  },
+  "13F": {
+    "label": "Master’s degree",
+    "targets": [
+      "education-ms"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "13",
+    "recordId": "education-ms"
   },
   "14": {
     "label": "Summer robotics",
@@ -630,7 +641,10 @@
       "18.grant.jrrobotics",
       "18.grant.chancellor",
       "18.grant.centner.8000",
-      "18.grant.centner.6000"
+      "18.grant.centner.6000",
+      "18E",
+      "18F",
+      "18G"
     ]
   },
   "18A": {
@@ -1893,6 +1907,36 @@
     "kind": "alias",
     "group": "18",
     "aliasTo": "18D"
+  },
+  "18E": {
+    "label": "Ceramic and Glass Industry Foundation Kit Grant",
+    "targets": [
+      "grant-ursuline-cgif"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "18",
+    "recordId": "grant-ursuline-cgif"
+  },
+  "18F": {
+    "label": "World of 8 Billion Mini-Grant",
+    "targets": [
+      "grant-ursuline-world-of-8-billion"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "18",
+    "recordId": "grant-ursuline-world-of-8-billion"
+  },
+  "18G": {
+    "label": "Lectrify circuitry supplies",
+    "targets": [
+      "grant-ursuline-lectrify"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "18",
+    "recordId": "grant-ursuline-lectrify"
   },
   "16.honor.coach.2024": {
     "label": "South Florida Coaches of the Year",

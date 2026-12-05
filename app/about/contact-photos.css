@@ -1,0 +1,133 @@
+.bhv2 .contact {
+  position: relative;
+  isolation: isolate;
+}
+
+.bhv2 .contact-photo-backdrop {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--ink);
+}
+
+.bhv2 .contact-photo-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #132d49e6, transparent 49%),
+    linear-gradient(
+      90deg,
+      var(--ink) 12%,
+      #132d49f7 36%,
+      #132d49cb 52%,
+      #132d497a 73%,
+      #132d4959
+    );
+}
+
+.bhv2 .contact-photo-backdrop img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 76%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(90deg, transparent, #000 26%);
+  opacity: 0;
+  transition: opacity 680ms ease;
+}
+
+.bhv2 .contact-photo-backdrop img[data-portrait="true"] {
+  width: min(49%, 650px);
+}
+
+.bhv2 .contact-photo-backdrop img[data-active="true"] {
+  opacity: 1;
+}
+
+.bhv2 .contact > :is(.contact-grid, .contact-photo-controls) {
+  position: relative;
+  z-index: 1;
+}
+
+.bhv2 .contact-photo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-block-start: clamp(20px, 3vw, 32px);
+}
+
+.bhv2 .contact-photo-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid #b6c6d28c;
+  border-radius: 2px;
+  background: #132d49e8;
+  color: var(--paper);
+  font-size: 17px;
+  line-height: 1;
+}
+
+.bhv2 .contact-photo-controls button:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.bhv2 .contact-photo-count {
+  min-width: 47px;
+  color: var(--paper);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.bhv2 .contact-photo-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 681px) {
+  .bhv2 .contact:has(> .contact-photo-backdrop) > .contact-grid {
+    grid-template-columns: minmax(0, min(47vw, 37rem));
+    gap: clamp(15px, 2vw, 23px);
+  }
+}
+
+@media (max-width: 680px) {
+  .bhv2 .contact-photo-backdrop img,
+  .bhv2 .contact-photo-backdrop img[data-portrait="true"] {
+    width: 100%;
+    mask-image: none;
+  }
+
+  .bhv2 .contact-photo-backdrop::after {
+    background: linear-gradient(
+      160deg,
+      #132d49fc 3%,
+      #132d49e8 46%,
+      #132d49b8 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bhv2 .contact-photo-backdrop img {
+    transition: none;
+  }
+}
+
+@media print {
+  .bhv2 :is(.contact-photo-backdrop, .contact-photo-controls) {
+    display: none;
+  }
+}

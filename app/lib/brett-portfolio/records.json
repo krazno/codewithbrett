@@ -194,7 +194,7 @@
     "category": "Schools",
     "title": "UMass Dartmouth",
     "context": "Computer and information science research assistant",
-    "description": "I studied how software combines evidence when information is incomplete. Our iHANDs research paired medical ontologies with an inference system for health decisions.",
+    "description": "I researched AI decision support at UMass Dartmouth. Our iHANDs prototype searched the web and a local medical knowledge base, then combined evidence from sources with different levels of reliability.",
     "date": "2012–2016",
     "location": "North Dartmouth, Massachusetts",
     "status": "",
@@ -205,6 +205,10 @@
       {
         "url": "https://www.proceedings.com/content/024/024112webtoc.pdf#page=19",
         "label": "Find the paper in the proceedings"
+      },
+      {
+        "url": "https://szhang.sites.umassd.edu/research/",
+        "label": "Read the UMass Dartmouth research overview"
       }
     ]
   },
@@ -284,6 +288,25 @@
     "links": []
   },
   {
+    "id": "education-ms",
+    "category": "Education",
+    "title": "M.S. in Software Engineering",
+    "context": "University of Massachusetts Dartmouth",
+    "description": "My graduate AI research focused on intelligent advising and decision support. I was first author on the resulting iHANDs paper.",
+    "date": "2013",
+    "location": "Dartmouth, Massachusetts",
+    "status": "",
+    "art": "UMD",
+    "assetSlot": "13F",
+    "media": "",
+    "links": [
+      {
+        "url": "https://doi.org/10.1109/WI-IAT.2014.180",
+        "label": "Read the iHANDs paper"
+      }
+    ]
+  },
+  {
     "id": "education",
     "category": "Education",
     "title": "University of Massachusetts Dartmouth",
@@ -302,7 +325,7 @@
     "category": "Research",
     "title": "iHANDs: Intelligent Health Advising and Decision-Support Agent",
     "context": "IEEE/WIC/ACM proceedings",
-    "description": "Brett Hannan, Xiaoqin Zhang, and Kristen Sethares co-authored this paper on combining health information for decision support.",
+    "description": "I was first author on this paper with Xiaoqin Zhang and Kristen Sethares. Our AI prototype used electronic health record context to guide its search and combined evidence from the web and a medical knowledge base to support decisions under uncertainty.",
     "date": "2014",
     "location": "Warsaw, Poland",
     "status": "",
@@ -321,6 +344,10 @@
       {
         "url": "https://doi.org/10.1109/WI-IAT.2014.180",
         "label": "Open the paper on IEEE Xplore"
+      },
+      {
+        "url": "https://szhang.sites.umassd.edu/research/",
+        "label": "Read the UMass Dartmouth research overview"
       }
     ]
   },
@@ -351,7 +378,7 @@
     "description": "",
     "date": "January 14–15, 2027 · conference dates",
     "location": "Online",
-    "status": "Accepted session",
+    "status": "",
     "art": "Hi, AI!",
     "assetSlot": "27A",
     "media": "",
@@ -370,7 +397,7 @@
     "description": "",
     "date": "January 20, 2027",
     "location": "Online · 2 p.m. Eastern",
-    "status": "Invited webinar presenter",
+    "status": "",
     "art": "ALA",
     "assetSlot": "27B",
     "media": "",
@@ -389,7 +416,7 @@
     "description": "Brett guides participants through three tests of a mathematical model: units, limiting cases and comparison with a benchmark.",
     "date": "January 22, 2027",
     "location": "Online · 11–11:25 a.m. Eastern",
-    "status": "Scheduled session",
+    "status": "",
     "art": "FSCJ",
     "assetSlot": "27C",
     "media": "",
@@ -408,7 +435,7 @@
     "description": "",
     "date": "January 27–29, 2027 · conference dates",
     "location": "Washington, D.C.",
-    "status": "Accepted workshop",
+    "status": "",
     "art": "NNSP",
     "assetSlot": "27D",
     "media": "",
@@ -427,7 +454,7 @@
     "description": "",
     "date": "February 3–5, 2027 · conference dates",
     "location": "Online",
-    "status": "Accepted session",
+    "status": "",
     "art": "GSOLE",
     "assetSlot": "28A",
     "media": "",
@@ -446,7 +473,7 @@
     "description": "Participants map a choose-your-path story, add a condition and a changing variable, and test a partner’s route.",
     "date": "February 4, 2027",
     "location": "Online · 11:10–11:55 a.m. Mountain",
-    "status": "Scheduled workshop",
+    "status": "",
     "art": "CLiC",
     "assetSlot": "28B",
     "media": "",
@@ -465,7 +492,7 @@
     "description": "Peter Valastro and I will lead a conversation about the thinking students need to own when they use AI.",
     "date": "February 6, 2027",
     "location": "Philadelphia, Pennsylvania · 10–11:30 a.m. Eastern",
-    "status": "Scheduled conversation with Peter Valastro",
+    "status": "",
     "art": "EduCon",
     "assetSlot": "28C",
     "media": "",
@@ -484,7 +511,7 @@
     "description": "",
     "date": "February 9–10, 2027 · conference dates",
     "location": "Online",
-    "status": "Accepted live session",
+    "status": "",
     "art": "NAGC",
     "assetSlot": "28D",
     "media": "",
@@ -503,7 +530,7 @@
     "description": "Practice a peer-support routine that helps students write useful requests and decide what to try next.",
     "date": "March 15, 2027",
     "location": "Online · 10–11:15 a.m. Eastern",
-    "status": "Scheduled session",
+    "status": "",
     "art": "NJECC",
     "assetSlot": "29A",
     "media": "",
@@ -522,7 +549,7 @@
     "description": "",
     "date": "March 16, 2027",
     "location": "Nashville, Tennessee · 12:10–12:30 p.m. Central",
-    "status": "Accepted in-person session, co-authored with Peter Valastro",
+    "status": "",
     "art": "SITE",
     "assetSlot": "29B",
     "media": "",
@@ -541,7 +568,7 @@
     "description": "",
     "date": "March 17, 2027",
     "location": "Nashville, Tennessee · 11:30–11:50 a.m. Central",
-    "status": "Accepted in-person session, co-authored with Peter Valastro",
+    "status": "",
     "art": "SITE",
     "assetSlot": "29C",
     "media": "",
@@ -560,7 +587,7 @@
     "description": "",
     "date": "March 17, 2027",
     "location": "Nashville, Tennessee · 4:15–4:35 p.m. Central",
-    "status": "Accepted in-person session, co-authored with Peter Valastro",
+    "status": "",
     "art": "SITE",
     "assetSlot": "29D",
     "media": "",
@@ -575,11 +602,11 @@
     "id": "cste",
     "category": "Speaking",
     "title": "Making Computational Reasoning Visible Through Test Design in AI-Assisted Programming",
-    "context": "International Conference on Computer Science and Technologies in Education (CSTE) · proposal",
+    "context": "International Conference on Computer Science and Technologies in Education (CSTE)",
     "description": "",
     "date": "April 9–11, 2027 · conference dates",
     "location": "Remote option · conference in Wuhan, China",
-    "status": "Accepted proposal",
+    "status": "",
     "art": "CSTE",
     "assetSlot": "30A",
     "media": "",
@@ -594,11 +621,11 @@
     "id": "cce",
     "category": "Speaking",
     "title": "Make, Test, Explain: Low-Cost Creative Environments for Computational Thinking",
-    "context": "Council for Creative Education Finland International Symposium on Creative Education · proposal",
+    "context": "Council for Creative Education Finland International Symposium on Creative Education",
     "description": "",
     "date": "April 27–28, 2027 · conference dates",
     "location": "Online symposium",
-    "status": "Accepted proposal",
+    "status": "",
     "art": "CCE",
     "assetSlot": "30B",
     "media": "",
@@ -817,6 +844,63 @@
       {
         "url": "https://www.umassd.edu/media/umassdartmouth/profiles/nursing/KristenSetharesCV.pdf#page=25",
         "label": "UMass Dartmouth co-author’s record, p. 25"
+      }
+    ]
+  },
+  {
+    "id": "grant-ursuline-cgif",
+    "category": "Grants",
+    "title": "Ceramic and Glass Industry Foundation Kit Grant",
+    "context": "Ceramic and Glass Industry Foundation",
+    "description": "The Ceramic and Glass Industry Foundation awarded a Materials Science Classroom Kit to Ursuline Academy for Materials Behind the Technology: A Girls’ STEM Pilot. The kit supports hands-on engineering and materials science in BearTech Club.",
+    "date": "October 22, 2026",
+    "location": "",
+    "status": "",
+    "art": "CGIF",
+    "assetSlot": "18E",
+    "media": "",
+    "links": [
+      {
+        "url": "https://foundation.ceramics.org/grants/kit-grants/",
+        "label": "Explore the foundation’s kit grants"
+      }
+    ]
+  },
+  {
+    "id": "grant-ursuline-world-of-8-billion",
+    "category": "Grants",
+    "title": "World of 8 Billion Mini-Grant",
+    "context": "Population Education · Population Connection",
+    "description": "I secured a $500 mini-grant from Population Education for Ursuline Academy’s BearTech Club. The grant funded three reusable iPad recording kits for students’ World of 8 Billion video project.",
+    "date": "October 29, 2026",
+    "location": "",
+    "status": "",
+    "art": "W8B",
+    "assetSlot": "18F",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.worldof8billion.org/grant/",
+        "label": "Explore the World of 8 Billion mini-grant"
+      }
+    ]
+  },
+  {
+    "id": "grant-ursuline-lectrify",
+    "category": "Grants",
+    "title": "Lectrify circuitry supplies",
+    "context": "Imagination Supply Co. · In-kind donation",
+    "description": "Imagination Supply Co., makers of Lectrify, shipped donated circuitry supplies for hands-on electronics activities with Ursuline Academy’s BearTech Club.",
+    "date": "October 26, 2026",
+    "location": "",
+    "status": "",
+    "art": "LECTRIFY",
+    "assetSlot": "18G",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.lectrify.it/pages/for-schools-educators",
+        "label": "Explore Lectrify’s school resources"
       }
     ]
   },
@@ -1421,7 +1505,7 @@
     "status": "",
     "art": "L C A",
     "assetSlot": "05",
-    "media": "laserDeck",
+    "media": "",
     "links": [
       {
         "url": "https://prezi.com/p/edp-hczubgbn/laser-cutter-tgs/",
