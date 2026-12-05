@@ -9,136 +9,156 @@ export function enhancePortfolio(root: HTMLElement) {
   const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s);
   const all = <T extends HTMLElement>(s: string) =>
     Array.from(root.querySelectorAll<T>(s));
-  const input = $<HTMLInputElement>("[data-search]");
   const archive = $<HTMLElement>("#archive");
-  const rows = all<HTMLElement>("[data-index-row]");
-  const groups = all<HTMLDetailsElement>("[data-group]");
-  const count = $<HTMLElement>("[data-count]");
-  const chips = all<HTMLButtonElement>("[data-filter]");
-  const reset = $<HTMLButtonElement>("[data-reset]");
+  const input = archive?.querySelector<HTMLInputElement>("[data-search]");
+  const rows = Array.from(archive?.querySelectorAll<HTMLElement>("[data-index-row]") ?? []);
+  const groups = Array.from(archive?.querySelectorAll<HTMLDetailsElement>("[data-group]") ?? []);
+  const categoryLinks = Array.from(archive?.querySelectorAll<HTMLAnchorElement>("[data-filter]") ?? []);
+  const reset = archive?.querySelector<HTMLButtonElement>("[data-reset]");
+  const count = archive?.querySelector<HTMLElement>("[data-count]");
+  const empty = archive?.querySelector<HTMLElement>("[data-empty]");
   let filter = "All";
-  function normalize(s: string) {
-    return s
-      .normalize("NFKD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase();
-  }
-  function applyFilters(sync: boolean) {
+
+  const normalizeSearch = (text: string) =>
+    text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const archiveSearch = rows.map((row) => ({
+    row,
+    text: normalizeSearch(row.dataset.searchText ?? row.textContent ?? ""),
+  }));
+
+  function applyFilters() {
     if (!input) return;
-    const term = input.value.trim(),
-      words = normalize(term).split(/\s+/).filter(Boolean);
+
+    const words = normalizeSearch(input.value.trim()).split(/\s+/).filter(Boolean);
     let found = 0;
-    rows.forEach((row) => {
-      const include =
+    for (const { row, text } of archiveSearch) {
+      const match =
         (filter === "All" || row.dataset.category === filter) &&
-        words.every((word) =>
-          normalize(row.dataset.searchText ?? row.textContent ?? "").includes(
-            word,
-          ),
-        );
-      row.hidden = !include;
-      if (include) found++;
-    });
-    groups.forEach((group) => {
-      group.hidden = !group.querySelector("[data-index-row]:not([hidden])");
-      if (filter !== "All" || term) group.open = !group.hidden;
-      else group.open = group.dataset.defaultOpen === "true";
-    });
-    chips.forEach((chip) =>
-      chip.setAttribute("aria-pressed", String(chip.dataset.filter === filter)),
-    );
-    if (count)
-      count.textContent = found + (found === 1 ? " record" : " records");
-    const empty = $<HTMLElement>("[data-empty]");
+        words.every((word) => text.includes(word));
+      row.hidden = !match;
+      if (match) found++;
+    }
+
+    const filtering = filter !== "All" || words.length > 0;
+    for (const group of groups) {
+      const matches = group.querySelectorAll("[data-index-row]:not([hidden])").length;
+      group.hidden = matches === 0;
+      group.open = filtering ? matches > 0 : group.dataset.defaultOpen === "true";
+      const total = group.querySelector("[data-total]");
+      if (total) total.textContent = String(matches);
+    }
+
+    for (const link of categoryLinks) {
+      if (link.dataset.filter === filter) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+
+    if (count) count.textContent = found + (found === 1 ? " record" : " records");
     if (empty) empty.hidden = found > 0;
-    if (reset) reset.hidden = !term && filter === "All";
-    if (sync && location.protocol !== "file:") {
-      const url = new URL(location.href);
-      if (term) url.searchParams.set("q", term);
-      else url.searchParams.delete("q");
-      if (filter === "All") url.searchParams.delete("kind");
-      else url.searchParams.set("kind", filter);
-      if (term || filter !== "All") url.hash = "archive";
-      history.replaceState(history.state, "", url);
+    if (reset) reset.hidden = !filtering;
+  }
+
+  function writeFilters(fragment: string, push = false) {
+    if (!input || location.protocol === "file:") return;
+
+    const url = new URL(location.href);
+    const query = input.value.trim();
+    if (query) url.searchParams.set("q", query);
+    else url.searchParams.delete("q");
+    if (filter !== "All") url.searchParams.set("kind", filter);
+    else url.searchParams.delete("kind");
+    url.hash = fragment;
+
+    if (url.href !== location.href) {
+      if (push) history.pushState(history.state, "", url);
+      else history.replaceState(history.state, "", url);
     }
   }
+
+  function revealFragment() {
+    if (!input || !/^#(?:record-|archive-)/.test(location.hash)) return;
+
+    const target = document.getElementById(location.hash.slice(1));
+    const group = target?.closest<HTMLDetailsElement>("details[data-group]");
+    if (!target || !group || !archive?.contains(target)) return;
+
+    if (target.hidden || group.hidden) {
+      input.value = "";
+      filter = "All";
+      applyFilters();
+      writeFilters(location.hash);
+    }
+
+    group.open = true;
+    requestAnimationFrame(() =>
+      target.scrollIntoView({ block: "start", behavior: "instant" }),
+    );
+  }
+
   function readFilters() {
     if (!input) return;
+
     const params = new URL(location.href).searchParams;
+    const kind = params.get("kind");
     input.value = params.get("q") ?? "";
-    filter = chips.some((c) => c.dataset.filter === params.get("kind"))
-      ? params.get("kind")!
-      : "All";
-    applyFilters(false);
+    filter = kind && categoryLinks.some((link) => link.dataset.filter === kind) ? kind : "All";
+    applyFilters();
+    revealFragment();
   }
+
+  function activeGroup() {
+    const fragment = categoryLinks.find((link) => link.dataset.filter === filter)?.hash;
+    return groups.find((group) => "#" + group.id === fragment && !group.hidden);
+  }
+
   if (input && archive) {
-    rows.forEach((row) => (row.dataset.searchText = row.textContent ?? ""));
-    input.addEventListener("input", () => applyFilters(true), options);
-    chips.forEach((chip) =>
-      chip.addEventListener(
-        "click",
-        () => {
-          filter = chip.dataset.filter || "All";
-          applyFilters(true);
-        },
-        options,
-      ),
+    input.addEventListener(
+      "input",
+      () => {
+        applyFilters();
+        const group = activeGroup();
+        writeFilters(group ? "#" + group.id : "#archive");
+      },
+      options,
     );
+
     reset?.addEventListener(
       "click",
       () => {
         input.value = "";
         filter = "All";
-        applyFilters(true);
+        applyFilters();
+        writeFilters("#archive");
         input.focus();
       },
       options,
     );
-    function revealFragment() {
-      if (
-        !location.hash.startsWith("#record-") &&
-        !location.hash.startsWith("#archive-")
-      )
-        return;
-      const target = document.getElementById(location.hash.slice(1));
-      if (!target || !root.contains(target)) return;
-      const parent = target.closest<HTMLDetailsElement>("details[data-group]");
-      if (!parent) return;
-      if (target.hidden || parent.hidden) {
-        input!.value = "";
-        filter = "All";
-        applyFilters(false);
-      }
-      parent.open = true;
-      requestAnimationFrame(() =>
-        target.scrollIntoView({ block: "start", behavior: "instant" }),
+
+    for (const link of [...categoryLinks, ...all<HTMLAnchorElement>("[data-category-jump]")]) {
+      link.addEventListener(
+        "click",
+        (event) => {
+          if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+
+          if (link.dataset.categoryJump) input.value = "";
+          filter = link.dataset.filter ?? link.dataset.categoryJump ?? "All";
+          applyFilters();
+          const group = activeGroup();
+          writeFilters(group ? "#" + group.id : "#archive", true);
+
+          const heading = group?.querySelector("summary") ?? (filter === "All" ? $("#archive-title") : input);
+          heading?.focus({ preventScroll: true });
+          (group ?? archive).scrollIntoView({ block: "start", behavior: "instant" });
+        },
+        options,
       );
     }
-    const restore = () => {
-      readFilters();
-      revealFragment();
-    };
-    restore();
+
+    readFilters();
     window.addEventListener("hashchange", revealFragment, options);
-    window.addEventListener("popstate", restore, options);
+    window.addEventListener("popstate", readFilters, options);
   }
-  all<HTMLAnchorElement>("[data-category-jump]").forEach((link) =>
-    link.addEventListener(
-      "click",
-      (event) => {
-        if (!input) return;
-        event.preventDefault();
-        input.value = "";
-        filter = link.dataset.categoryJump || "All";
-        applyFilters(true);
-        const group = groups.find((g) => !g.hidden);
-        const heading = group?.querySelector("summary");
-        heading?.focus();
-        heading?.scrollIntoView({ block: "start", behavior: "instant" });
-      },
-      options,
-    ),
-  );
   const menu = $<HTMLDetailsElement>(".mobile-menu");
   menu?.querySelectorAll("a").forEach((link) =>
     link.addEventListener(
@@ -297,9 +317,72 @@ export function enhancePortfolio(root: HTMLElement) {
     steps.forEach((step) => observer.observe(step));
     observers.push(observer);
   }
+
+  const cover = $<HTMLElement>(".cover");
+  const portrait = $<HTMLElement>(".portrait-art");
+  const roles = $<HTMLElement>(".cover .roles");
+  const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+  let portraitFrame = 0;
+  if (cover && portrait && roles) {
+    const updatePortrait = () => {
+      portraitFrame = 0;
+      if (!motion.matches) return;
+
+      const mobile = window.innerWidth <= 680;
+      const range = Math.max(
+        1,
+        Math.min(mobile ? 160 : 300, cover.clientHeight * 0.62),
+      );
+      const progress = Math.max(0, Math.min(window.scrollY / range, 1));
+      const lowerEdge = (mobile ? roles : cover).getBoundingClientRect();
+      const boundary = mobile ? lowerEdge.top : lowerEdge.bottom;
+      const clearance = Math.max(
+        0,
+        boundary - portrait.getBoundingClientRect().bottom - 4,
+      );
+      const travel = Math.min(mobile ? 17 : 78, clearance);
+      portrait.style.setProperty("--portrait-progress", String(progress));
+      portrait.style.setProperty("--portrait-drop", `${progress * travel}px`);
+    };
+
+    function queuePortrait() {
+      if (motion.matches && !portraitFrame) {
+        portraitFrame = requestAnimationFrame(updatePortrait);
+      }
+    }
+
+    window.addEventListener("scroll", queuePortrait, {
+      ...options,
+      passive: true,
+    });
+    window.addEventListener("resize", queuePortrait, options);
+    motion.addEventListener("change", queuePortrait, options);
+    queuePortrait();
+  }
+
+  if (motion.matches && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (!isIntersecting) return;
+          target.classList.add("scroll-entered");
+          observer.unobserve(target);
+        });
+      },
+      { rootMargin: "0px 0px 24px 0px" },
+    );
+    all(".chapter-head, #school-title, #contact-title").forEach((heading) =>
+      observer.observe(heading),
+    );
+    observers.push(observer);
+  }
+
   return () => {
     abort.abort();
     observers.forEach((observer) => observer.disconnect());
+    cancelAnimationFrame(portraitFrame);
+    portrait?.style.removeProperty("--portrait-progress");
+    portrait?.style.removeProperty("--portrait-drop");
     if (dialog?.open) dialog.close();
     delete root.dataset.enhanced;
   };

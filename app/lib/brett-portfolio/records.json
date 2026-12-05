@@ -55,10 +55,10 @@
     "id": "ursuline",
     "category": "Schools",
     "title": "Ursuline Academy",
-    "context": "Computer science and mathematics teacher",
-    "description": "At Ursuline Academy in Dedham, Massachusetts, I teach AP Computer Science Principles, AP Computer Science A, and Advanced Calculus Honors.",
+    "context": "Mathematics and Computer Science Teacher",
+    "description": "I teach AP Computer Science Principles, AP Computer Science A, and Advanced Calculus Honors.",
     "date": "",
-    "location": "Dedham, Massachusetts",
+    "location": "",
     "status": "",
     "art": "UA",
     "assetSlot": "08",
@@ -66,7 +66,7 @@
     "links": [
       {
         "url": "https://www.ursulineacademy.net/faculty-staff/brett-hannan/",
-        "label": "View my Ursuline Academy faculty profile"
+        "label": "Explore my faculty profile"
       }
     ],
     "mediaSlots": {
@@ -91,8 +91,8 @@
     "id": "centner",
     "category": "Schools",
     "title": "Centner Academy",
-    "context": "Middle and high school principal, academic dean, and AI educator",
-    "description": "I served as middle and high school principal and academic dean at Centner Academy, an independent Miami school focused on entrepreneurship and hands-on learning. I directed AI and innovation, taught physics, and co-coached FIRST LEGO League with Peter Valastro.",
+    "context": "Middle and High School Principal · Academic Dean · Director of AI & Innovation",
+    "description": "I led academic operations, directed AI and innovation initiatives, and helped set the school’s approach to emerging technologies.",
     "date": "",
     "location": "Miami, Florida",
     "status": "",
@@ -102,7 +102,7 @@
     "links": [
       {
         "url": "https://centneracademy.com/robotics",
-        "label": "See the robotics program"
+        "label": "Explore the robotics program"
       }
     ],
     "mediaSlots": {
@@ -113,8 +113,8 @@
     "id": "greene",
     "category": "Schools",
     "title": "The Greene School",
-    "context": "Founding team member, Director of Technology, and school leader",
-    "description": "As a founding team member at The Greene School, I built learning spaces, hired teachers, and developed the school’s innovation, computer science, and robotics programs. I also served as Chief Innovation Officer and Assistant Head of School. In 2018, I received the Business Visionary Award from the South Florida Science Center and Aquarium for our early-childhood STEM programming.",
+    "context": "Founding Team Member · Director of Technology · Chief Innovation Officer · Assistant Head of School",
+    "description": "I joined the founding team to help launch The Greene School. I built technology infrastructure and learning spaces, hired teachers, and established computer science and robotics programs.",
     "date": "",
     "location": "West Palm Beach, Florida",
     "status": "",
@@ -124,15 +124,15 @@
     "links": [
       {
         "url": "https://www.thegreeneschool.com/about-us",
-        "label": "Read the school history"
+        "label": "Explore the school’s founding story"
       },
       {
         "url": "https://www.prweb.com/releases/the_greene_school_hosts_hour_of_code_for_computer_science_week_with_former_apple_ceo_john_sculley/prweb13923907.htm",
-        "label": "Read about the family Hour of Code"
+        "label": "Discover our Hour of Code with John Sculley"
       },
       {
         "url": "https://southfloridahospitalnews.com/2018/11/21/south-florida-science-center-presents-the-stem-innovation-awards-prizes-awarded-to-those-promoting-science-technology-engineering-and-math-in-palm-beach-county/",
-        "label": "Read the Business Visionary Award coverage"
+        "label": "View the Business Visionary Award recognition"
       }
     ],
     "mediaSlots": {
@@ -143,8 +143,8 @@
     "id": "sage",
     "category": "Schools",
     "title": "The Sage School",
-    "context": "Director of Technology and K–8 Computer Science",
-    "description": "At The Sage School, I developed K–8 computer science curriculum for academically gifted learners and helped put the school’s iSTEAM approach into practice. I built a computational science lab and makerspace, managed campus technology for a community of more than 300, and received a proclamation from the Massachusetts governor.",
+    "context": "Director of Technology · K–8 Computer Science",
+    "description": "I developed a K–8 computer science curriculum for academically gifted learners, built a computational science lab and makerspace, and directed technology operations for a school community of more than 300. I received a proclamation from the Massachusetts governor.",
     "date": "",
     "location": "Foxborough, Massachusetts",
     "status": "",
@@ -154,10 +154,10 @@
     "links": [
       {
         "url": "https://www.wordpress.sageschool.org/2014/08/28/full-steam-ahead-at-sage/",
-        "label": "Read the iSTEAM story"
+        "label": "Explore the iSTEAM initiative"
       },
       {
-        "label": "Related published EV3 slides",
+        "label": "View my LEGO robotics presentation",
         "url": "https://prezi.com/ye2eh4ydvf1u/lego-mindstorms-ev3/"
       }
     ],
@@ -363,7 +363,11 @@
       },
       {
         "url": "https://dblp.org/rec/conf/webi/HannanZS14.html",
-        "label": "Read the publication record"
+        "label": "View the DBLP publication record"
+      },
+      {
+        "url": "https://openalex.org/works/W1966430651",
+        "label": "View the OpenAlex publication record"
       },
       {
         "url": "https://doi.org/10.1109/WI-IAT.2014.180",

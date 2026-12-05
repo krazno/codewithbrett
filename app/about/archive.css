@@ -1,0 +1,372 @@
+html:has(.portfolio-archive:target, .portfolio-archive :target) {
+  scroll-behavior: auto;
+}
+
+.bhv2 .portfolio-archive {
+  --archive-offset: 1.5rem;
+  background: var(--white);
+}
+
+.bhv2 .archive-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 5vw, 4.25rem);
+}
+
+.bhv2 .archive-index {
+  position: sticky;
+  inset-block-start: 1rem;
+  z-index: 2;
+  display: grid;
+  align-content: start;
+  border-inline-start: 1px solid var(--line);
+  background: var(--white);
+}
+
+.bhv2 .archive-index a {
+  display: flex;
+  gap: .65rem;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding: .35rem .75rem;
+  color: var(--quiet);
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bhv2 .archive-index a[aria-current="true"] {
+  border-inline-start: 2px solid var(--rust);
+  padding-inline-start: calc(.75rem - 2px);
+  color: var(--ink);
+}
+
+.bhv2 .archive-index a:hover {
+  text-decoration: underline;
+}
+
+.bhv2 .archive-index a:focus-visible,
+.bhv2 .archive-tools button:focus-visible {
+  outline-offset: -4px;
+}
+
+.bhv2 .portfolio-archive .bh-icon {
+  flex: none;
+}
+
+.bhv2 .archive-list,
+.bhv2 .archive-record-content {
+  min-inline-size: 0;
+}
+
+.bhv2 .archive-tools {
+  display: none;
+}
+
+.bhv2[data-enhanced="true"] .archive-tools {
+  display: block;
+  margin-block-end: 1rem;
+}
+
+.bhv2 .archive-tools label {
+  display: inline-block;
+  margin-block-end: .4rem;
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.bhv2 .archive-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .75rem;
+}
+
+.bhv2 .archive-input {
+  position: relative;
+  flex: 1 1 15rem;
+  max-inline-size: 38rem;
+}
+
+.bhv2 .archive-input > .bh-icon {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: .7rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.bhv2 .archive-input input[type="search"] {
+  inline-size: 100%;
+  min-block-size: 2.875rem;
+  padding: .5rem .75rem .5rem 2.3rem;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.bhv2 .archive-input input::placeholder {
+  color: var(--quiet);
+}
+
+.bhv2 .archive-tools button {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  gap: .38rem;
+  padding-inline: .45rem;
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.bhv2 .archive-tools button:hover {
+  text-decoration: underline;
+}
+
+.bhv2 .archive-count {
+  margin-block-start: .6rem;
+  color: var(--quiet);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bhv2 .archive-empty {
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
+  color: var(--quiet);
+}
+
+.bhv2 .portfolio-archive .archive-group {
+  border-block-start: 1px solid var(--line);
+  scroll-margin-block-start: var(--archive-offset);
+}
+
+.bhv2 .portfolio-archive .archive-group:last-of-type {
+  border-block-end: 1px solid var(--line);
+}
+
+.bhv2 .portfolio-archive .archive-group > summary {
+  display: block;
+  padding: .85rem .15rem;
+  list-style: none;
+}
+
+.bhv2 .portfolio-archive .archive-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.bhv2 .portfolio-archive .archive-group > summary h3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: .65rem;
+  color: var(--ink);
+  font-size: clamp(1.08rem, 2vw, 1.4rem);
+  line-height: 1.35;
+}
+
+.bhv2 .portfolio-archive .archive-group .total {
+  margin: 0;
+  color: var(--quiet);
+  font: 600 .8125rem / 1.4 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.bhv2 .portfolio-archive .records {
+  list-style: none;
+}
+
+.bhv2 .archive-disclosure-icon {
+  color: var(--quiet);
+}
+
+.bhv2 .archive-group[open] > summary .archive-disclosure-icon {
+  transform: rotate(180deg);
+}
+
+.bhv2 .portfolio-archive .records > .archive-record {
+  --archive-thumb: 1.75rem;
+  display: grid;
+  grid-template-columns: var(--archive-thumb) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(.55rem, 2vw, 1.15rem);
+  padding-block: .85rem;
+  border-block-start: 1px solid var(--line);
+  scroll-margin-block-start: var(--archive-offset);
+}
+
+.bhv2 .portfolio-archive .records > .archive-record:has(> .archive-thumbnail > .zoom-link) {
+  --archive-thumb: 4.5rem;
+}
+
+.bhv2 .portfolio-archive .records > .archive-record[data-emphasis="featured"] {
+  padding-block: 1.18rem;
+}
+
+.bhv2 .portfolio-archive .records > .archive-record[data-emphasis="featured"]:has(> .archive-thumbnail > .zoom-link) {
+  --archive-thumb: 6.875rem;
+}
+
+.bhv2 .portfolio-archive .records > .archive-record[data-emphasis="historical"]:not(:has(> .archive-thumbnail)) {
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: .65rem;
+}
+
+.bhv2 .archive-thumbnail {
+  display: grid;
+  justify-items: start;
+  min-inline-size: 0;
+  padding-block-start: .14rem;
+  color: var(--quiet);
+}
+
+.bhv2 .archive-thumbnail > .zoom-link {
+  inline-size: 100%;
+  aspect-ratio: 3 / 2;
+  background: var(--paper);
+}
+
+.bhv2 .archive-thumbnail > .zoom-link img {
+  object-fit: contain;
+}
+
+.bhv2 .archive-thumbnail .expand-mark {
+  display: none;
+}
+
+.bhv2 .archive-record-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 12rem);
+  align-items: baseline;
+  gap: .1rem .65rem;
+}
+
+.bhv2 .archive-record-heading:not(:has(.archive-date)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.bhv2 .archive-record-heading h4 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.bhv2 .archive-record-heading h4 a {
+  text-decoration: none;
+}
+
+.bhv2 .archive-record-heading h4 a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.bhv2 .archive-record[data-emphasis="featured"] h4 {
+  font-size: clamp(1rem, 2.15vw, 1.25rem);
+}
+
+.bhv2 .archive-record[data-emphasis="historical"] h4 {
+  font-size: .94rem;
+}
+
+.bhv2 .portfolio-archive .archive-record .archive-date,
+.bhv2 .portfolio-archive .archive-record .archive-context,
+.bhv2 .portfolio-archive .archive-record .record-status {
+  color: var(--quiet);
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+.bhv2 .archive-date {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.bhv2 .archive-context,
+.bhv2 .archive-record .record-status {
+  margin-block-start: .18rem;
+}
+
+.bhv2 .archive-record .archive-description {
+  margin-block-start: .35rem;
+  line-height: 1.45;
+}
+
+.bhv2 .archive-record .source-links {
+  row-gap: .2rem;
+}
+
+.bhv2 .archive-record .source-links a {
+  display: inline;
+  overflow-wrap: anywhere;
+}
+
+.bhv2 .archive-record .source-links a .arrow-ne {
+  margin-inline-start: .38rem;
+}
+
+@media (max-width: 760px) {
+  .bhv2 .portfolio-archive {
+    --archive-offset: 4.5rem;
+  }
+
+  .bhv2 .archive-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .9rem;
+  }
+
+  .bhv2 .archive-index {
+    inset-block-start: 0;
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding-block: .15rem;
+    border-inline-start: 0;
+    border-block: 1px solid var(--line);
+  }
+
+  .bhv2 .archive-index a {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .bhv2 .archive-index a[aria-current="true"] {
+    border-inline-start: 0;
+    border-block-end: 2px solid var(--rust);
+    padding-inline-start: .75rem;
+  }
+
+  .bhv2 .archive-index .bh-icon {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  .bhv2 .portfolio-archive .records > .archive-record:has(> .archive-thumbnail > .zoom-link),
+  .bhv2 .portfolio-archive .records > .archive-record[data-emphasis="featured"]:has(> .archive-thumbnail > .zoom-link) {
+    --archive-thumb: 4rem;
+  }
+
+  .bhv2 .archive-record-heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bhv2 .archive-date {
+    text-align: start;
+  }
+}
+
+@media print {
+  .bhv2 .archive-index,
+  .bhv2 .archive-tools {
+    display: none !important;
+  }
+
+  .bhv2 .archive-layout {
+    display: block;
+  }
+}
