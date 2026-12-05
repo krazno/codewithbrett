@@ -1,0 +1,1907 @@
+{
+  "01": {
+    "label": "Solo professional portrait",
+    "targets": [],
+    "current": "portrait",
+    "kind": "standalone",
+    "group": "01",
+    "subslots": []
+  },
+  "02": {
+    "label": "Professional work photograph",
+    "targets": [],
+    "current": "",
+    "kind": "standalone",
+    "group": "02",
+    "subslots": []
+  },
+  "03": {
+    "label": "FIRST session primary image",
+    "targets": [
+      "event-first-2025"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "03",
+    "recordId": "event-first-2025",
+    "subslots": [
+      "03A",
+      "03B",
+      "03C",
+      "03D"
+    ]
+  },
+  "03A": {
+    "label": "CAD drawing",
+    "targets": [
+      "event-first-2025"
+    ],
+    "current": "",
+    "kind": "detail",
+    "group": "03",
+    "recordId": "event-first-2025"
+  },
+  "03B": {
+    "label": "Owned session title slide or program",
+    "targets": [
+      "event-first-2025"
+    ],
+    "current": "",
+    "kind": "detail",
+    "group": "03",
+    "recordId": "event-first-2025"
+  },
+  "03C": {
+    "label": "Physical LEGO mechanism",
+    "targets": [
+      "event-first-2025"
+    ],
+    "current": "",
+    "kind": "detail",
+    "group": "03",
+    "recordId": "event-first-2025"
+  },
+  "03D": {
+    "label": "Scratch program for the same mechanism",
+    "targets": [
+      "event-first-2025"
+    ],
+    "current": "",
+    "kind": "detail",
+    "group": "03",
+    "recordId": "event-first-2025"
+  },
+  "04": {
+    "label": "Software engineering / RBS reporting diagram",
+    "targets": [
+      "rbs"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "04",
+    "recordId": "rbs",
+    "subslots": []
+  },
+  "05": {
+    "label": "Laser-cutting presentation cover",
+    "targets": [
+      "laser-slides"
+    ],
+    "current": "laserDeck",
+    "kind": "primary",
+    "group": "05",
+    "recordId": "laser-slides",
+    "subslots": []
+  },
+  "06": {
+    "label": "Farm Guide interface",
+    "targets": [
+      "farm-guide"
+    ],
+    "current": "farmScreen",
+    "kind": "primary",
+    "group": "06",
+    "recordId": "farm-guide",
+    "subslots": [
+      "06A",
+      "06B"
+    ]
+  },
+  "06A": {
+    "label": "Farm Guide interface",
+    "targets": [
+      "farm-guide"
+    ],
+    "current": "farmScreen",
+    "kind": "alias",
+    "group": "06",
+    "aliasTo": "06"
+  },
+  "06B": {
+    "label": "Identified farm landscape",
+    "targets": [
+      "farm-guide"
+    ],
+    "current": "farm",
+    "kind": "detail",
+    "group": "06",
+    "recordId": "farm-guide"
+  },
+  "07": {
+    "label": "Swimming guide interface",
+    "targets": [
+      "swim-guide"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "07",
+    "recordId": "swim-guide",
+    "subslots": [
+      "07A",
+      "07B"
+    ]
+  },
+  "07A": {
+    "label": "Swimming guide interface",
+    "targets": [
+      "swim-guide"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "07",
+    "aliasTo": "07"
+  },
+  "07B": {
+    "label": "Identified swimming site",
+    "targets": [
+      "swim-guide"
+    ],
+    "current": "swimming",
+    "kind": "detail",
+    "group": "07",
+    "recordId": "swim-guide"
+  },
+  "08": {
+    "label": "Ursuline Academy",
+    "targets": [
+      "ursuline"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "08",
+    "recordId": "ursuline",
+    "subslots": []
+  },
+  "09": {
+    "label": "Centner Academy",
+    "targets": [
+      "centner"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "09",
+    "recordId": "centner",
+    "subslots": [
+      "09A",
+      "09B",
+      "09C"
+    ]
+  },
+  "09A": {
+    "label": "LEGO headquarters visit",
+    "targets": [
+      "press-centner-lego-2023"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "09",
+    "recordId": "press-centner-lego-2023"
+  },
+  "09B": {
+    "label": "Centner hosted robotics tournament",
+    "targets": [
+      "press-centner-host"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "09",
+    "recordId": "press-centner-host"
+  },
+  "09C": {
+    "label": "Mighty Bees Core Values award",
+    "targets": [
+      "press-centner-values-2024"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "09",
+    "recordId": "press-centner-values-2024"
+  },
+  "10": {
+    "label": "Greene leadership",
+    "targets": [
+      "greene"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "10",
+    "recordId": "greene",
+    "subslots": [
+      "10B"
+    ]
+  },
+  "10B": {
+    "label": "2016 family Hour of Code",
+    "targets": [
+      "event-hour-2016"
+    ],
+    "current": "",
+    "kind": "detail",
+    "group": "10",
+    "recordId": "event-hour-2016"
+  },
+  "11": {
+    "label": "The Sage School",
+    "targets": [
+      "sage"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "11",
+    "recordId": "sage",
+    "subslots": [
+      "11B",
+      "11C",
+      "11D"
+    ]
+  },
+  "11B": {
+    "label": "Sage iSTEAM program",
+    "targets": [
+      "sage"
+    ],
+    "current": "",
+    "kind": "detail",
+    "group": "11",
+    "recordId": "sage"
+  },
+  "11C": {
+    "label": "Sage Hour of Code",
+    "targets": [
+      "press-sage-2015"
+    ],
+    "current": "",
+    "kind": "detail",
+    "group": "11",
+    "recordId": "press-sage-2015"
+  },
+  "11D": {
+    "label": "Wheaton STEAM expo",
+    "targets": [
+      "press-sage-expo-2016"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "11",
+    "recordId": "press-sage-expo-2016"
+  },
+  "12": {
+    "label": "Early engineering roles",
+    "targets": [],
+    "current": "",
+    "kind": "group",
+    "subslots": [
+      "12A",
+      "12B",
+      "12C"
+    ]
+  },
+  "12A": {
+    "label": "Highway Sustainability Research Center",
+    "targets": [
+      "hsrc"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "12",
+    "recordId": "hsrc"
+  },
+  "12B": {
+    "label": "Software engineering / RBS reporting diagram",
+    "targets": [
+      "rbs"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "12",
+    "aliasTo": "04"
+  },
+  "12C": {
+    "label": "Naval Undersea Warfare Center",
+    "targets": [
+      "nuwc"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "12",
+    "recordId": "nuwc"
+  },
+  "13": {
+    "label": "Education and university work",
+    "targets": [],
+    "current": "",
+    "kind": "group",
+    "subslots": [
+      "13A",
+      "13B",
+      "13C",
+      "13D",
+      "13E"
+    ]
+  },
+  "13A": {
+    "label": "University degree",
+    "targets": [
+      "education"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "13",
+    "recordId": "education"
+  },
+  "13B": {
+    "label": "University research",
+    "targets": [
+      "research"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "13",
+    "recordId": "research"
+  },
+  "13C": {
+    "label": "Lab instruction",
+    "targets": [
+      "lab"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "13",
+    "recordId": "lab"
+  },
+  "13D": {
+    "label": "Admissions tour system",
+    "targets": [
+      "admissions"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "13",
+    "recordId": "admissions"
+  },
+  "13E": {
+    "label": "Navitas",
+    "targets": [
+      "navitas"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "13",
+    "recordId": "navitas"
+  },
+  "14": {
+    "label": "Summer robotics",
+    "targets": [],
+    "current": "",
+    "kind": "group",
+    "subslots": [
+      "14A",
+      "14B"
+    ]
+  },
+  "14A": {
+    "label": "Fall River summer robotics",
+    "targets": [
+      "fallriver"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "14",
+    "recordId": "fallriver"
+  },
+  "14B": {
+    "label": "North Dartmouth computer science camp",
+    "targets": [
+      "camp"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "14",
+    "recordId": "camp"
+  },
+  "15": {
+    "label": "2014 iHANDs proceedings paper",
+    "targets": [
+      "ihands"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "15",
+    "recordId": "ihands",
+    "subslots": [
+      "15B",
+      "15C"
+    ]
+  },
+  "15B": {
+    "label": "2020 third-party research citation",
+    "targets": [],
+    "current": "",
+    "kind": "editorial",
+    "group": "15",
+    "recordId": "research-citation-2020"
+  },
+  "15C": {
+    "label": "Curai patent reference",
+    "targets": [
+      "curai-patent"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "15",
+    "recordId": "curai-patent"
+  },
+  "16": {
+    "label": "Awards",
+    "targets": [],
+    "current": "",
+    "kind": "group",
+    "subslots": [
+      "16A",
+      "16B",
+      "16C",
+      "16.honor.visionary",
+      "16.honor.makey",
+      "16.honor.coach.2024"
+    ]
+  },
+  "16A": {
+    "label": "Business Visionary Award",
+    "targets": [
+      "business"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "16",
+    "recordId": "business"
+  },
+  "16B": {
+    "label": "South Florida Coaches of the Year",
+    "targets": [
+      "first-award"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "16",
+    "recordId": "first-award"
+  },
+  "16C": {
+    "label": "Early coaching honor",
+    "targets": [],
+    "current": "",
+    "kind": "editorial",
+    "group": "16",
+    "recordId": "honor-fll-early"
+  },
+  "17": {
+    "label": "Ambassadors, learning and service",
+    "targets": [],
+    "current": "",
+    "kind": "group",
+    "subslots": [
+      "17A",
+      "17B",
+      "17C",
+      "17D",
+      "17E",
+      "17F",
+      "17G",
+      "17H",
+      "17I",
+      "17J",
+      "17.honor.apple",
+      "17.honor.volunteer",
+      "17.honor.google",
+      "17.honor.skype",
+      "17.honor.codeorg",
+      "17.honor.iste"
+    ]
+  },
+  "17A": {
+    "label": "Makey Makey",
+    "targets": [
+      "makey"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "17",
+    "recordId": "makey"
+  },
+  "17B": {
+    "label": "Amazon Future Engineer",
+    "targets": [
+      "amazon"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "17",
+    "recordId": "amazon"
+  },
+  "17C": {
+    "label": "MagicSchool",
+    "targets": [
+      "magicschool"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "17",
+    "recordId": "magicschool"
+  },
+  "17D": {
+    "label": "Apple",
+    "targets": [
+      "honor-apple"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "17",
+    "recordId": "honor-apple"
+  },
+  "17E": {
+    "label": "Google for Education",
+    "targets": [
+      "honor-google"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "17",
+    "recordId": "honor-google"
+  },
+  "17F": {
+    "label": "Skype in the Classroom",
+    "targets": [
+      "honor-skype"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "17",
+    "recordId": "honor-skype"
+  },
+  "17G": {
+    "label": "Code.org CS Discoveries",
+    "targets": [
+      "honor-codeorg"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "17",
+    "recordId": "honor-codeorg"
+  },
+  "17H": {
+    "label": "ISTE",
+    "targets": [
+      "honor-iste"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "17",
+    "recordId": "honor-iste"
+  },
+  "17I": {
+    "label": "Robotics volunteer service",
+    "targets": [
+      "honor-volunteer"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "17",
+    "recordId": "honor-volunteer"
+  },
+  "17J": {
+    "label": "LEGO Education",
+    "targets": [
+      "lego"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "17",
+    "recordId": "lego"
+  },
+  "18": {
+    "label": "Grants",
+    "targets": [],
+    "current": "",
+    "kind": "group",
+    "subslots": [
+      "18A",
+      "18B",
+      "18C",
+      "18D",
+      "18.grant.jrrobotics",
+      "18.grant.chancellor",
+      "18.grant.centner.8000",
+      "18.grant.centner.6000"
+    ]
+  },
+  "18A": {
+    "label": "iHANDs project funding",
+    "targets": [
+      "grant-chancellor"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "18",
+    "recordId": "grant-chancellor"
+  },
+  "18B": {
+    "label": "Centner $8,000 grant",
+    "targets": [
+      "grant-centner-8000"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "18",
+    "recordId": "grant-centner-8000"
+  },
+  "18C": {
+    "label": "JrRobotics materials",
+    "targets": [
+      "grant-jrrobotics"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "18",
+    "recordId": "grant-jrrobotics"
+  },
+  "18D": {
+    "label": "Centner $6,000 funding",
+    "targets": [
+      "grant-centner-6000"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "18",
+    "recordId": "grant-centner-6000"
+  },
+  "19": {
+    "label": "News coverage",
+    "targets": [],
+    "current": "",
+    "kind": "group",
+    "subslots": [
+      "19A",
+      "19B",
+      "19B-WPBF",
+      "19C",
+      "19D",
+      "19E",
+      "19F",
+      "19G",
+      "19G-WPTV",
+      "19H",
+      "19I",
+      "19.press.stem.2018",
+      "19.press.vr.2017",
+      "19.press.facebook.2016",
+      "19.press.hour.2016",
+      "19.press.sage.2015",
+      "19.press.umass.2013"
+    ]
+  },
+  "19A": {
+    "label": "WPBF online-learning interview",
+    "targets": [
+      "interview"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "19",
+    "recordId": "interview"
+  },
+  "19B": {
+    "label": "Palm Beach Post VR coverage",
+    "targets": [
+      "press-vr-2017"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "19",
+    "recordId": "press-vr-2017"
+  },
+  "19B-WPBF": {
+    "label": "WPBF HoloLens report",
+    "targets": [
+      "media-newtech"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "19",
+    "recordId": "media-newtech"
+  },
+  "19C": {
+    "label": "Greene family coding / Sculley",
+    "targets": [
+      "press-hour-2016"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "19",
+    "recordId": "press-hour-2016"
+  },
+  "19D": {
+    "label": "STEM award reporting",
+    "targets": [
+      "press-stem-2018"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "19",
+    "recordId": "press-stem-2018"
+  },
+  "19E": {
+    "label": "Sage Hour of Code",
+    "targets": [
+      "press-sage-2015"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "19",
+    "recordId": "press-sage-2015"
+  },
+  "19F": {
+    "label": "UMass inauguration exhibit",
+    "targets": [
+      "press-umass-2013"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "19",
+    "recordId": "press-umass-2013"
+  },
+  "19G": {
+    "label": "Greene founding story",
+    "targets": [
+      "press-facebook-2016"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "19",
+    "recordId": "press-facebook-2016"
+  },
+  "19G-WPTV": {
+    "label": "Greene opening report",
+    "targets": [
+      "press-greene-opening-2016"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "19",
+    "recordId": "press-greene-opening-2016"
+  },
+  "19H": {
+    "label": "Greene 2019 regional robotics",
+    "targets": [
+      "press-greene-robotics-2019"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "19",
+    "recordId": "press-greene-robotics-2019"
+  },
+  "19I": {
+    "label": "First Annual Makers Night press clipping",
+    "targets": [],
+    "current": "",
+    "kind": "editorial",
+    "group": "19",
+    "recordId": "press-makers-april"
+  },
+  "20": {
+    "label": "Professional media source links",
+    "targets": [],
+    "current": "",
+    "kind": "group",
+    "subslots": [
+      "20A",
+      "20B",
+      "20C",
+      "20D",
+      "20E",
+      "20F",
+      "20G",
+      "20H",
+      "20I",
+      "20.sqlSlides",
+      "20.broadbandSlides",
+      "20.engineeringSlide",
+      "20.newtech"
+    ]
+  },
+  "20A": {
+    "label": "Work at Centner Academy",
+    "targets": [],
+    "current": "",
+    "kind": "reference",
+    "group": "20",
+    "recordId": "centner-video"
+  },
+  "20B": {
+    "label": "Computer Science Week",
+    "targets": [],
+    "current": "",
+    "kind": "reference",
+    "group": "20",
+    "recordId": "cs-video"
+  },
+  "20C": {
+    "label": "Musical Playground",
+    "targets": [],
+    "current": "",
+    "kind": "reference",
+    "group": "20",
+    "recordId": "music-video"
+  },
+  "20D": {
+    "label": "Grade 8 Java PayCheck",
+    "targets": [],
+    "current": "",
+    "kind": "reference",
+    "group": "20",
+    "recordId": "video-grade8-java"
+  },
+  "20E": {
+    "label": "School photo archive",
+    "targets": [],
+    "current": "",
+    "kind": "reference",
+    "group": "20",
+    "recordId": "media-flickrArchive"
+  },
+  "20F": {
+    "label": "Laser-cutting deck",
+    "targets": [],
+    "current": "",
+    "kind": "reference",
+    "group": "20",
+    "recordId": "laser-slides"
+  },
+  "20G": {
+    "label": "Makey Makey deck on ambassador record",
+    "targets": [],
+    "current": "",
+    "kind": "reference",
+    "group": "20",
+    "recordId": "makey"
+  },
+  "20H": {
+    "label": "LEGO EV3 deck on Sage record",
+    "targets": [],
+    "current": "",
+    "kind": "reference",
+    "group": "20",
+    "recordId": "sage"
+  },
+  "20I": {
+    "label": "What Is an Algorithm?",
+    "targets": [],
+    "current": "",
+    "kind": "reference",
+    "group": "20",
+    "recordId": "algorithm-slides"
+  },
+  "20.sqlSlides": {
+    "label": "SQL deck",
+    "targets": [],
+    "current": "",
+    "kind": "reference",
+    "group": "20",
+    "recordId": "media-sqlSlides"
+  },
+  "20.broadbandSlides": {
+    "label": "Broadband deck",
+    "targets": [],
+    "current": "",
+    "kind": "reference",
+    "group": "20",
+    "recordId": "media-broadbandSlides"
+  },
+  "20.engineeringSlide": {
+    "label": "Engineering deck",
+    "targets": [],
+    "current": "",
+    "kind": "reference",
+    "group": "20",
+    "recordId": "media-engineeringSlide"
+  },
+  "20.newtech": {
+    "label": "HoloLens broadcast",
+    "targets": [],
+    "current": "",
+    "kind": "reference",
+    "group": "20",
+    "recordId": "media-newtech"
+  },
+  "21": {
+    "label": "University research meetings",
+    "targets": [],
+    "current": "",
+    "kind": "group",
+    "subslots": [
+      "21A",
+      "21B",
+      "21C",
+      "216",
+      "217"
+    ]
+  },
+  "21A": {
+    "label": "Sigma Xi research poster",
+    "targets": [
+      "academic-event-7"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "21",
+    "recordId": "academic-event-7"
+  },
+  "21B": {
+    "label": "Atlanta Web Intelligence research",
+    "targets": [
+      "academic-event-6"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "21",
+    "recordId": "academic-event-6"
+  },
+  "21C": {
+    "label": "Warsaw proceedings",
+    "targets": [
+      "ihands"
+    ],
+    "current": "",
+    "kind": "detail",
+    "group": "21",
+    "recordId": "ihands"
+  },
+  "22": {
+    "label": "Scratch@MIT and FCIS",
+    "targets": [],
+    "current": "",
+    "kind": "group",
+    "subslots": [
+      "22A",
+      "22B",
+      "22C",
+      "22.event-fcis-2018",
+      "22.event-fcis-2019",
+      "22.event-scratch-2018"
+    ]
+  },
+  "22A": {
+    "label": "Scratch@MIT poster",
+    "targets": [
+      "event-scratch-2018"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "22",
+    "recordId": "event-scratch-2018"
+  },
+  "22B": {
+    "label": "FCIS Jacksonville",
+    "targets": [
+      "event-fcis-2018"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "22",
+    "recordId": "event-fcis-2018"
+  },
+  "22C": {
+    "label": "FCIS Orlando",
+    "targets": [
+      "event-fcis-2019"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "22",
+    "recordId": "event-fcis-2019"
+  },
+  "23": {
+    "label": "Earlier professional events",
+    "targets": [],
+    "current": "",
+    "kind": "group",
+    "subslots": [
+      "23A",
+      "23B",
+      "23C",
+      "23E",
+      "23F",
+      "23G",
+      "23H",
+      "23I",
+      "23J",
+      "23D-2013",
+      "23D-2014",
+      "23D-2016",
+      "23D-2017",
+      "23D-2018",
+      "23.event.makers.2016",
+      "23.event.iste.2017",
+      "23.event.fetc.2016",
+      "23.event.hour.2013",
+      "23.event.hour.2014",
+      "23.event.hour.2016",
+      "23.event.hour.2017",
+      "23.event.hour.2018",
+      "23.event.fll.2017",
+      "23.event.masscue",
+      "23.event.newton",
+      "23.event.nuvu",
+      "23.event.marketing",
+      "23.event.maker.faire"
+    ]
+  },
+  "23A": {
+    "label": "Maker Night",
+    "targets": [
+      "event-makers-2016"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "23",
+    "recordId": "event-makers-2016"
+  },
+  "23B": {
+    "label": "ISTE Conference",
+    "targets": [
+      "event-iste-2017"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "23",
+    "recordId": "event-iste-2017"
+  },
+  "23C": {
+    "label": "Florida education technology conference",
+    "targets": [
+      "event-fetc-2016"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "23",
+    "recordId": "event-fetc-2016"
+  },
+  "23E": {
+    "label": "FIRST LEGO League tournament",
+    "targets": [
+      "event-fll-2017"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "23",
+    "recordId": "event-fll-2017"
+  },
+  "23F": {
+    "label": "MassCUE",
+    "targets": [
+      "event-masscue"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "23",
+    "recordId": "event-masscue"
+  },
+  "23G": {
+    "label": "Newton workshop",
+    "targets": [
+      "event-newton"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "23",
+    "recordId": "event-newton"
+  },
+  "23H": {
+    "label": "NuVu workshop",
+    "targets": [
+      "event-nuvu"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "23",
+    "recordId": "event-nuvu"
+  },
+  "23I": {
+    "label": "Digital marketing conference",
+    "targets": [
+      "event-marketing"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "23",
+    "recordId": "event-marketing"
+  },
+  "23J": {
+    "label": "World Maker Faire New York",
+    "targets": [
+      "event-maker-faire"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "23",
+    "recordId": "event-maker-faire"
+  },
+  "23D-2013": {
+    "label": "2013 Hour of Code",
+    "targets": [
+      "event-hour-2013"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "23",
+    "recordId": "event-hour-2013"
+  },
+  "23D-2014": {
+    "label": "2014 Hour of Code",
+    "targets": [
+      "event-hour-2014"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "23",
+    "recordId": "event-hour-2014"
+  },
+  "23D-2016": {
+    "label": "2016 Hour of Code",
+    "targets": [
+      "event-hour-2016"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "23",
+    "recordId": "event-hour-2016"
+  },
+  "23D-2017": {
+    "label": "2017 Hour of Code",
+    "targets": [
+      "event-hour-2017"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "23",
+    "recordId": "event-hour-2017"
+  },
+  "23D-2018": {
+    "label": "2018 Hour of Code",
+    "targets": [
+      "event-hour-2018"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "23",
+    "recordId": "event-hour-2018"
+  },
+  "23D": {
+    "label": "Choose the Hour of Code year",
+    "targets": [],
+    "current": "",
+    "kind": "group",
+    "group": "23",
+    "subslots": [
+      "23D-2013",
+      "23D-2014",
+      "23D-2016",
+      "23D-2017",
+      "23D-2018"
+    ]
+  },
+  "24": {
+    "label": "NASA and computational science",
+    "targets": [],
+    "current": "",
+    "kind": "group",
+    "subslots": [
+      "24A",
+      "24B",
+      "24.event-nasa",
+      "24.event-amf"
+    ]
+  },
+  "24A": {
+    "label": "NASA education / Kennedy Space Center",
+    "targets": [
+      "event-nasa"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "24",
+    "recordId": "event-nasa"
+  },
+  "24B": {
+    "label": "Astronauts Memorial Foundation",
+    "targets": [
+      "event-amf"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "24",
+    "recordId": "event-amf"
+  },
+  "25": {
+    "label": "Seattle and Houston",
+    "targets": [],
+    "current": "",
+    "kind": "group",
+    "subslots": [
+      "25A",
+      "25B"
+    ]
+  },
+  "25A": {
+    "label": "Seattle cohort kickoff",
+    "targets": [
+      "amazon"
+    ],
+    "current": "",
+    "kind": "detail",
+    "group": "25",
+    "recordId": "amazon"
+  },
+  "25B": {
+    "label": "Houston FIRST Championship",
+    "targets": [
+      "event-first-2025"
+    ],
+    "current": "",
+    "kind": "detail",
+    "group": "25",
+    "recordId": "event-first-2025"
+  },
+  "26": {
+    "label": "Professional teaching resources",
+    "targets": [],
+    "current": "",
+    "kind": "group",
+    "subslots": [
+      "26A",
+      "26B",
+      "26C",
+      "26D",
+      "26E"
+    ]
+  },
+  "26A": {
+    "label": "Classroom portal",
+    "targets": [],
+    "current": "",
+    "kind": "reference",
+    "group": "26"
+  },
+  "26B": {
+    "label": "Equipment",
+    "targets": [],
+    "current": "",
+    "kind": "reference",
+    "group": "26"
+  },
+  "26C": {
+    "label": "Physical computing controller",
+    "targets": [],
+    "current": "",
+    "kind": "reference",
+    "group": "26"
+  },
+  "26D": {
+    "label": "Teaching resource",
+    "targets": [],
+    "current": "",
+    "kind": "reference",
+    "group": "26"
+  },
+  "26E": {
+    "label": "Prototype",
+    "targets": [],
+    "current": "",
+    "kind": "reference",
+    "group": "26"
+  },
+  "27": {
+    "label": "January 2027 sessions",
+    "targets": [],
+    "current": "",
+    "kind": "group",
+    "subslots": [
+      "27A",
+      "27B",
+      "27C",
+      "27D"
+    ]
+  },
+  "27A": {
+    "label": "Hi, AI!",
+    "targets": [
+      "hiai"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "27",
+    "recordId": "hiai"
+  },
+  "27B": {
+    "label": "ALA Core",
+    "targets": [
+      "ala"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "27",
+    "recordId": "ala"
+  },
+  "27C": {
+    "label": "FSCJ",
+    "targets": [
+      "fscj"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "27",
+    "recordId": "fscj"
+  },
+  "27D": {
+    "label": "National Network of Schools in Partnership",
+    "targets": [
+      "nnsp"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "27",
+    "recordId": "nnsp"
+  },
+  "28": {
+    "label": "February 2027 sessions",
+    "targets": [],
+    "current": "",
+    "kind": "group",
+    "subslots": [
+      "28A",
+      "28B",
+      "28C",
+      "28D"
+    ]
+  },
+  "28A": {
+    "label": "GSOLE",
+    "targets": [
+      "gsole"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "28",
+    "recordId": "gsole"
+  },
+  "28B": {
+    "label": "Colorado Library Consortium",
+    "targets": [
+      "clic"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "28",
+    "recordId": "clic"
+  },
+  "28C": {
+    "label": "EduCon",
+    "targets": [
+      "educon"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "28",
+    "recordId": "educon"
+  },
+  "28D": {
+    "label": "NAGC",
+    "targets": [
+      "nagc"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "28",
+    "recordId": "nagc"
+  },
+  "29": {
+    "label": "March 2027 sessions",
+    "targets": [],
+    "current": "",
+    "kind": "group",
+    "subslots": [
+      "29A",
+      "29B",
+      "29C",
+      "29D"
+    ]
+  },
+  "29A": {
+    "label": "NJECC",
+    "targets": [
+      "njecc"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "29",
+    "recordId": "njecc"
+  },
+  "29B": {
+    "label": "SITE permission and recovery",
+    "targets": [
+      "site-permission"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "29",
+    "recordId": "site-permission"
+  },
+  "29C": {
+    "label": "SITE transfer checks",
+    "targets": [
+      "site-transfer"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "29",
+    "recordId": "site-transfer"
+  },
+  "29D": {
+    "label": "SITE public data",
+    "targets": [
+      "site-public"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "29",
+    "recordId": "site-public"
+  },
+  "30": {
+    "label": "April 2027 sessions",
+    "targets": [],
+    "current": "",
+    "kind": "group",
+    "subslots": [
+      "30A",
+      "30B"
+    ]
+  },
+  "30A": {
+    "label": "CSTE",
+    "targets": [
+      "cste"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "30",
+    "recordId": "cste"
+  },
+  "30B": {
+    "label": "CCE Finland",
+    "targets": [
+      "cce"
+    ],
+    "current": "",
+    "kind": "primary",
+    "group": "30",
+    "recordId": "cce"
+  },
+  "216": {
+    "label": "Atlanta Web Intelligence research",
+    "targets": [
+      "academic-event-6"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "21",
+    "aliasTo": "21B"
+  },
+  "217": {
+    "label": "Sigma Xi research poster",
+    "targets": [
+      "academic-event-7"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "21",
+    "aliasTo": "21A"
+  },
+  "19.press.stem.2018": {
+    "label": "STEM award reporting",
+    "targets": [
+      "press-stem-2018"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "19",
+    "aliasTo": "19D"
+  },
+  "19.press.vr.2017": {
+    "label": "Palm Beach Post VR coverage",
+    "targets": [
+      "press-vr-2017"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "19",
+    "aliasTo": "19B"
+  },
+  "19.press.facebook.2016": {
+    "label": "Greene founding story",
+    "targets": [
+      "press-facebook-2016"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "19",
+    "aliasTo": "19G"
+  },
+  "19.press.hour.2016": {
+    "label": "Greene family coding / Sculley",
+    "targets": [
+      "press-hour-2016"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "19",
+    "aliasTo": "19C"
+  },
+  "19.press.sage.2015": {
+    "label": "Sage Hour of Code",
+    "targets": [
+      "press-sage-2015"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "19",
+    "aliasTo": "19E"
+  },
+  "19.press.umass.2013": {
+    "label": "UMass inauguration exhibit",
+    "targets": [
+      "press-umass-2013"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "19",
+    "aliasTo": "19F"
+  },
+  "18.grant.jrrobotics": {
+    "label": "JrRobotics materials",
+    "targets": [
+      "grant-jrrobotics"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "18",
+    "aliasTo": "18C"
+  },
+  "18.grant.chancellor": {
+    "label": "iHANDs project funding",
+    "targets": [
+      "grant-chancellor"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "18",
+    "aliasTo": "18A"
+  },
+  "17.honor.apple": {
+    "label": "Apple",
+    "targets": [
+      "honor-apple"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "17",
+    "aliasTo": "17D"
+  },
+  "17.honor.volunteer": {
+    "label": "Robotics volunteer service",
+    "targets": [
+      "honor-volunteer"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "17",
+    "aliasTo": "17I"
+  },
+  "17.honor.google": {
+    "label": "Google for Education",
+    "targets": [
+      "honor-google"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "17",
+    "aliasTo": "17E"
+  },
+  "17.honor.skype": {
+    "label": "Skype in the Classroom",
+    "targets": [
+      "honor-skype"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "17",
+    "aliasTo": "17F"
+  },
+  "17.honor.codeorg": {
+    "label": "Code.org CS Discoveries",
+    "targets": [
+      "honor-codeorg"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "17",
+    "aliasTo": "17G"
+  },
+  "17.honor.iste": {
+    "label": "ISTE",
+    "targets": [
+      "honor-iste"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "17",
+    "aliasTo": "17H"
+  },
+  "16.honor.visionary": {
+    "label": "Business Visionary Award",
+    "targets": [
+      "business"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "16",
+    "aliasTo": "16A"
+  },
+  "16.honor.makey": {
+    "label": "Makey Makey",
+    "targets": [
+      "makey"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "16",
+    "aliasTo": "17A"
+  },
+  "23.event.makers.2016": {
+    "label": "Maker Night",
+    "targets": [
+      "event-makers-2016"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "23",
+    "aliasTo": "23A"
+  },
+  "23.event.iste.2017": {
+    "label": "ISTE Conference",
+    "targets": [
+      "event-iste-2017"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "23",
+    "aliasTo": "23B"
+  },
+  "23.event.fetc.2016": {
+    "label": "Florida education technology conference",
+    "targets": [
+      "event-fetc-2016"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "23",
+    "aliasTo": "23C"
+  },
+  "23.event.hour.2013": {
+    "label": "2013 Hour of Code",
+    "targets": [
+      "event-hour-2013"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "23",
+    "aliasTo": "23D-2013"
+  },
+  "23.event.hour.2014": {
+    "label": "2014 Hour of Code",
+    "targets": [
+      "event-hour-2014"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "23",
+    "aliasTo": "23D-2014"
+  },
+  "23.event.hour.2016": {
+    "label": "2016 Hour of Code",
+    "targets": [
+      "event-hour-2016"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "23",
+    "aliasTo": "23D-2016"
+  },
+  "23.event.hour.2017": {
+    "label": "2017 Hour of Code",
+    "targets": [
+      "event-hour-2017"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "23",
+    "aliasTo": "23D-2017"
+  },
+  "23.event.hour.2018": {
+    "label": "2018 Hour of Code",
+    "targets": [
+      "event-hour-2018"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "23",
+    "aliasTo": "23D-2018"
+  },
+  "23.event.fll.2017": {
+    "label": "FIRST LEGO League tournament",
+    "targets": [
+      "event-fll-2017"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "23",
+    "aliasTo": "23E"
+  },
+  "23.event.masscue": {
+    "label": "MassCUE",
+    "targets": [
+      "event-masscue"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "23",
+    "aliasTo": "23F"
+  },
+  "23.event.newton": {
+    "label": "Newton workshop",
+    "targets": [
+      "event-newton"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "23",
+    "aliasTo": "23G"
+  },
+  "23.event.nuvu": {
+    "label": "NuVu workshop",
+    "targets": [
+      "event-nuvu"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "23",
+    "aliasTo": "23H"
+  },
+  "23.event.marketing": {
+    "label": "Digital marketing conference",
+    "targets": [
+      "event-marketing"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "23",
+    "aliasTo": "23I"
+  },
+  "23.event.maker.faire": {
+    "label": "World Maker Faire New York",
+    "targets": [
+      "event-maker-faire"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "23",
+    "aliasTo": "23J"
+  },
+  "24.event-nasa": {
+    "label": "NASA education / Kennedy Space Center",
+    "targets": [
+      "event-nasa"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "24",
+    "aliasTo": "24A"
+  },
+  "24.event-amf": {
+    "label": "Astronauts Memorial Foundation",
+    "targets": [
+      "event-amf"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "24",
+    "aliasTo": "24B"
+  },
+  "22.event-fcis-2018": {
+    "label": "FCIS Jacksonville",
+    "targets": [
+      "event-fcis-2018"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "22",
+    "aliasTo": "22B"
+  },
+  "22.event-fcis-2019": {
+    "label": "FCIS Orlando",
+    "targets": [
+      "event-fcis-2019"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "22",
+    "aliasTo": "22C"
+  },
+  "22.event-scratch-2018": {
+    "label": "Scratch@MIT poster",
+    "targets": [
+      "event-scratch-2018"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "22",
+    "aliasTo": "22A"
+  },
+  "18.grant.centner.8000": {
+    "label": "Centner $8,000 grant",
+    "targets": [
+      "grant-centner-8000"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "18",
+    "aliasTo": "18B"
+  },
+  "18.grant.centner.6000": {
+    "label": "Centner $6,000 funding",
+    "targets": [
+      "grant-centner-6000"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "18",
+    "aliasTo": "18D"
+  },
+  "16.honor.coach.2024": {
+    "label": "South Florida Coaches of the Year",
+    "targets": [
+      "first-award"
+    ],
+    "current": "",
+    "kind": "alias",
+    "group": "16",
+    "aliasTo": "16B"
+  }
+}
