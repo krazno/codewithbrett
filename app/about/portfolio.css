@@ -648,11 +648,6 @@
   min-height: 48px;
   font-size: 15px;
 }
-.bhv2 .school-contact {
-  margin-block-start: 16px;
-  color: var(--on-ink-muted);
-  font-size: 14px;
-}
 .bhv2 .footer {
   border-top: 1px solid var(--edge);
 }
