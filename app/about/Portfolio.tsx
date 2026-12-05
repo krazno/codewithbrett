@@ -450,7 +450,7 @@ export default function Portfolio() {
               <HeroTitle />
               <p className="roles">Software engineer. School leader. Educator.</p>
               <p className="lede">
-                I’ve built enterprise software, helped launch a school, and led
+                I’ve built enterprise software, helped launch schools, and led
                 academic teams. My work spans AI research, computer science
                 education, and robotics.
               </p>

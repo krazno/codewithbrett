@@ -23,7 +23,7 @@ const socialTitle = `${publicName} | Engineering, Education & Leadership`;
 const description =
   "Explore Brett Hannan's work in software engineering, school leadership, AI research, robotics, conference speaking, and New England field guides.";
 const biography =
-  "Brett Hannan is a software engineer, school leader, and educator. He built enterprise software, helped launch a school, and led academic teams. His work spans AI research, computer science education, robotics, and conference speaking.";
+  "Brett Hannan is a software engineer, school leader, and educator. He built enterprise software, helped launch schools, and led academic teams. His work spans AI research, computer science education, robotics, and conference speaking.";
 const socialCard = {
   url: new URL("/media/brett-portfolio/social-card-atlantic.jpg", SITE_URL).href,
   width: 1200,
