@@ -641,7 +641,20 @@
 }
 .bhv2 .sitegrid .zoom-link,
 .bhv2 .sitegrid .record-art {
-  aspect-ratio: 1.55;
+  aspect-ratio: 16 / 9;
+}
+.bhv2 .sitegrid .zoom-link img {
+  object-fit: contain;
+}
+.bhv2 .guide-intro {
+  max-width: 62ch;
+  margin-block-start: 14px;
+  color: var(--quiet);
+}
+.bhv2 .map-attribution {
+  margin-block-start: 11px;
+  color: var(--quiet);
+  font-size: 13px;
 }
 .bhv2 .browser-frame {
   height: 27px;
@@ -816,10 +829,6 @@
   align-items: center;
   gap: 15px;
   font-size: 13px;
-}
-.bhv2 .footer .inner > div {
-  display: flex;
-  gap: 18px;
 }
 .bhv2 .footer a {
   min-height: 38px;
@@ -1079,10 +1088,6 @@
   .bhv2 .talkcard > *:not(.talk-art) {
     grid-column: 2;
   }
-  .bhv2 .sitegrid .zoom-link,
-  .bhv2 .sitegrid .record-art {
-    aspect-ratio: 1.9;
-  }
   .bhv2 .honors > div {
     grid-template-columns: 70px minmax(0, 1fr);
   }
@@ -1237,7 +1242,19 @@
   inset: 0 -5% 0 40%;
   background: #617674;
   transform: skew(-14deg);
-  opacity: 0.48;
+  opacity: 0.38;
+}
+.bhv2 .school-has-photo img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  opacity: 0.72;
+}
+.bhv2 .school-has-photo:after {
+  inset: 0;
+  background: linear-gradient(95deg, #121619e8 10%, #1216199c 58%, #12161933);
+  transform: none;
+  opacity: 1;
 }
 .bhv2 .school-title-art strong {
   font-family: var(--display);
@@ -1300,12 +1317,6 @@
   font-size: clamp(24px, 2.45vw, 35px);
   margin: 12px 0 8px;
 }
-.bhv2 .sitegrid .zoom-link img {
-  transition: transform 0.36s;
-}
-.bhv2 .sitegrid .zoom-link:hover img {
-  transform: scale(1.035);
-}
 .bhv2 .sitegrid p {
   font-size: 16px;
   color: var(--quiet);
@@ -1364,21 +1375,6 @@
 .bhv2 .index-art .expand-mark {
   display: none;
 }
-.bhv2 .footer .reviewed-credits {
-  display: block;
-  border-top: 1px solid #3f4745;
-  padding-block: 0 12px;
-}
-.bhv2 .reviewed-credits ul {
-  padding-left: 20px;
-}
-.bhv2 .reviewed-credits li {
-  margin: 4px 0;
-}
-.bhv2 .reviewed-credits a {
-  display: inline;
-  min-height: 0;
-}
 @media (max-width: 680px) {
   .bhv2 .story-stage {
     display: none;
@@ -1395,10 +1391,6 @@
   .bhv2 .sitegrid h3,
   .bhv2 .pro-media h3 {
     font-size: 26px;
-  }
-  .bhv2 .footer .inner > div {
-    flex-wrap: wrap;
-    gap: 0 14px;
   }
   .bhv2 .chapter-head {
     align-items: flex-start;
@@ -1424,9 +1416,6 @@
   .bhv2 .portrait-field:before,
   .bhv2 .cover-portrait {
     --drift: 0px !important;
-  }
-  .bhv2 .sitegrid .zoom-link:hover img {
-    transform: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1460,83 +1449,4 @@
 .bhv2 .portrait-art:focus-within {
   outline: 3px solid #0086ae;
   outline-offset: -3px;
-}
-
-.bhv2 .region-gallery {
-  padding-top: clamp(26px, 3.5vw, 53px);
-  margin-top: clamp(30px, 3vw, 46px);
-  border-top: 1px solid #a2a598;
-}
-.bhv2 .region-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  margin-bottom: 16px;
-}
-.bhv2 .region-heading h3 {
-  font-size: clamp(25px, 2.6vw, 37px);
-}
-.bhv2 .region-nav {
-  display: none;
-  gap: 7px;
-}
-.bhv2[data-enhanced="true"] .region-nav {
-  display: flex;
-}
-.bhv2 .region-nav button {
-  height: 44px;
-  width: 44px;
-  color: var(--ink);
-  background: transparent;
-  border: 1px solid #667069;
-  font-size: 20px;
-}
-.bhv2 .region-rail {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 70%;
-  gap: clamp(12px, 1.65vw, 24px);
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  overscroll-behavior-inline: contain;
-  padding-bottom: 12px;
-  scrollbar-width: thin;
-  scrollbar-color: #7a837a transparent;
-}
-.bhv2 .region-rail figure {
-  scroll-snap-align: start;
-  min-width: 0;
-}
-.bhv2 .region-rail .zoom-link {
-  aspect-ratio: 2.55;
-}
-.bhv2 .region-rail figcaption {
-  font-size: 14px;
-  margin-top: 7px;
-}
-.bhv2 .region-rail figcaption span {
-  display: block;
-  font-size: 12px;
-  color: var(--quiet);
-  margin-top: 2px;
-}
-@media (max-width: 680px) {
-  .bhv2 .region-rail {
-    grid-auto-columns: 86%;
-  }
-  .bhv2 .region-rail .zoom-link {
-    aspect-ratio: 1.8;
-  }
-}
-@media print {
-  .bhv2 .region-rail {
-    display: grid;
-    grid-auto-flow: row;
-    grid-template-columns: 1fr 1fr;
-    overflow: visible;
-  }
-  .bhv2 .region-nav {
-    display: none !important;
-  }
 }

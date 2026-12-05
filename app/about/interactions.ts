@@ -160,42 +160,6 @@ export function enhancePortfolio(root: HTMLElement) {
     },
     options,
   );
-  const rail = $<HTMLElement>("#region-rail");
-  if (rail) {
-    const previous = $<HTMLButtonElement>("[data-place-prev]");
-    const next = $<HTMLButtonElement>("[data-place-next]");
-    const syncButtons = () => {
-      const max = rail.scrollWidth - rail.clientWidth;
-      previous?.setAttribute("aria-disabled", String(rail.scrollLeft < 2));
-      next?.setAttribute("aria-disabled", String(rail.scrollLeft >= max - 2));
-    };
-    const move = (direction: number) => {
-      const frame = rail.querySelector("figure");
-      const width = frame?.getBoundingClientRect().width || rail.clientWidth;
-      const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
-      rail.scrollBy({
-        left: direction * (width + gap),
-        behavior: motion.matches ? "instant" : "smooth",
-      });
-    };
-    previous?.addEventListener(
-      "click",
-      () => {
-        if (previous.getAttribute("aria-disabled") === "false") move(-1);
-      },
-      options,
-    );
-    next?.addEventListener(
-      "click",
-      () => {
-        if (next.getAttribute("aria-disabled") === "false") move(1);
-      },
-      options,
-    );
-    rail.addEventListener("scroll", syncButtons, { signal, passive: true });
-    window.addEventListener("resize", syncButtons, options);
-    syncButtons();
-  }
   const dialog = $<HTMLDialogElement>("dialog[data-viewer]");
   let opener: HTMLElement | null = null;
   const triggers = all<HTMLAnchorElement>("[data-open-media]");

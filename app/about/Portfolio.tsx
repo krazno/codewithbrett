@@ -162,15 +162,14 @@ function SchoolStory() {
                   data-scene={step.id}
                   data-active={i === 0 ? "true" : "false"}
                 >
-                  {m ? (
-                    <Picture asset={m} />
-                  ) : (
-                    <div className={"school-title-art school-" + r.id}>
-                      <span>{r.location}</span>
-                      <strong>{r.title}</strong>
-                    </div>
-                  )}
-                  <figcaption>{m?.caption || r.context}</figcaption>
+                  <div
+                    className={`school-title-art school-${r.id}${m ? " school-has-photo" : ""}`}
+                  >
+                    {m && <Picture asset={m} />}
+                    <span>{r.location}</span>
+                    <strong>{r.title}</strong>
+                  </div>
+                  <figcaption>{r.context}</figcaption>
                 </figure>
               );
             })}
@@ -196,7 +195,11 @@ function SchoolStory() {
                     </div>
                   ) : null}
                   <p className="role">{r.context}</p>
-                  <p>{r.description}</p>
+                  <p>
+                    <span data-nosnippet={r.id === "ursuline" ? "" : undefined}>
+                      {r.description}
+                    </span>
+                  </p>
                   <Links record={r} />
                   <RecordImages record={r} />
                 </article>
@@ -228,63 +231,6 @@ function SchoolStory() {
               ))}
           </div>
         </details>
-      </div>
-    </section>
-  );
-}
-function FieldPhotographs() {
-  const frames = [
-    ["farm-guide", "06B"],
-    ["swim-guide", "07B"],
-  ]
-    .map(([id, slot]) => {
-      const assetId = requireRecord(id).mediaSlots?.[slot];
-      return { slot, asset: assetId ? mediaById[assetId] : undefined };
-    })
-    .filter((item) => item.asset);
-  if (!frames.length) return null;
-  return (
-    <section className="region-gallery" aria-labelledby="region-title">
-      <div className="region-heading">
-        <h3 id="region-title">Two places in the guides</h3>
-        <div className="region-nav">
-          <button
-            type="button"
-            data-place-prev=""
-            aria-label="Previous New England location"
-            aria-controls="region-rail"
-            aria-disabled="true"
-          >
-            ←
-          </button>
-          <button
-            type="button"
-            data-place-next=""
-            aria-label="Next New England location"
-            aria-controls="region-rail"
-          >
-            →
-          </button>
-        </div>
-      </div>
-      <div
-        id="region-rail"
-        className="region-rail"
-        tabIndex={0}
-        role="region"
-        aria-label="New England location photographs"
-      >
-        {frames.map(({ asset, slot }) =>
-          asset ? (
-            <figure key={slot}>
-              <Media id={asset.id} slot={slot} />
-              <figcaption>
-                <strong>{asset.caption}</strong>
-                <span>{asset.credit}</span>
-              </figcaption>
-            </figure>
-          ) : null,
-        )}
       </div>
     </section>
   );
@@ -463,7 +409,7 @@ export default function Portfolio() {
             <div className="cover-type">
               <p className="eyeline">
                 <span className="signal" aria-hidden="true" />
-                Dedham, Massachusetts
+                <span data-nosnippet="">Dedham, Massachusetts</span>
               </p>
               <h1 id="cover-title">
                 <span>Brett</span>{" "}
@@ -476,9 +422,9 @@ export default function Portfolio() {
               </h1>
               <p className="roles">{roles.join(" ")}</p>
               <p className="lede">
-                I joined The Greene School’s founding team, served as a
-                principal at Centner Academy and now teach computer science and
-                calculus at Ursuline Academy.
+                I bring a software engineering background and more than 15 years
+                in education to school leadership. I build programs in computer
+                science, robotics, AI literacy, and digital fabrication.
               </p>
               <div className="hero-actions">
                 <a className="solid" href="#experience">
@@ -666,6 +612,10 @@ export default function Portfolio() {
                 <h2 id="guides-title">
                   New England field guides<span className="period">.</span>
                 </h2>
+                <p className="guide-intro">
+                  I built these free public guides to connect people with local
+                  farms and places to swim across New England.
+                </p>
               </div>
             </header>
             <div className="sitegrid reviewed-guides">
@@ -691,7 +641,12 @@ export default function Portfolio() {
                 );
               })}
             </div>
-            <FieldPhotographs />
+            <p className="map-attribution">
+              Map data ©{" "}
+              <a href="https://www.openstreetmap.org/copyright">
+                OpenStreetMap contributors
+              </a>
+            </p>
           </div>
         </section>
         <section
@@ -782,35 +737,9 @@ export default function Portfolio() {
       </main>
       <footer className="footer">
         <div className="inner">
-          <p>Brett Michael Hannan · Massachusetts</p>
-          <div>
-            <a href="mailto:bhannan@ursulineacademy.net">
-              Ursuline classroom questions
-            </a>
-            <a href="#top">Back to top ↑</a>
-          </div>
+          <p>Brett Michael Hannan</p>
+          <a href="#top">Back to top ↑</a>
         </div>
-        <details className="inner reviewed-credits" id="credits">
-          <summary>Photography and image credits</summary>
-          <ul>
-            {Object.values(mediaById).map((m) => (
-              <li key={m.id}>
-                {m.source ? <a href={m.source}>{m.caption}</a> : m.caption} ·{" "}
-                {m.credit}
-                {m.id === "swimming" ? (
-                  <>
-                    {" "}
-                    ·{" "}
-                    <a href="https://creativecommons.org/licenses/by/2.0/">
-                      CC BY 2.0
-                    </a>
-                    , cropped
-                  </>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        </details>
       </footer>
       <Viewer />
     </div>

@@ -9,9 +9,9 @@ const canonical = `${SITE_URL}/about/`;
 const fullName = "Brett Michael Hannan";
 const publicName = "Brett Hannan";
 const personId = `${canonical}#person`;
-const title = `${publicName} | Software Engineer, Educator & School Leader`;
+const title = `${publicName} | STEAM Education & School Leadership`;
 const description =
-  "Meet Brett Michael Hannan. Explore his school leadership, software engineering, conference speaking, AI research, professional honors, and New England websites.";
+  "Brett Michael Hannan is a STEAM educator and school leader with 15+ years in education, spanning robotics, computer science, AI literacy, and digital fabrication.";
 const socialCard = {
   url: new URL("/media/brett-portfolio/social-card.jpg", SITE_URL).href,
   width: 1200,
@@ -61,12 +61,13 @@ const profile = {
   mainEntity: {
     "@type": "Person",
     "@id": personId,
-    name: fullName,
-    alternateName: publicName,
+    name: publicName,
+    alternateName: fullName,
     givenName: "Brett",
     additionalName: "Michael",
     familyName: "Hannan",
     url: canonical,
+    description,
     image: new URL(mediaById.portrait.file, SITE_URL).href,
     jobTitle: "Computer Science and Mathematics Teacher",
     worksFor: {
@@ -83,8 +84,10 @@ const profile = {
     sameAs: ["https://dblp.org/pid/156/6606.html"],
     knowsAbout: [
       "Software engineering",
+      "STEAM education",
       "Educational leadership",
       "Computer science education",
+      "Gifted education",
       "Robotics",
       "Digital fabrication",
       "AI literacy",

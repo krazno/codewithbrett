@@ -4,14 +4,18 @@
     "category": "Websites",
     "title": "New England Farm Guide",
     "context": "New England field guide",
-    "description": "What’s in season near you? Browse pick-your-own farms, farm stands and farmers markets by town, crop or season.",
+    "description": "Find pick-your-own farms, farm stands, and farmers markets by town, crop, or season.",
     "date": "",
     "location": "",
     "status": "",
     "art": "New ",
     "assetSlot": "06",
-    "media": "farmScreen",
+    "media": "slot-06",
     "links": [
+      {
+        "url": "https://www.newenglandfarmguide.com/map",
+        "label": "Open the farm map"
+      },
       {
         "url": "https://www.newenglandfarmguide.com/browse",
         "label": "Find farms and markets"
@@ -22,7 +26,7 @@
       }
     ],
     "mediaSlots": {
-      "06B": "farm"
+      "06": "slot-06"
     }
   },
   {
@@ -30,13 +34,13 @@
     "category": "Websites",
     "title": "New England Swimming Holes",
     "context": "New England field guide",
-    "description": "Pick a place to swim. Check the parking, water access and local rules before you leave home.",
+    "description": "Find swimming holes, waterfalls, and lake beaches with notes on parking, water access, and local rules.",
     "date": "",
     "location": "",
     "status": "",
     "art": "New ",
     "assetSlot": "07",
-    "media": "",
+    "media": "slot-07",
     "links": [
       {
         "url": "https://www.newenglandswimmingholes.com/map",
@@ -44,7 +48,7 @@
       }
     ],
     "mediaSlots": {
-      "07B": "swimming"
+      "07": "slot-07"
     }
   },
   {
@@ -71,7 +75,7 @@
     "category": "Schools",
     "title": "Centner Academy",
     "context": "Middle and high school principal, academic dean, and AI educator",
-    "description": "I served as middle and high school principal and academic dean. I directed AI and innovation, taught physics, and co-coached FIRST LEGO League with Peter Valastro.",
+    "description": "Centner Academy is an independent school that emphasizes entrepreneurship and hands-on learning. I served as middle and high school principal and academic dean. I directed AI and innovation, taught physics, and co-coached FIRST LEGO League with Peter Valastro.",
     "date": "",
     "location": "Miami, Florida",
     "status": "",
@@ -90,7 +94,7 @@
     "category": "Schools",
     "title": "The Greene School",
     "context": "Founding team, Chief Innovation Officer, and Assistant Head of School",
-    "description": "I joined the founding team and built the school’s technology program. At our family Hour of Code, I led a coding event for children as young as prekindergarten, with former Apple CEO John Sculley as our guest.",
+    "description": "The Greene School is an independent college-preparatory school focused on hands-on innovation in West Palm Beach, Florida. I joined the founding team and built the school’s technology program. At our family Hour of Code, I led a coding event for children as young as prekindergarten, with former Apple CEO John Sculley as our guest.",
     "date": "",
     "location": "West Palm Beach, Florida",
     "status": "",
@@ -113,7 +117,7 @@
     "category": "Schools",
     "title": "The Sage School",
     "context": "Director of Technology and K–8 Computer Science",
-    "description": "I built a K–8 makerspace, developed the computer science curriculum and managed campus technology for a community of more than 300. The work connected programming with the school’s iSTEAM program.",
+    "description": "The Sage School serves academically gifted and advanced learners. I built a K–8 makerspace, developed the computer science curriculum and managed campus technology for a community of more than 300. The work connected programming with the school’s iSTEAM program.",
     "date": "2013–2016",
     "location": "Foxborough, Massachusetts",
     "status": "",
