@@ -27,6 +27,16 @@ const navigation = [
   ["Archive", "#archive"],
   ["Contact", "#contact"],
 ] as const;
+const guideFeatures = [
+  {
+    id: "farm-guide",
+    description: "Find pick-your-own farms, farm stands, and farmers markets by town, crop, or season.",
+  },
+  {
+    id: "swim-guide",
+    description: "Find swimming holes, waterfalls, and lake beaches with notes on parking, water access, and local rules.",
+  },
+] as const;
 const nav = () =>
   navigation.map(([label, url]) => (
     <a href={url} key={url}>
@@ -258,7 +268,7 @@ function SchoolStory() {
                   <SchoolTitleArt record={r} mobile />
                   <p className="eyeline career-school-name">{r.title}</p>
                   {r.location ? <p className="career-meta">{r.location}</p> : null}
-                  <h3>{step.title}</h3>
+                  <h3 aria-label={`${r.title}. ${step.title}`}>{step.title}</h3>
                   <p className="role">{r.context}</p>
                   <div className="career-copy">
                     <p>{step.description}</p>
@@ -475,7 +485,7 @@ export default function Portfolio() {
               </div>
             </header>
             <div className="sitegrid reviewed-guides">
-              {["farm-guide", "swim-guide"].map((id) => {
+              {guideFeatures.map(({ id, description }) => {
                 const r = requireRecord(id);
                 return (
                   <article key={id}>
@@ -491,7 +501,7 @@ export default function Portfolio() {
                       <p className="guide-title-fallback">{r.title}</p>
                     )}
                     <h3>{r.title}</h3>
-                    <p>{r.description}</p>
+                    <p>{description}</p>
                     <Links
                       record={r}
                       primary={id === "farm-guide"

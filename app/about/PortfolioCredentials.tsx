@@ -153,7 +153,8 @@ export function ResearchChapter() {
             <p className="publication-abstract">
               As first author, I helped build an advising agent that uses
               electronic health record context to search and combine evidence
-              from the web and a medical knowledge base.
+              from the web and a medical knowledge base, weighing the reliability
+              of its sources.
             </p>
             <div className="credential-references publication-actions">
               {paperLink ? (

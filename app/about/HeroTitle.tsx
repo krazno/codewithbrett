@@ -23,12 +23,10 @@ export default function HeroTitle() {
       <span>
         {letters(lastName, firstName.length)}
         <span
-          className="period hero-title-period"
+          className="chapter-period hero-title-period"
           aria-hidden="true"
           style={letterTiming(firstName.length + lastName.length - 1)}
-        >
-          .
-        </span>
+        />
       </span>
     </h1>
   );
