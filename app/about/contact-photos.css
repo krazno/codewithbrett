@@ -51,9 +51,9 @@
 }
 
 @media screen and (max-width: 680px) {
-  .bhv2 .contact {
+  .bhv2 .contact:has(> .contact-photo-backdrop) {
     --contact-photo-height: min(62.5vw, 320px);
-    padding-bottom: calc(var(--contact-photo-height) + 22px);
+    padding-block-end: calc(var(--contact-photo-height) + 22px);
   }
 
   .bhv2 .contact-photo-backdrop img {
