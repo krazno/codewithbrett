@@ -9,7 +9,7 @@ import imageSlots from "../lib/brett-portfolio/slots.json";
 import settings from "../lib/brett-portfolio/settings.json";
 import { BRETT_COURSE_LIST } from "../lib/site";
 import Archive from "./Archive";
-import ContactPhotos from "./ContactPhotos";
+import ContactPhoto from "./ContactPhoto";
 import ExperienceTimeline from "./ExperienceTimeline";
 import HeroTitle from "./HeroTitle";
 import {
@@ -319,20 +319,20 @@ function PressSection() {
             Browse coverage and presentations <i className="arrow-se" aria-hidden="true" />
           </a>
         </header>
-        <div className="press-lead">
+        <article className="press-lead" data-asset-slot={release.assetSlot}>
           <figure className="press-portrait">
             <img
-              src="/media/portfolio-v2/press/brett-ray-kurzweil.webp"
-              srcSet="/media/portfolio-v2/press/brett-ray-kurzweil-640.webp 640w, /media/portfolio-v2/press/brett-ray-kurzweil.webp 792w"
+              src="/media/portfolio-v2/press/brett-john-sculley.webp"
+              srcSet="/media/portfolio-v2/press/brett-john-sculley-640.webp 640w, /media/portfolio-v2/press/brett-john-sculley.webp 896w"
               sizes="(max-width: 760px) 90vw, (max-width: 1440px) 43vw, 605px"
-              alt="Brett Hannan with Ray Kurzweil at Managing the Disruption."
-              width={792}
-              height={495}
+              alt="Brett Hannan with John Sculley at The Greene School."
+              width={896}
+              height={560}
               loading="lazy"
               decoding="async"
             />
           </figure>
-          <article className="press-lead-copy" data-asset-slot={release.assetSlot}>
+          <div className="press-lead-copy">
             <p className="press-meta">
               <strong>PRWeb</strong>
               <span>December 2016</span>
@@ -340,8 +340,8 @@ function PressSection() {
             <h3>{release.title}</h3>
             <p className="press-description">{release.description}</p>
             <Links record={release} primary={{}} />
-          </article>
-        </div>
+          </div>
+        </article>
         <div className="press-grid">
           {pressFeatures.map(({ id, outlet, linkLabel }) => {
             const record = requireRecord(id);
@@ -523,7 +523,7 @@ export default function Portfolio() {
               </div>
             </div>
           </div>
-          <ContactPhotos />
+          <ContactPhoto />
         </section>
       </main>
       <footer className="footer">
