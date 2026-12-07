@@ -1,21 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ExploringLimitsLazy } from "@/app/components/limits/ExploringLimitsLazy";
-import { SITE_NAME } from "@/app/lib/site";
+import { pageMetadata } from "@/app/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Exploring Limits",
   description:
-    "A Calculus Honors lesson on evaluating limits, holes, and left- and right-hand limits.",
-  alternates: { canonical: "/tools/exploring-limits/" },
-  openGraph: {
-    siteName: SITE_NAME,
-    title: `Exploring Limits · ${SITE_NAME}`,
-    description:
-      "Evaluate limits algebraically and describe what a function approaches from the left and from the right.",
-    url: "/tools/exploring-limits/",
-  },
-};
+    "Evaluate limits algebraically and see what a function approaches from the left and right of a hole in this Calculus Honors lesson.",
+  path: "/tools/exploring-limits/",
+});
 
 export default function ExploringLimitsPage() {
   return (

@@ -1,21 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { UnderstandingLimitPropertiesLazy } from "@/app/components/limit-properties/UnderstandingLimitPropertiesLazy";
-import { SITE_NAME } from "@/app/lib/site";
+import { pageMetadata } from "@/app/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Understanding Limit Properties",
   description:
-    "A Calculus Honors lesson on the eight limit laws, with graphs, tables, and guided practice.",
-  alternates: { canonical: "/tools/limit-properties/" },
-  openGraph: {
-    siteName: SITE_NAME,
-    title: `Understanding Limit Properties · ${SITE_NAME}`,
-    description:
-      "See why limit laws work with graphs, numerical tables, and step-by-step algebra.",
-    url: "/tools/limit-properties/",
-  },
-};
+    "See why the eight limit laws work through graphs, numerical tables, and step-by-step algebra, then try guided practice.",
+  path: "/tools/limit-properties/",
+});
 
 export default function LimitPropertiesPage() {
   return (

@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { pageMetadata } from "@/app/lib/page-metadata";
+import { SITE_BRAND_ICON } from "@/app/lib/site";
 import { AdvisoryContent } from "./AdvisoryContent";
 
 export const metadata: Metadata = {
-  title: "Advisory",
-  description:
-    "Today’s cycle-day schedule, Ursuline Prayer, Pledge of Allegiance, and Advisory materials.",
-  alternates: { canonical: "/advisory/" },
+  ...pageMetadata({
+    title: "Advisory",
+    description: "Today’s cycle-day schedule, Ursuline Prayer, Pledge of Allegiance, and Advisory materials.",
+    path: "/advisory/",
+  }),
   robots: { index: false, follow: false },
 };
 
@@ -15,7 +18,7 @@ export default function AdvisoryPage() {
   return (
     <main className="min-h-screen bg-[linear-gradient(180deg,#f7f4ec_0%,#eef5ef_55%,#f7f4ec_100%)]">
       <div className="mx-auto flex min-h-[calc(100vh-3rem)] max-w-5xl flex-col px-5 pt-6 pb-8 sm:px-6 sm:pt-8 sm:pb-10">
-        <div className="overflow-hidden rounded-3xl bg-[var(--ua-evergreen)] shadow-xl">
+        <div className="overflow-hidden rounded-3xl bg-[var(--site-navy)] shadow-xl">
           <div className="relative aspect-[4/1] min-h-40">
             <Image
               src="/media/branded/campus-entrance.png"
@@ -27,14 +30,14 @@ export default function AdvisoryPage() {
           </div>
           <div className="flex items-center gap-4 px-7 py-5 text-white sm:px-10">
             <Image
-              src="/media/branded/ua-seal.png"
-              alt="Ursuline Academy Dedham"
+              src={SITE_BRAND_ICON}
+              alt=""
               width={88}
               height={88}
               className="h-20 w-20 shrink-0 object-contain sm:h-24 sm:w-24"
             />
             <div>
-              <p className="text-xs font-semibold tracking-[0.16em] text-emerald-100 uppercase">
+              <p className="text-xs font-semibold tracking-[0.16em] text-white/80 uppercase">
                 Faith · Courage · Joy · Serviam
               </p>
               <h1 className="mt-1 font-serif text-4xl sm:text-5xl">

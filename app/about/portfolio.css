@@ -6,7 +6,7 @@
   font-display: swap;
 }
 .bhv2 {
-  --ink: #132d49;
+  --ink: var(--site-navy);
   --ink2: #1c3b58;
   --paper: #f8f5ed;
   --white: #fffdf8;
@@ -136,7 +136,7 @@
   width: 24px;
   height: 24px;
   flex: none;
-  background: url("/about/icon.png") center / contain no-repeat;
+  background: url("/icon.png") center / contain no-repeat;
 }
 .bhv2 .topbar nav a:hover,
 .bhv2 .brand:hover {

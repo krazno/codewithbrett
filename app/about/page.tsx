@@ -6,6 +6,8 @@ import {
   BRETT_FULL_NAME,
   BRETT_PROFILE_UPDATED,
   BRETT_TEACHING_ROLE,
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
   SITE_URL,
 } from "@/app/lib/site";
 import Enhancements from "./Enhancements";
@@ -21,13 +23,12 @@ const personId = `${canonical}#person`;
 const title = `${publicName} | Software Engineer, School Leader & Speaker`;
 const socialTitle = `${publicName} | Engineering, Education & Leadership`;
 const description =
-  "Explore Brett Hannan's work in software engineering, school leadership, AI research, robotics, conference speaking, and New England field guides.";
+  "Brett Hannan is a software engineer, school leader, and educator. Explore his work in AI research, robotics, computer science teaching, and conference speaking.";
 const biography =
   "Brett Hannan is a software engineer, school leader, and educator. He built enterprise software, helped launch schools, and led academic teams. His work connects software, AI research, robotics, and education.";
 const socialCard = {
-  url: new URL("/media/brett-portfolio/social-card-atlantic.jpg", SITE_URL).href,
-  width: 1200,
-  height: 630,
+  ...DEFAULT_OG_IMAGE,
+  url: new URL(DEFAULT_OG_IMAGE.url, SITE_URL).href,
   alt: "Brett Hannan, software engineer, school leader, and speaker",
 };
 
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
     firstName: "Brett",
     lastName: "Hannan",
     locale: "en_US",
-    siteName: publicName,
+    siteName: SITE_NAME,
     url: canonical,
     title: socialTitle,
     description,
@@ -70,6 +71,7 @@ const profile = {
   name: title,
   description,
   url: canonical,
+  isPartOf: { "@id": `${SITE_URL}/#website` },
   inLanguage: "en-US",
   dateModified: BRETT_PROFILE_UPDATED,
   mainEntity: {

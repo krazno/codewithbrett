@@ -1,21 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { LimitsApproachingLazy } from "@/app/components/limits/LimitsApproachingLazy";
-import { SITE_NAME } from "@/app/lib/site";
+import { pageMetadata } from "@/app/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Limits: What Are We Approaching?",
   description:
-    "A Calculus Honors introduction to limit notation, near versus at, and a hole in a graph.",
-  alternates: { canonical: "/tools/limits-approaching/" },
-  openGraph: {
-    siteName: SITE_NAME,
-    title: `Limits: What Are We Approaching? · ${SITE_NAME}`,
-    description:
-      "See what lim x→a f(x)=L means, then work a limit with a hole at x=2.",
-    url: "/tools/limits-approaching/",
-  },
-};
+    "Learn limit notation and see how a function’s behavior near a point determines its limit. Work an example with a hole at x = 2.",
+  path: "/tools/limits-approaching/",
+});
 
 export default function LimitsApproachingPage() {
   return (

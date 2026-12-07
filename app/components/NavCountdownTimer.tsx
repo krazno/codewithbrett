@@ -362,7 +362,7 @@ export function NavCountdownTimer() {
         <div className="flex items-center gap-1">
           <button
             type="button"
-            className={`inline-flex h-7 min-w-[3.5rem] items-center justify-center rounded-md px-2 font-mono text-[0.8125rem] font-semibold tabular-nums leading-none focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ua-evergreen)] ${flashClass}`}
+            className={`inline-flex h-7 min-w-[3.5rem] items-center justify-center rounded-md px-2 font-mono text-[0.8125rem] font-semibold tabular-nums leading-none focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--site-navy)] ${flashClass}`}
             aria-live="polite"
             aria-atomic="true"
             aria-label={
@@ -380,7 +380,7 @@ export function NavCountdownTimer() {
           </button>
           <button
             type="button"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-white/35 text-sm leading-none text-white/95 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ua-evergreen)]"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-white/35 text-sm leading-none text-white/95 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--site-navy)]"
             aria-label="Clear timer"
             title="Clear"
             onClick={clearTimer}
@@ -391,7 +391,7 @@ export function NavCountdownTimer() {
       ) : (
         <button
           type="button"
-          className="inline-flex h-7 items-center justify-center rounded-md border border-white/35 px-2 text-[0.75rem] font-medium leading-none text-white/95 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ua-evergreen)]"
+          className="inline-flex h-7 items-center justify-center rounded-md border border-white/35 px-2 text-[0.75rem] font-medium leading-none text-white/95 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--site-navy)]"
           aria-expanded={open}
           aria-controls={panelId}
           aria-haspopup="dialog"

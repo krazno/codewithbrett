@@ -1,21 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Qod10LimitsRetrievalLazy } from "@/app/components/limits/Qod10LimitsRetrievalLazy";
-import { SITE_NAME } from "@/app/lib/site";
+import { pageMetadata } from "@/app/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "QOD10 | Limits Retrieval",
   description:
-    "Check Monday’s Calculus Honors QOD: factoring holes, one-sided limits, and nearby vs at.",
-  alternates: { canonical: "/tools/qod10-limits-retrieval/" },
-  openGraph: {
-    siteName: SITE_NAME,
-    title: `QOD10 | Limits Retrieval · ${SITE_NAME}`,
-    description:
-      "A four-problem check of limit retrieval with graphs, hints, and no grade.",
-    url: "/tools/qod10-limits-retrieval/",
-  },
-};
+    "Review one-sided limits and limits at holes in four ungraded Calculus Honors problems with graphs and hints.",
+  path: "/tools/qod10-limits-retrieval/",
+});
 
 export default function Qod10Page() {
   return (

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { FormEvent, useEffect, useId, useState } from "react";
+import { SITE_BRAND_ICON } from "@/app/lib/site";
 
 const STORAGE_KEY = "ua-community-home";
 const PASSCODE = "67";
@@ -76,16 +77,16 @@ export function HomeCommunityGate() {
         aria-labelledby="ua-community-title"
         className="w-full max-w-lg overflow-hidden rounded-md border border-[rgba(13,92,61,0.28)] bg-[#FFFDF7] shadow-[0_24px_60px_rgba(11,61,46,0.28)]"
       >
-        <div className="flex items-center gap-3 bg-[var(--ua-evergreen)] px-5 py-3.5 text-white sm:px-6">
+        <div className="flex items-center gap-3 bg-[var(--site-navy)] px-5 py-3.5 text-white sm:px-6">
           <Image
-            src="/media/branded/ua-seal.png"
+            src={SITE_BRAND_ICON}
             alt=""
             width={40}
             height={40}
-            className="h-10 w-10 object-contain"
+            className="h-10 w-10 shrink-0 object-contain"
           />
           <div className="min-w-0">
-            <p className="text-[0.65rem] font-semibold tracking-[0.16em] text-emerald-100 uppercase">
+            <p className="text-[0.65rem] font-semibold tracking-[0.16em] text-white/80 uppercase">
               Ursuline Community
             </p>
             <h2

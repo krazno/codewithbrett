@@ -64,6 +64,11 @@
     }
   ],
   "redirects": [
+    { "source": "/about/icon.png", "destination": "/icon.png", "permanent": true },
+    { "source": "/assets/ua-crest.png", "destination": "/icon.png", "permanent": true },
+    { "source": "/assets/ursuline-shield.png", "destination": "/icon.png", "permanent": true },
+    { "source": "/media/branded/ua-seal.png", "destination": "/icon.png", "permanent": true },
+    { "source": "/media/classes/:course/seal.png", "destination": "/icon.png", "permanent": true },
     { "source": "/api/portfolio", "destination": "/portfolio.json", "permanent": true },
     { "source": "/api/portfolio/", "destination": "/portfolio.json", "permanent": true },
     { "source": "/ursuline", "destination": "/ursuline-ai/", "permanent": true },

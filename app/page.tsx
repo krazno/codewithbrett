@@ -6,16 +6,18 @@ import { HomeCommunityGate } from "@/app/components/HomeCommunityGate";
 import { COURSES, type Course } from "@/app/lib/courses";
 import {
   BRETT_COURSE_NAMES,
+  BRETT_COURSE_LIST,
   BRETT_FULL_NAME,
   BRETT_PORTRAIT,
   BRETT_TEACHING_ROLE,
   DEFAULT_OG_IMAGE,
+  SITE_BRAND_ICON,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_URL,
 } from "@/app/lib/site";
 
-const homeTitle = `${SITE_NAME} · Computer Science & Math at Ursuline Academy`;
+const homeTitle = `${SITE_NAME} | Computer Science & Math Resources`;
 
 export const metadata: Metadata = {
   title: { absolute: homeTitle },
@@ -47,7 +49,7 @@ const PARENT_COURSE: Course = {
   title: "Parents",
   room: "Ursuline Academy",
   description: "A year of curiosity, courage, and Serviam.",
-  image: "/media/branded/ua-seal.png",
+  image: SITE_BRAND_ICON,
 };
 
 const jsonLd = {
@@ -55,9 +57,12 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
       name: SITE_NAME,
+      alternateName: "codewithbrett.com",
       url: `${SITE_URL}/`,
       description: SITE_DESCRIPTION,
+      image: new URL(SITE_BRAND_ICON, SITE_URL).href,
       publisher: { "@id": `${SITE_URL}/about/#person` },
     },
     {
@@ -65,7 +70,7 @@ const jsonLd = {
       "@id": `${SITE_URL}/about/#person`,
       name: BRETT_FULL_NAME,
       alternateName: "Brett Hannan",
-      description: SITE_DESCRIPTION,
+      description: `Brett Hannan teaches ${BRETT_COURSE_LIST} at Ursuline Academy.`,
       url: `${SITE_URL}/about/`,
       image: `${SITE_URL}${BRETT_PORTRAIT.url}`,
       jobTitle: BRETT_TEACHING_ROLE,
@@ -155,7 +160,7 @@ function CourseCard({
       <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full">
         <Image
           src={course.image}
-          alt={`${course.title} class`}
+          alt=""
           width={80}
           height={80}
           className="h-full w-full object-cover"
@@ -224,11 +229,11 @@ export default function HomePage() {
         <div className="relative z-10 grid gap-7 p-5 sm:gap-8 sm:p-6 md:grid-cols-2 md:items-center md:gap-10 md:p-7">
           <header className="flex items-center gap-4 sm:gap-5">
             <Image
-              src="/media/branded/ua-seal.png"
-              alt="Ursuline Academy Dedham"
+              src={SITE_BRAND_ICON}
+              alt=""
               width={112}
               height={112}
-              className="h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28"
+              className="h-24 w-24 shrink-0 rounded-lg object-contain sm:h-28 sm:w-28"
               priority
             />
             <div className="min-w-0">
@@ -310,7 +315,7 @@ export default function HomePage() {
             <Link href="/advisory/" className="flex items-center gap-4">
               <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full">
                 <Image
-                  src="/media/branded/ua-seal.png"
+                  src={SITE_BRAND_ICON}
                   alt=""
                   width={80}
                   height={80}

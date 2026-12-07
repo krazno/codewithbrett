@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { COURSES } from "@/app/lib/courses";
+import { SITE_BRAND_ICON, SITE_NAME } from "@/app/lib/site";
 import { CycleDayLabel } from "./CycleDayLabel";
 import { NavCountdownTimer } from "./NavCountdownTimer";
 import { TodayDateLabel } from "./TodayDate";
@@ -19,10 +20,10 @@ const COURSE_LINKS = [
 ] as const;
 
 const navLinkClass =
-  "rounded-sm text-[0.9375rem] font-medium leading-none text-white/95 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ua-evergreen)]";
+  "rounded-sm text-[0.9375rem] font-medium leading-none text-white/95 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--site-navy)]";
 
 const menuLinkClass =
-  "block rounded-md px-3 py-2 text-sm font-medium text-stone-900 hover:bg-emerald-50 focus:outline-none focus-visible:bg-emerald-50 focus-visible:ring-2 focus-visible:ring-emerald-700";
+  "block rounded-md px-3 py-2 text-sm font-medium text-stone-900 hover:bg-slate-100 focus:outline-none focus-visible:bg-slate-100 focus-visible:ring-2 focus-visible:ring-[var(--site-navy)]";
 
 const mobileLinkClass =
   "rounded-md px-3 py-2 text-sm font-medium text-white hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white";
@@ -76,26 +77,26 @@ export function SiteHeader() {
   return (
     <header
       ref={mobileRef}
-      className="sticky top-0 z-[60] border-b border-black/25 bg-[var(--ua-evergreen)] text-white shadow-md"
+      className="sticky top-0 z-[60] border-b border-black/25 bg-[var(--site-navy)] text-white shadow-md"
       role="banner"
     >
       <div className="mx-auto flex h-[var(--site-header-height)] max-w-5xl items-center justify-between gap-4 px-3 sm:gap-6 sm:px-6">
         <div className="flex min-w-0 items-center gap-5 sm:gap-7">
           <Link
             href="/"
-            className="flex shrink-0 items-center gap-3 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ua-evergreen)]"
-            aria-label="Ursuline Academy Dedham — Home"
+            className="flex shrink-0 items-center gap-2 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--site-navy)] sm:gap-3"
+            aria-label={`${SITE_NAME} home`}
           >
             <Image
-              src="/media/branded/ua-seal.png"
+              src={SITE_BRAND_ICON}
               alt=""
               width={36}
               height={36}
               priority
-              className="h-8 w-8 object-contain"
+              className="h-9 w-9 object-contain"
             />
-            <span className="hidden font-serif text-[1.125rem] leading-none font-semibold tracking-tight sm:inline">
-              Ursuline
+            <span className="whitespace-nowrap font-serif text-base leading-none font-semibold tracking-tight sm:text-[1.125rem]">
+              {SITE_NAME}
             </span>
           </Link>
 
@@ -167,7 +168,7 @@ export function SiteHeader() {
           <button
             id="site-mobile-toggle"
             type="button"
-            className="inline-flex items-center justify-center rounded-md border border-white/35 px-2.5 py-1.5 text-sm font-medium leading-none text-white hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ua-evergreen)] md:hidden"
+            className="inline-flex items-center justify-center rounded-md border border-white/35 px-2.5 py-1.5 text-sm font-medium leading-none text-white hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--site-navy)] md:hidden"
             aria-expanded={mobileOpen}
             aria-controls={mobileMenuId}
             onClick={() => setMobileOpen((open) => !open)}
@@ -180,7 +181,7 @@ export function SiteHeader() {
       {mobileOpen ? (
         <div
           id={mobileMenuId}
-          className="border-t border-white/15 bg-[var(--ua-evergreen)] md:hidden"
+          className="border-t border-white/15 bg-[var(--site-navy)] md:hidden"
         >
           <nav
             aria-label="Mobile"

@@ -4,6 +4,7 @@
 
 /* Ursuline Academy (Dedham) — lightweight design tokens */
 :root {
+  --site-navy: #132d49;
   --ua-green: #356649; /* primary green (approximation) */
   --ua-evergreen: #0d5c3d; /* deep evergreen */
   --ua-white: #ffffff;
@@ -63,7 +64,7 @@ html {
   border-top: 1px solid rgba(255, 255, 255, 0.13);
   color: var(--ua-white);
   text-align: center;
-  background: var(--ua-evergreen);
+  background: var(--site-navy);
 }
 
 .site-quote-content {
