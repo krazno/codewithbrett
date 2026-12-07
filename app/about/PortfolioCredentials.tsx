@@ -89,15 +89,6 @@ export function EducationFoundation() {
             loading="lazy"
             decoding="async"
           />
-          <figcaption>
-            {campus.source ? (
-              <a href={campus.source} data-portfolio-target="umass-campus-credit">
-                {campus.credit}
-              </a>
-            ) : (
-              campus.credit
-            )}
-          </figcaption>
         </figure>
       ) : null}
     </section>
