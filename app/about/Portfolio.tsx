@@ -9,7 +9,7 @@ import imageSlots from "../lib/brett-portfolio/slots.json";
 import settings from "../lib/brett-portfolio/settings.json";
 import { BRETT_COURSE_LIST } from "../lib/site";
 import Archive from "./Archive";
-import ContactPhotos from "./ContactPhotos";
+import ContactPhoto from "./ContactPhoto";
 import ExperienceTimeline from "./ExperienceTimeline";
 import HeroTitle from "./HeroTitle";
 import {
@@ -18,7 +18,6 @@ import {
   ResearchChapter,
 } from "./PortfolioCredentials";
 import SpeakingSection from "./SpeakingSection";
-import contactPhotos from "./contact-photos.json";
 
 const navigation = [
   ["Experience", "#experience"],
@@ -305,7 +304,6 @@ const pressFeatures = [
 
 function PressSection() {
   const release = requireRecord("press-hour-2016");
-  const sculley = contactPhotos[0];
   return (
     <section className="media chapter" id="media" aria-labelledby="media-title">
       <div className="inner">
@@ -322,27 +320,24 @@ function PressSection() {
           </a>
         </header>
         <article className="press-lead" data-asset-slot={release.assetSlot}>
-          <figure>
+          <figure className="press-portrait">
             <img
-              src={sculley.file}
-              srcSet={sculley.renditions
-                .map(({ file, width }) => `${file} ${width}w`)
-                .join(", ")}
-              sizes="(max-width: 680px) 90vw, 38vw"
-              alt={sculley.alt}
-              width={sculley.width}
-              height={sculley.height}
+              src="/media/portfolio-v2/press/brett-john-sculley.webp"
+              srcSet="/media/portfolio-v2/press/brett-john-sculley-640.webp 640w, /media/portfolio-v2/press/brett-john-sculley.webp 896w"
+              sizes="(max-width: 760px) 90vw, (max-width: 1440px) 43vw, 605px"
+              alt="Brett Hannan with John Sculley at The Greene School."
+              width={896}
+              height={560}
               loading="lazy"
               decoding="async"
-              style={{ objectPosition: sculley.position }}
             />
           </figure>
           <div className="press-lead-copy">
-            <h3>{release.title}</h3>
             <p className="press-meta">
               <strong>PRWeb</strong>
               <span>December 2016</span>
             </p>
+            <h3>{release.title}</h3>
             <p className="press-description">{release.description}</p>
             <Links record={release} primary={{}} />
           </div>
@@ -528,7 +523,7 @@ export default function Portfolio() {
               </div>
             </div>
           </div>
-          <ContactPhotos />
+          <ContactPhoto />
         </section>
       </main>
       <footer className="footer">

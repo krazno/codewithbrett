@@ -21,27 +21,21 @@
     linear-gradient(
       90deg,
       var(--ink) 12%,
-      #132d49f7 36%,
-      #132d49cb 52%,
-      #132d497a 73%,
-      #132d4959
+      #132d49f7 34%,
+      #132d49bb 48%,
+      #132d4960 68%,
+      #132d493b
     );
 }
 
 .bhv2 .contact-photo-backdrop img {
   position: absolute;
   inset: 0 0 0 auto;
-  width: min(49%, 650px);
+  width: min(57%, 800px);
   height: 100%;
   object-fit: cover;
-  mask-image: linear-gradient(90deg, transparent, #000 26%);
-  opacity: 0;
-  transition: opacity 680ms ease;
-}
-
-.bhv2 .contact-photo-backdrop img:first-child,
-.bhv2 .contact-photo-backdrop img[data-active="true"] {
-  opacity: 1;
+  object-position: 50% 26%;
+  mask-image: linear-gradient(90deg, transparent, #000 22%);
 }
 
 .bhv2 .contact > .contact-grid {
@@ -56,25 +50,21 @@
   }
 }
 
-@media (max-width: 680px) {
+@media screen and (max-width: 680px) {
+  .bhv2 .contact:has(> .contact-photo-backdrop) {
+    --contact-photo-height: min(62.5vw, 320px);
+    padding-block-end: calc(var(--contact-photo-height) + 22px);
+  }
+
   .bhv2 .contact-photo-backdrop img {
+    inset: auto 0 0;
     width: 100%;
-    mask-image: none;
+    height: var(--contact-photo-height);
+    mask-image: linear-gradient(180deg, transparent, #000 28%);
   }
 
   .bhv2 .contact-photo-backdrop::after {
-    background: linear-gradient(
-      160deg,
-      #132d49fc 3%,
-      #132d49e8 46%,
-      #132d49b8 100%
-    );
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bhv2 .contact-photo-backdrop img {
-    transition: none;
+    background: linear-gradient(0deg, #132d49a6, transparent 24%);
   }
 }
 
