@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { COURSES, type Course } from "@/app/lib/courses";
-import { BRETT_PORTRAIT, DEFAULT_OG_IMAGE, SITE_NAME } from "@/app/lib/site";
+import { BRETT_PORTRAIT, DEFAULT_OG_IMAGE, SITE_BRAND_ICON, SITE_NAME } from "@/app/lib/site";
 
 const orientationTitle = "New Student Orientation";
 const orientationDescription =
@@ -54,11 +54,11 @@ export default function OrientationPage() {
           <div>
             <div className="flex items-center gap-3">
               <Image
-                src="/media/branded/ua-seal.png"
-                alt="Ursuline Academy Dedham"
+                src={SITE_BRAND_ICON}
+                alt=""
                 width={58}
                 height={58}
-                className="h-[58px] w-[58px] object-contain"
+                className="h-[58px] w-[58px] shrink-0 rounded-xl object-contain"
                 priority
               />
               <p className="text-xs font-semibold tracking-[0.16em] text-emerald-800 uppercase">
@@ -129,7 +129,7 @@ export default function OrientationPage() {
               >
                 <Image
                   src={course.image}
-                  alt={`${course.title} class`}
+                  alt={course.image === SITE_BRAND_ICON ? "" : `${course.title} class`}
                   width={56}
                   height={56}
                   className="h-14 w-14 shrink-0 rounded-xl object-cover"

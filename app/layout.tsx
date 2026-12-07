@@ -7,8 +7,8 @@ import {
   GoogleTagManagerHead,
 } from "./components/GoogleTagManager";
 import {
-  BRETT_COURSE_NAMES,
   DEFAULT_OG_IMAGE,
+  SITE_BRAND_ICON,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_URL,
@@ -40,36 +40,29 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} · CS & Math at Ursuline Academy`,
+    default: SITE_NAME,
     template: `%s · ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  keywords: [
-    "Code with Brett",
-    "Brett Hannan",
-    "Ursuline Academy Dedham",
-    ...Object.values(BRETT_COURSE_NAMES),
-    "Dedham MA",
-    "computer science teacher",
-  ],
   authors: [{ name: "Brett Hannan", url: `${SITE_URL}/about/` }],
   creator: "Brett Hannan",
   publisher: SITE_NAME,
-  robots: { index: true, follow: true },
-  alternates: { canonical: "/" },
+  icons: {
+    icon: { url: SITE_BRAND_ICON, type: "image/png", sizes: "256x256" },
+    apple: SITE_BRAND_ICON,
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: SITE_URL,
     siteName: SITE_NAME,
-    title: `${SITE_NAME} · CS & Math at Ursuline Academy`,
+    title: SITE_NAME,
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} · CS & Math at Ursuline Academy`,
+    title: SITE_NAME,
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE.url],
   },

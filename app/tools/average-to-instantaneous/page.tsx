@@ -1,21 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { AverageToInstantaneousLazy } from "@/app/components/rate-of-change/AverageToInstantaneousLazy";
-import { SITE_NAME } from "@/app/lib/site";
+import { pageMetadata } from "@/app/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "From Average Rate to Instantaneous Rate",
   description:
-    "Estimate an instantaneous rate of change from shrinking average rates for Ursuline Academy Calculus Honors.",
-  alternates: { canonical: "/tools/average-to-instantaneous/" },
-  openGraph: {
-    siteName: SITE_NAME,
-    title: `From Average Rate to Instantaneous Rate · ${SITE_NAME}`,
-    description:
-      "Watch secant slopes approach a tangent as the interval shrinks toward t = 2.",
-    url: "/tools/average-to-instantaneous/",
-  },
-};
+    "Estimate an instantaneous rate of change by watching secant slopes approach a tangent as the interval shrinks toward t = 2.",
+  path: "/tools/average-to-instantaneous/",
+});
 
 export default function AverageToInstantaneousPage() {
   return (

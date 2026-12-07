@@ -1,3 +1,5 @@
+import { SITE_BRAND_ICON } from "./site";
+
 export type Course = {
   slug: string;
   title: string;
@@ -80,8 +82,8 @@ export const COURSES: Course[] = [
     scheduleNote: "Block B",
     description:
       "AP Computer Science Principles. How computers and the internet work, plus writing programs for the AP exam.",
-    image: "/media/classes/ap-csp-b/seal.png",
-    seal: "/media/classes/ap-csp-b/seal.png",
+    image: SITE_BRAND_ICON,
+    seal: SITE_BRAND_ICON,
     googleClassroomCode: "7n676v2o",
     googleClassroomUrl:
       "https://classroom.google.com/c/ODc4MjcwNDk2Mzk5?cjc=7n676v2o",
@@ -129,8 +131,8 @@ export const COURSES: Course[] = [
     scheduleNote: "Block F",
     description:
       "AP Computer Science Principles. Data, the internet, and creative coding for the AP exam—Block F section.",
-    image: "/media/classes/ap-csp-f/seal.png",
-    seal: "/media/classes/ap-csp-f/seal.png",
+    image: SITE_BRAND_ICON,
+    seal: SITE_BRAND_ICON,
     googleClassroomCode: "wbujhmtr",
     googleClassroomUrl:
       "https://classroom.google.com/c/ODc4MjcwMDE5Nzc4?cjc=wbujhmtr",
@@ -178,8 +180,8 @@ export const COURSES: Course[] = [
     scheduleNote: "Block D",
     description:
       "Honors calculus. Limits, derivatives, and integrals, with more challenge and pace.",
-    image: "/media/classes/calculus-h-d/seal.png",
-    seal: "/media/classes/calculus-h-d/seal.png",
+    image: SITE_BRAND_ICON,
+    seal: SITE_BRAND_ICON,
     googleClassroomCode: "kv3shxpx",
     googleClassroomUrl:
       "https://classroom.google.com/c/ODc4MjcyODE4NTE5?cjc=kv3shxpx",
@@ -235,8 +237,8 @@ export const COURSES: Course[] = [
     scheduleNote: "Block E",
     description:
       "Honors calculus. Limits, derivatives, and integrals with rigor and pace for Block E.",
-    image: "/media/classes/calculus-h-e/seal.png",
-    seal: "/media/classes/calculus-h-e/seal.png",
+    image: SITE_BRAND_ICON,
+    seal: SITE_BRAND_ICON,
     googleClassroomCode: "cwq6rxo6",
     googleClassroomUrl:
       "https://classroom.google.com/c/ODc4MjcwMzkyOTU4?cjc=cwq6rxo6",
@@ -292,8 +294,8 @@ export const COURSES: Course[] = [
     scheduleNote: "Block H",
     description:
       "AP Computer Science A. Java programming and problem solving for the AP CSA exam.",
-    image: "/media/classes/ap-csa-h/seal.png",
-    seal: "/media/classes/ap-csa-h/seal.png",
+    image: SITE_BRAND_ICON,
+    seal: SITE_BRAND_ICON,
     googleClassroomCode: "ahdo734n",
     googleClassroomUrl:
       "https://classroom.google.com/c/ODc4MjY4MDQyMTg3?cjc=ahdo734n",
@@ -340,7 +342,7 @@ export const COURSES: Course[] = [
     scheduleNote: "Coming soon",
     description:
       "A club for coding, making, and sharing projects. Details coming soon.",
-    image: "/media/branded/ua-seal.png",
+    image: SITE_BRAND_ICON,
     comingSoon: true,
   },
 ];

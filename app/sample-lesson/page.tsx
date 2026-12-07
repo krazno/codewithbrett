@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { SITE_NAME } from "@/app/lib/site";
+import { pageMetadata } from "@/app/lib/page-metadata";
+import { SITE_BRAND_ICON } from "@/app/lib/site";
 
 export const metadata: Metadata = {
-  title: "Sample Lesson",
-  description:
-    "Temporary class hub with links to the Ursuline AI literacy lesson facets and course materials.",
-  alternates: { canonical: "/sample-lesson/" },
+  ...pageMetadata({
+    title: "Sample Lesson",
+    description: "Temporary class hub with links to the Ursuline AI literacy lesson facets and course materials.",
+    path: "/sample-lesson/",
+  }),
   robots: { index: false, follow: false },
-  openGraph: {
-    siteName: SITE_NAME,
-    title: `Sample Lesson · ${SITE_NAME}`,
-    url: "/sample-lesson/",
-  },
 };
 
 const MATERIAL_LINKS = [
@@ -52,10 +49,10 @@ export default function SampleLessonPage() {
       <header className="mb-10 text-center">
         <div className="relative mx-auto mb-4 h-16 w-16">
           <Image
-            src="/assets/ua-crest.png"
-            alt="Ursuline Academy Dedham"
+            src={SITE_BRAND_ICON}
+            alt=""
             fill
-            className="object-contain"
+            className="rounded-md object-contain"
             priority
           />
         </div>

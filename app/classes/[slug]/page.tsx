@@ -14,7 +14,7 @@ import {
   Presentation,
 } from "lucide-react";
 import { COURSES, getCourse } from "@/app/lib/courses";
-import { SITE_NAME } from "@/app/lib/site";
+import { pageMetadata } from "@/app/lib/page-metadata";
 import { BinaryFlipLab } from "@/app/components/BinaryFlipLab";
 import { DataCompressionLab } from "@/app/components/DataCompressionLab";
 import { MetricsForMemoryLab } from "@/app/components/MetricsForMemoryLab";
@@ -61,24 +61,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   } at Ursuline Academy Dedham.`;
 
   return {
-    title,
-    description,
-    alternates: { canonical: `/classes/${course.slug}/` },
+    ...pageMetadata({ title, description, path: `/classes/${course.slug}/` }),
     // Class hubs include Classroom / Meet codes — keep out of public search.
     robots: { index: false, follow: false },
-    openGraph: {
-      type: "website",
-      siteName: SITE_NAME,
-      title: `${title} · ${SITE_NAME}`,
-      description,
-      url: `/classes/${course.slug}/`,
-      images: [
-        {
-          url: course.image,
-          alt: `${course.title} class`,
-        },
-      ],
-    },
   };
 }
 
@@ -110,7 +95,7 @@ export default async function ClassPage({ params }: Props) {
         }
       />
       <div className="mx-auto max-w-5xl px-5 py-6 sm:px-6 sm:py-8">
-        <header className="overflow-hidden rounded-3xl bg-[var(--ua-evergreen)] shadow-xl">
+        <header className="overflow-hidden rounded-3xl bg-[var(--site-navy)] shadow-xl">
           <div className="relative aspect-[4/1] min-h-40">
             <Image
               src={headerImage}
@@ -131,7 +116,7 @@ export default async function ClassPage({ params }: Props) {
               <div className="h-24 w-24 overflow-hidden rounded-full">
                 <Image
                   src={course.seal}
-                  alt={`${course.title} seal`}
+                  alt=""
                   width={96}
                   height={96}
                   className="h-full w-full object-cover"

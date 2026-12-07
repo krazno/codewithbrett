@@ -1,21 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CarRateLessonLazy } from "@/app/components/rate-of-change/CarRateLessonLazy";
-import { SITE_NAME } from "@/app/lib/site";
+import { pageMetadata } from "@/app/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Average Rate and Instantaneous Rate",
   description:
-    "Short Calculus Honors flash cards for average and instantaneous rates using s(t) = t².",
-  alternates: { canonical: "/tools/average-and-instantaneous-rates/" },
-  openGraph: {
-    siteName: SITE_NAME,
-    title: `Average Rate and Instantaneous Rate · ${SITE_NAME}`,
-    description:
-      "Flip cards to reveal average and instantaneous rates for the car model s(t) = t².",
-    url: "/tools/average-and-instantaneous-rates/",
-  },
-};
+    "Practice average and instantaneous rates of change with Calculus Honors flash cards using the car model s(t) = t².",
+  path: "/tools/average-and-instantaneous-rates/",
+});
 
 export default function AverageAndInstantaneousRatesPage() {
   return (
