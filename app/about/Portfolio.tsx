@@ -128,27 +128,6 @@ function Media({
   );
 }
 
-function ImageCredits() {
-  return (
-    <details className="image-credits">
-      <summary data-portfolio-target="image-credits">Image credits</summary>
-      <dl>
-        {Object.values(mediaById).map(({ id, caption, credit, source }) => (
-          <div key={id}>
-            <dt>{id === "portrait" ? "Portrait" : caption}</dt>
-            <dd>
-              {source ? (
-                <a href={source} data-portfolio-target={`image-credit-${id}`}>
-                  {credit}
-                </a>
-              ) : credit}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </details>
-  );
-}
 function RecordImages({ record }: { record: PortfolioRecord }) {
   const assets = Object.entries(record.mediaSlots ?? {}).filter(
     ([, id]) => id !== record.media && Boolean(mediaById[id]),
@@ -159,7 +138,6 @@ function RecordImages({ record }: { record: PortfolioRecord }) {
       {assets.map(([slot, id]) => (
         <figure key={slot}>
           <Media id={id} slot={slot} />
-          <figcaption>{mediaById[id].caption}</figcaption>
         </figure>
       ))}
     </div>
@@ -351,14 +329,13 @@ function PressSection() {
                 .map(({ file, width }) => `${file} ${width}w`)
                 .join(", ")}
               sizes="(max-width: 680px) 90vw, 38vw"
-              alt=""
+              alt={sculley.alt}
               width={sculley.width}
               height={sculley.height}
               loading="lazy"
               decoding="async"
               style={{ objectPosition: sculley.position }}
             />
-            <figcaption>{sculley.alt} Photo courtesy of Brett Hannan.</figcaption>
           </figure>
           <div className="press-lead-copy">
             <h3>{release.title}</h3>
@@ -497,7 +474,14 @@ export default function Portfolio() {
                       </span>
                     </div>
                     {r.media ? (
-                      <Media id={r.media} slot={r.assetSlot} />
+                      <div className="guide-preview">
+                        <Media id={r.media} slot={r.assetSlot} />
+                        {r.id === "farm-guide" ? (
+                          <a className="guide-map-attribution" href="https://www.openstreetmap.org/copyright">
+                            © OpenStreetMap
+                          </a>
+                        ) : null}
+                      </div>
                     ) : (
                       <p className="guide-title-fallback">{r.title}</p>
                     )}
@@ -549,7 +533,6 @@ export default function Portfolio() {
       </main>
       <footer className="footer">
         <div className="inner">
-          <ImageCredits />
           <a href="#top">Back to top ↑</a>
         </div>
       </footer>
