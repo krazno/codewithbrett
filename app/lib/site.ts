@@ -4,7 +4,7 @@ export const SITE_NAME = "Code with Brett";
 export const SITE_BRAND_ICON = "/icon.png";
 export const GA_MEASUREMENT_ID = "G-YWTLFCFMLB";
 export const BRETT_FULL_NAME = "Brett Michael Hannan";
-export const BRETT_PROFILE_UPDATED = "2026-12-07";
+export const BRETT_PROFILE_UPDATED = "2026-12-09";
 export const BRETT_TEACHING_ROLE = "Teacher of AP Computer Science and Advanced Calculus Honors";
 export const BRETT_COURSE_NAMES = {
   "ap-csp-b": "AP Computer Science Principles",

@@ -57,7 +57,8 @@ export default function SpeakingSection({
     .filter((event): event is ScheduledEvent => event !== null && event.end >= today)
     .sort((left, right) => left.start - right.start);
 
-  const featured = [...upcoming]
+  const featured = upcoming
+    .filter(({ record }) => !record.status.startsWith("Invited"))
     .sort((left, right) =>
       (featurePriority.get(left.record.id) ?? featuredOrder.length) -
       (featurePriority.get(right.record.id) ?? featuredOrder.length),
@@ -153,6 +154,7 @@ export default function SpeakingSection({
                           <h5>{record.title}</h5>
                           <p className="speaking-calendar-organization">{record.context}</p>
                           {record.location ? <p className="speaking-location">{record.location}</p> : null}
+                          {record.status ? <p className="speaking-calendar-status">{record.status}</p> : null}
                           {summary ? (
                             <p className={isFeatured ? "speaking-calendar-credit" : undefined}>
                               {summary}
