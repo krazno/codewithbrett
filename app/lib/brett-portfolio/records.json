@@ -551,6 +551,44 @@
     ]
   },
   {
+    "id": "jsu-ai-forward",
+    "category": "Speaking",
+    "title": "Verification Before Adoption: A Practical AI Checking Routine for Secondary STEM Classrooms",
+    "context": "Jacksonville State University · AI Forward Summit",
+    "description": "Use a short verification routine to check AI-generated answers in secondary STEM classrooms. Tabletop poster at the AI Showcase.",
+    "date": "February 11, 2027",
+    "location": "Jacksonville, Alabama · 4–5:15 p.m. Central",
+    "status": "Invited · Presenter confirmation pending",
+    "art": "JSU",
+    "assetSlot": "28E",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.jsu.edu/aiforward/program.html",
+        "label": "View the AI Forward Summit schedule"
+      }
+    ]
+  },
+  {
+    "id": "mst-itlc",
+    "category": "Speaking",
+    "title": "One Counterexample Before You Trust the Answer",
+    "context": "Missouri University of Science and Technology · Innovation in Teaching and Learning Conference (ITLC)",
+    "description": "Test an answer with a counterexample before you trust it. 30-minute presentation in the Active & Engaged Learning Track.",
+    "date": "March 11, 2027",
+    "location": "Rolla, Missouri · In person · Session time pending",
+    "status": "Confirmed",
+    "art": "ITLC",
+    "assetSlot": "29E",
+    "media": "",
+    "links": [
+      {
+        "url": "https://itlc.mst.edu/",
+        "label": "Visit the ITLC conference page"
+      }
+    ]
+  },
+  {
     "id": "njecc",
     "category": "Speaking",
     "title": "Stuck Together: Build a Help-Seeking Culture in Digital Classrooms",
@@ -623,6 +661,25 @@
       {
         "url": "https://site.aace.org/site-2027-nashville/",
         "label": "Visit the SITE conference"
+      }
+    ]
+  },
+  {
+    "id": "txdla",
+    "category": "Speaking",
+    "title": "Who Owns the Thinking? Designing AI-Supported Digital Learning",
+    "context": "Texas Distance Learning Association (TxDLA) · 2027 Virtual Conference",
+    "description": "Use the Student Ownership Framework to redesign an AI-supported lesson around the thinking students should do themselves. 45-minute presentation, session #83.",
+    "date": "March 31, 2027",
+    "location": "Online · 11:05–11:50 a.m. Eastern",
+    "status": "Confirmed",
+    "art": "TxDLA",
+    "assetSlot": "29F",
+    "media": "",
+    "links": [
+      {
+        "url": "https://www.txdla.org/virtual-conference/",
+        "label": "Visit the TxDLA Virtual Conference page"
       }
     ]
   },
