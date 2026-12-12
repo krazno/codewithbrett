@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { COURSES, getCourse } from "@/app/lib/courses";
 import { pageMetadata } from "@/app/lib/page-metadata";
+import { URSULINE_HOME } from "@/app/lib/site";
 import { BinaryFlipLab } from "@/app/components/BinaryFlipLab";
 import { DataCompressionLab } from "@/app/components/DataCompressionLab";
 import { MetricsForMemoryLab } from "@/app/components/MetricsForMemoryLab";
@@ -1106,7 +1107,7 @@ export default async function ClassPage({ params }: Props) {
 
         <footer className="mt-5 flex items-center justify-between border-t border-stone-300 pt-3 text-sm">
           <Link
-            href="/"
+            href={URSULINE_HOME}
             className="font-medium text-[var(--ua-evergreen)] hover:underline"
           >
             ← Back to classes

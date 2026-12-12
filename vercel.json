@@ -39,7 +39,7 @@
       ]
     },
     {
-      "source": "/",
+      "source": "/ursuline/",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=86400" }
       ]
@@ -71,14 +71,12 @@
     { "source": "/media/classes/:course/seal.png", "destination": "/icon.png", "permanent": true },
     { "source": "/api/portfolio", "destination": "/portfolio.json", "permanent": true },
     { "source": "/api/portfolio/", "destination": "/portfolio.json", "permanent": true },
-    { "source": "/ursuline", "destination": "/ursuline-ai/", "permanent": true },
-    { "source": "/ursuline/", "destination": "/ursuline-ai/", "permanent": true },
     { "source": "/ursuline-ai", "destination": "/ursuline-ai/", "permanent": true },
     { "source": "/ursuline-ai/faculty", "destination": "/ursuline-ai/#faculty", "permanent": true },
     { "source": "/ursuline-ai/faculty/", "destination": "/ursuline-ai/#faculty", "permanent": true },
-    { "source": "/student", "destination": "/", "permanent": true },
-    { "source": "/student/", "destination": "/", "permanent": true },
-    { "source": "/class", "destination": "/", "permanent": true },
-    { "source": "/class/", "destination": "/", "permanent": true }
+    { "source": "/student", "destination": "/ursuline/", "permanent": true },
+    { "source": "/student/", "destination": "/ursuline/", "permanent": true },
+    { "source": "/class", "destination": "/ursuline/", "permanent": true },
+    { "source": "/class/", "destination": "/ursuline/", "permanent": true }
   ]
 }

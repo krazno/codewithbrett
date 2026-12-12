@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { pageMetadata } from "@/app/lib/page-metadata";
-import { SITE_BRAND_ICON } from "@/app/lib/site";
+import { SITE_BRAND_ICON, URSULINE_HOME } from "@/app/lib/site";
 import { AdvisoryContent } from "./AdvisoryContent";
 
 export const metadata: Metadata = {
@@ -51,7 +51,7 @@ export default function AdvisoryPage() {
 
         <footer className="flex items-center justify-between gap-4 border-t border-stone-300 pt-4 text-sm">
           <Link
-            href="/"
+            href={URSULINE_HOME}
             className="font-semibold text-[var(--ua-evergreen)] underline decoration-emerald-700/30 underline-offset-4 hover:decoration-emerald-700"
           >
             ← Back to classes

@@ -1,0 +1,116 @@
+.site-gateway {
+  --gateway-paper: #f8f5ee;
+  --gateway-orange: #ff8052;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  flex: 1;
+  min-height: 100svh;
+  background: var(--site-navy);
+  color: var(--gateway-paper);
+  text-align: center;
+}
+
+.gateway-intro {
+  width: min(50rem, 100% - 2.5rem);
+  margin: auto;
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.gateway-brand {
+  display: block;
+  width: clamp(4.5rem, 9vw, 6rem);
+  height: auto;
+  margin: 0 auto 0.75rem;
+}
+
+.site-gateway h1 {
+  margin: 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(2.65rem, 9vw, 6.25rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.gateway-profile {
+  max-width: 34ch;
+  margin: 1.25rem auto 0;
+  color: #d5dfe8;
+  font-size: clamp(1rem, 2.25vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.gateway-profile strong {
+  color: var(--gateway-paper);
+  font-weight: 700;
+}
+
+.gateway-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.gateway-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3.25rem;
+  padding: 0.65rem 1.2rem;
+  border: 1px solid #8196a8;
+  border-radius: 0.35rem;
+  color: var(--gateway-paper);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.gateway-action:hover {
+  border-color: var(--gateway-paper);
+  background: #203d58;
+}
+
+.gateway-action-primary {
+  border-color: var(--gateway-orange);
+  background: var(--gateway-orange);
+  color: var(--site-navy);
+}
+
+.gateway-action-primary:hover {
+  border-color: #ffa383;
+  background: #ffa383;
+}
+
+.site-gateway a:focus-visible {
+  outline: 2px solid var(--gateway-paper);
+  outline-offset: 4px;
+}
+
+.gateway-classroom {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-bottom: 1rem;
+  padding-inline: 0.5rem;
+  color: #c1cfdb;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.gateway-classroom:hover {
+  color: var(--gateway-paper);
+}
+
+@media (max-width: 390px) {
+  .gateway-actions {
+    flex-direction: column;
+    width: min(100%, 16rem);
+    margin-inline: auto;
+  }
+}

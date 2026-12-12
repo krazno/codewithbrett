@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { pageMetadata } from "@/app/lib/page-metadata";
-import { SITE_BRAND_ICON } from "@/app/lib/site";
+import { SITE_BRAND_ICON, URSULINE_HOME } from "@/app/lib/site";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -74,10 +74,10 @@ export default function SampleLessonPage() {
             Start the student lesson
           </a>
           <Link
-            href="/"
+            href={URSULINE_HOME}
             className="rounded-full border border-[rgba(32,37,34,0.18)] bg-white/70 px-6 py-3 text-sm font-semibold text-[var(--ua-evergreen)] hover:bg-white"
           >
-            Back to home
+            Back to classes
           </Link>
         </div>
       </header>

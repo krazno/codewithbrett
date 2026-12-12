@@ -1,4 +1,4 @@
-import { pageMetadata } from "../lib/page-metadata";
+import { pageMetadata } from "@/app/lib/page-metadata";
 
 export const metadata = pageMetadata({
   title: "AI, the Brain, and Serviam",
