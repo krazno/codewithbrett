@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FunctionGardenLazy } from "@/app/components/function-garden/FunctionGardenLazy";
 import { pageMetadata } from "@/app/lib/page-metadata";
+import { URSULINE_HOME } from "@/app/lib/site";
 
 export const metadata = pageMetadata({
   title: "UA Function Garden",
@@ -14,7 +15,7 @@ export default function FunctionGardenPage() {
     <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       <p className="mb-4 text-sm">
         <Link
-          href="/"
+          href={URSULINE_HOME}
           className="font-medium text-[var(--ua-evergreen)] hover:underline"
         >
           ← Back to classes

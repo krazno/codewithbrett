@@ -2,6 +2,8 @@
 export const SITE_URL = "https://www.codewithbrett.com";
 export const SITE_NAME = "Code with Brett";
 export const SITE_BRAND_ICON = "/icon.png";
+export const URSULINE_HOME = "/ursuline/";
+export const BRETT_MEETING_URL = "https://calendar.app.google/Y59k115ZMYyLjcUG6";
 export const GA_MEASUREMENT_ID = "G-YWTLFCFMLB";
 export const BRETT_FULL_NAME = "Brett Michael Hannan";
 export const BRETT_PROFILE_UPDATED = "2026-12-09";
@@ -14,7 +16,7 @@ export const BRETT_COURSE_NAMES = {
 export const BRETT_COURSE_LIST = new Intl.ListFormat("en-US").format(
   Object.values(BRETT_COURSE_NAMES),
 );
-export const SITE_DESCRIPTION = `Computer science and math resources from Brett Hannan for ${BRETT_COURSE_LIST}.`;
+export const SITE_DESCRIPTION = "Explore Brett Hannan’s portfolio in software engineering, education, and school leadership, or schedule a meeting through Google Calendar.";
 
 export const DEFAULT_OG_IMAGE = {
   url: "/media/brett-portfolio/social-card-atlantic.jpg",

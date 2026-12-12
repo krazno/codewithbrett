@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { COURSES, type Course } from "@/app/lib/courses";
-import { BRETT_PORTRAIT, DEFAULT_OG_IMAGE, SITE_BRAND_ICON, SITE_NAME } from "@/app/lib/site";
+import {
+  BRETT_PORTRAIT,
+  DEFAULT_OG_IMAGE,
+  SITE_BRAND_ICON,
+  SITE_NAME,
+  URSULINE_HOME,
+} from "@/app/lib/site";
 
 const orientationTitle = "New Student Orientation";
 const orientationDescription =
@@ -295,7 +301,7 @@ export default function OrientationPage() {
       <footer className="mt-3 flex shrink-0 items-center justify-between border-t border-stone-300/70 pt-2 text-xs text-stone-600">
         <p>Faith · Courage · Joy · Serviam</p>
         <Link
-          href="/"
+          href={URSULINE_HOME}
           className="font-semibold text-[var(--ua-evergreen)] underline decoration-emerald-700/30 underline-offset-4"
         >
           Return to class homepage

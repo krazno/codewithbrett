@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { DEFAULT_OG_IMAGE, SITE_NAME } from "@/app/lib/site";
+import { DEFAULT_OG_IMAGE, SITE_NAME, URSULINE_HOME } from "@/app/lib/site";
 
 const resourcesTitle = "Tools & Resources";
 const resourcesDescription =
@@ -108,7 +108,7 @@ export default function ResourcesPage() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-4xl flex-col px-5 py-8 sm:px-6 sm:py-10">
       <Link
-        href="/"
+        href={URSULINE_HOME}
         className="mb-5 w-fit text-sm font-semibold text-[var(--ua-evergreen)] underline decoration-emerald-800/30 underline-offset-4"
       >
         ← Back to classes

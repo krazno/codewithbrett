@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { COURSES } from "@/app/lib/courses";
-import { SITE_BRAND_ICON, SITE_NAME } from "@/app/lib/site";
+import { SITE_BRAND_ICON, SITE_NAME, URSULINE_HOME } from "@/app/lib/site";
 import { CycleDayLabel } from "./CycleDayLabel";
 import { NavCountdownTimer } from "./NavCountdownTimer";
 import { TodayDateLabel } from "./TodayDate";
@@ -104,8 +104,8 @@ export function SiteHeader() {
             aria-label="Site"
             className="hidden items-center gap-6 border-l border-white/25 pl-5 md:flex lg:gap-7 lg:pl-6"
           >
-            <Link href="/" className={navLinkClass}>
-              Home
+            <Link href={URSULINE_HOME} className={navLinkClass}>
+              Classroom
             </Link>
 
             <div ref={coursesRef} className="relative">
@@ -188,11 +188,11 @@ export function SiteHeader() {
             className="mx-auto flex max-w-5xl flex-col gap-0.5 px-3 py-2.5 sm:px-6"
           >
             <Link
-              href="/"
+              href={URSULINE_HOME}
               className={mobileLinkClass}
               onClick={() => setMobileOpen(false)}
             >
-              Home
+              Classroom
             </Link>
             <p className="px-3 pt-2.5 pb-1 text-sm font-medium text-white/65">
               Courses

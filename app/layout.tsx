@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { ClassroomShell } from "./components/ClassroomShell";
 import { GoogleAnalyticsHead } from "./components/GoogleAnalytics";
 import {
   GoogleTagManagerBody,
@@ -79,7 +78,7 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-screen flex-col bg-stone-50 font-sans antialiased">
         <GoogleTagManagerBody />
-        <ClassroomShell>{children}</ClassroomShell>
+        {children}
       </body>
     </html>
   );
