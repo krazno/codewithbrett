@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { TodayDate } from "@/app/components/TodayDate";
 import { HomeCommunityGate } from "@/app/components/HomeCommunityGate";
+import { UrsulineMark } from "@/app/components/UrsulineMark";
 import { COURSES, type Course } from "@/app/lib/courses";
 import { pageMetadata } from "@/app/lib/page-metadata";
 import {
@@ -12,7 +13,6 @@ import {
   BRETT_MEETING_URL,
   BRETT_PORTRAIT,
   BRETT_TEACHING_ROLE,
-  SITE_BRAND_ICON,
   SITE_URL,
   URSULINE_HOME,
 } from "@/app/lib/site";
@@ -29,12 +29,11 @@ const PLACEHOLDER = "#"; // swap for Google Form / Meet / Calendar later
 const PARENT_PRESENTATION_URL =
   "https://gamma.app/docs/A-Year-of-Curiosity-Courage-and-Serviam-hmbcvtfg4488y93";
 
-const PARENT_COURSE: Course = {
+const PARENT_COURSE = {
   slug: "parents",
   title: "Parents",
   room: "Ursuline Academy",
   description: "A year of curiosity, courage, and Serviam.",
-  image: SITE_BRAND_ICON,
 };
 
 const jsonLd = {
@@ -135,19 +134,23 @@ function CourseCard({
   course,
   externalHref,
 }: {
-  course: Course;
+  course: Omit<Course, "image"> & { image?: string };
   externalHref?: string;
 }) {
   const content = (
     <>
       <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full">
-        <Image
-          src={course.image}
-          alt=""
-          width={80}
-          height={80}
-          className="h-full w-full object-cover"
-        />
+        {course.image ? (
+          <Image
+            src={course.image}
+            alt=""
+            width={80}
+            height={80}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <UrsulineMark className="h-full w-full text-2xl" />
+        )}
       </div>
       <div className="min-w-0 flex-1 text-left">
         {course.comingSoon ? (
@@ -211,14 +214,7 @@ export default function UrsulinePage() {
 
         <div className="relative z-10 grid gap-7 p-5 sm:gap-8 sm:p-6 md:grid-cols-2 md:items-center md:gap-10 md:p-7">
           <header className="flex items-center gap-4 sm:gap-5">
-            <Image
-              src={SITE_BRAND_ICON}
-              alt=""
-              width={112}
-              height={112}
-              className="h-24 w-24 shrink-0 rounded-lg object-contain sm:h-28 sm:w-28"
-              priority
-            />
+            <UrsulineMark className="h-24 w-24 rounded-lg text-4xl sm:h-28 sm:w-28 sm:text-5xl" />
             <div className="min-w-0">
               <p className="text-[10px] font-semibold tracking-[0.14em] text-emerald-800/80 uppercase">
                 Faith · Courage · Joy
@@ -296,15 +292,7 @@ export default function UrsulinePage() {
           ))}
           <article className="ua-card p-4 transition hover:-translate-y-0.5 hover:bg-white hover:shadow-md">
             <Link href="/advisory/" className="flex items-center gap-4">
-              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full">
-                <Image
-                  src={SITE_BRAND_ICON}
-                  alt=""
-                  width={80}
-                  height={80}
-                  className="h-full w-full object-contain"
-                />
-              </div>
+              <UrsulineMark className="h-20 w-20 rounded-full text-2xl" />
               <div className="min-w-0 flex-1 text-left">
                 <p className="text-xs font-semibold tracking-wide text-emerald-800 uppercase">
                   Ursuline Academy

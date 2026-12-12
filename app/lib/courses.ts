@@ -82,7 +82,7 @@ export const COURSES: Course[] = [
     scheduleNote: "Block B",
     description:
       "AP Computer Science Principles. How computers and the internet work, plus writing programs for the AP exam.",
-    image: SITE_BRAND_ICON,
+    image: "/media/orientation/students-at-sign.png",
     seal: SITE_BRAND_ICON,
     googleClassroomCode: "7n676v2o",
     googleClassroomUrl:
@@ -131,7 +131,7 @@ export const COURSES: Course[] = [
     scheduleNote: "Block F",
     description:
       "AP Computer Science Principles. Data, the internet, and creative coding for the AP exam—Block F section.",
-    image: SITE_BRAND_ICON,
+    image: "/media/orientation/students-outdoors.png",
     seal: SITE_BRAND_ICON,
     googleClassroomCode: "wbujhmtr",
     googleClassroomUrl:
@@ -180,7 +180,7 @@ export const COURSES: Course[] = [
     scheduleNote: "Block D",
     description:
       "Honors calculus. Limits, derivatives, and integrals, with more challenge and pace.",
-    image: SITE_BRAND_ICON,
+    image: "/media/orientation/campus-aerial.png",
     seal: SITE_BRAND_ICON,
     googleClassroomCode: "kv3shxpx",
     googleClassroomUrl:
@@ -237,7 +237,7 @@ export const COURSES: Course[] = [
     scheduleNote: "Block E",
     description:
       "Honors calculus. Limits, derivatives, and integrals with rigor and pace for Block E.",
-    image: SITE_BRAND_ICON,
+    image: "/media/branded/campus-entrance.png",
     seal: SITE_BRAND_ICON,
     googleClassroomCode: "cwq6rxo6",
     googleClassroomUrl:
@@ -294,7 +294,7 @@ export const COURSES: Course[] = [
     scheduleNote: "Block H",
     description:
       "AP Computer Science A. Java programming and problem solving for the AP CSA exam.",
-    image: SITE_BRAND_ICON,
+    image: "/media/branded/campus-entrance.png",
     seal: SITE_BRAND_ICON,
     googleClassroomCode: "ahdo734n",
     googleClassroomUrl:
@@ -342,7 +342,7 @@ export const COURSES: Course[] = [
     scheduleNote: "Coming soon",
     description:
       "A club for coding, making, and sharing projects. Details coming soon.",
-    image: SITE_BRAND_ICON,
+    image: "/media/course-headers/computer-science.png",
     comingSoon: true,
   },
 ];

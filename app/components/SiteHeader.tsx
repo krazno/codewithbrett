@@ -1,14 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { COURSES } from "@/app/lib/courses";
-import { SITE_BRAND_ICON, SITE_NAME, URSULINE_HOME } from "@/app/lib/site";
+import { SITE_NAME, URSULINE_HOME } from "@/app/lib/site";
 import { CycleDayLabel } from "./CycleDayLabel";
 import { NavCountdownTimer } from "./NavCountdownTimer";
 import { TodayDateLabel } from "./TodayDate";
+import { UrsulineMark } from "./UrsulineMark";
 
 const COURSE_LINKS = [
   ...COURSES.map((course) => ({
@@ -87,14 +87,7 @@ export function SiteHeader() {
             className="flex shrink-0 items-center gap-2 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--site-navy)] sm:gap-3"
             aria-label={`${SITE_NAME} home`}
           >
-            <Image
-              src={SITE_BRAND_ICON}
-              alt=""
-              width={36}
-              height={36}
-              priority
-              className="h-9 w-9 object-contain"
-            />
+            <UrsulineMark className="h-9 w-9 text-lg" />
             <span className="whitespace-nowrap font-serif text-base leading-none font-semibold tracking-tight sm:text-[1.125rem]">
               {SITE_NAME}
             </span>

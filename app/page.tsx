@@ -105,7 +105,9 @@ export default function HomePage() {
           </a>
         </div>
       </div>
-      <Link href={URSULINE_HOME} className="gateway-classroom">Ursuline</Link>
+      <Link href={URSULINE_HOME} className="gateway-classroom" aria-label="UA, Ursuline classroom">
+        UA
+      </Link>
     </main>
   );
 }
